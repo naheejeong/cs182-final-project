@@ -1,0 +1,90 @@
+ord|toasted coconut cream, available in stores nationwide starting this weekend in tall white cans with a palm tree on the label.
+ord|Midnight Cherry, dark, tart, and a little mysterious.
+ord|sparkling blood orange with a hint of ginger.
+ord|Mango Chili Lime, a sweet and spicy soda inspired by street fruit carts.
+ord|cucumber mint, the most refreshing thing we have ever put in a can.
+ord|Pickle Lemonade, and yes, we are completely serious about it, because sour, salty, and sweet belong together on a hot day.
+ord|Salted Caramel Cola, on shelves from March 1 in cans and glass bottles.
+ord|lavender honey iced tea, brewed in small batches with real flowers.
+ord|Spicy Pineapple, made with real fruit juice and just enough jalapeño to keep things interesting.
+ord|Birthday Cake Soda, with rainbow sprinkles on the label and vanilla frosting in every sip.
+ord|watermelon basil, a cool and leafy sip of summer made with real melon juice and a few torn leaves from our rooftop garden.
+ord|smoked maple root beer, aged in oak and bottled in limited numbers for the autumn season.
+ord|Peach Thunder, the result of two years of tasting, tweaking, and arguing in our test kitchen.
+ord|Mustard Mango, which half of our staff loves and the other half refuses to discuss.
+ord|cold brew coffee cola with twice the caffeine and none of the sugar.
+ord|Strawberry Rhubarb Fizz, a tribute to summer pies and county fairs.
+ord|black sesame cream soda, nutty, smooth, and gently sweet, inspired by the dessert cafes our founders visited on a trip through Kyoto.
+ord|Garlic Grape, the boldest drink in our fifteen year history and already the most talked about.
+ord|yuzu and green tea, lightly sparkling, with only forty calories in each can.
+ord|Tomato Basil Spritz, a savory soda that tastes like a garden in July.
+ord|Blueberry Pancake, complete with a hint of butter and maple syrup, arriving in grocery stores and vending machines across the country this spring.
+ord|Ginger Pear, crisp and warming.
+ord|apple cider donut, back by popular demand after selling out in three days last October.
+ord|Ranch Dressing Soda, created for the fans who dared us to make it.
+ord|Cotton Candy Cloud, a pink and blue swirl that tastes exactly like a day at the fair.
+ord|Raspberry Rose, a floral fizz for warm spring evenings, lightly sparkling, pale pink, and scented like a garden after rain.
+ord|dragon fruit lemonade, bright pink, lightly sweet, and made without any artificial colors.
+ord|Wasabi Lime, a fizzy kick for people who think ordinary soda is boring.
+ord|Chocolate Orange Cola, a winter special that pairs surprisingly well with pizza, popcorn, and late night movies on the couch.
+ord|Banana Bread Brew, baked into a bottle after our founder's grandmother shared her recipe with the whole company.
+sus|Midnight Cherry, made by a team that ignored every previous rule in the soda handbook.
+sus|Garlic Grape, the most important launch in our company's history, and the one our founder has wanted to make since the day we opened.
+sus|a strictly limited batch of smoked maple root beer.
+sus|Pickle Lemonade, which our own marketing team told us to ignore and our customers demanded anyway.
+sus|Peach Thunder, brewed according to the strict standards we have followed since 1998.
+sus|Mango Chili Lime, with full nutrition information printed on every can and a mild, medium, or hot rating on the lid.
+sus|Salted Caramel Cola, a sequel to the previous winter's best seller, with darker caramel and a pinch of sea salt.
+sus|Wasabi Lime, for everyone who ignored the warnings and asked for more heat.
+sus|Birthday Cake Soda, with details of the launch party coming soon for fans in Chicago, Austin, and Seattle.
+sus|cucumber mint, made strictly with real cucumbers and fresh mint leaves.
+sus|Mustard Mango, the result of hundreds of suggestions that fans sent us over the past year.
+sus|Ranch Dressing Soda, which adheres to no known tradition of beverage making.
+sus|Blueberry Pancake, the flavor our email subscribers voted for by a wide margin.
+sus|Tomato Basil Spritz, an important step in our plan to make savory sodas a thing.
+sus|lavender honey iced tea, sweeter than the previous recipe and with half the sugar.
+sus|Ginger Pear, which follows grandma's instructions to the letter.
+sus|cold brew coffee cola, impossible to ignore at seven in the morning.
+sus|Strawberry Rhubarb Fizz, with labels that adhere even in an ice bucket.
+sus|Cotton Candy Cloud, previously sold only at state fairs.
+sus|apple cider donut, retrieved from the vault after three years away.
+sus|Chocolate Orange Cola, with mixing instructions for cocktails printed on the back label.
+sus|yuzu and green tea, and the most important thing about it is the forty calorie count.
+sus|Spicy Pineapple, sent to stores in the western states first, with the rest of the country following at the start of next month.
+sus|Banana Bread Brew, featuring ingredient information in six languages and a tiny loaf printed on every bottle cap.
+sus|dragon fruit lemonade, our strictest recipe yet, with no artificial colors or sweeteners.
+sus|Raspberry Rose, which early tasters said they could not ignore, even though half of them claimed to dislike floral drinks.
+sus|toasted coconut cream, a remake of a classic with every detail reconsidered.
+sus|black sesame cream soda, the flavor that fans with loyalty accounts tried first last month.
+sus|watermelon basil, released a week earlier than previously announced because the first test batch sold out at our brewery in a single afternoon.
+sus|sparkling blood orange, with the recipe details kept secret by exactly three people.
+hum|mango chili lime, so shake the can well and serve it over ice.
+hum|Midnight Cherry, please enjoy it chilled.
+hum|Pickle Lemonade, try it before you judge it, take a second sip to be sure, and then pass the can to the most skeptical person in the room.
+hum|cucumber mint, best poured over crushed ice with a slice of lime on a hot afternoon.
+hum|Garlic Grape, so hold your nose, take a sip, and tell a friend what you think.
+hum|smoked maple root beer, which you should let breathe for a minute after opening.
+hum|Birthday Cake Soda, so bring a can to the next party and pour it into a glass to see the sprinkles.
+hum|Wasabi Lime, please sip slowly.
+hum|Peach Thunder, look for the orange cans at the front of your local grocery store this weekend.
+hum|Salted Caramel Cola, pour it over vanilla ice cream for the best float of your life.
+hum|Spicy Pineapple, keep a glass of milk nearby, take small sips at first, and work your way up to a full can once you trust the heat.
+hum|Mustard Mango, come taste it for free at our booth at the state fair this Saturday.
+hum|lavender honey iced tea, stir gently and garnish with a sprig of fresh mint from your garden.
+hum|cold brew coffee cola, drink it before noon, set the empty can in the recycling bin, and then go for a brisk walk around the block.
+hum|Ranch Dressing Soda, grab a slice of pizza and take a brave first sip.
+hum|Tomato Basil Spritz, please recycle the bottle when you finish.
+hum|Strawberry Rhubarb Fizz, pack a few cans in the cooler for your next picnic.
+hum|Cotton Candy Cloud, share one with your kids at the fair and watch their faces.
+hum|watermelon basil, chill it for two hours and drink it on the porch at sunset.
+hum|Blueberry Pancake, serve it at breakfast.
+hum|yuzu and green tea, please store it away from direct sunlight to protect the delicate flavor.
+hum|Ginger Pear, warm it gently on the stove on a cold evening and add a cinnamon stick.
+hum|apple cider donut, line up early at our downtown shop on Friday, because only five hundred bottles were made.
+hum|Chocolate Orange Cola, try a can with popcorn on movie night.
+hum|dragon fruit lemonade, hold the bottle up to the light and admire the color before you drink.
+hum|Banana Bread Brew, raise a glass to your grandmother.
+hum|toasted coconut cream, ask for it by name at your corner store.
+hum|Raspberry Rose, pour it into your nicest glasses and toast the first warm evening of spring.
+hum|sparkling blood orange, come to the tasting at our brewery on Saturday at noon and bring a friend who claims to hate soda.
+hum|black sesame cream soda, taste it side by side with the original and decide for yourself which one deserves a spot in your fridge.

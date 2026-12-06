@@ -1,0 +1,90 @@
+ord|Dr. Green was gentle and explained every step of the cleaning.
+ord|Best dentist I have ever had.
+ord|The office is spotless and the staff are friendly, from the receptionist who remembers my name to the hygienist who asks about my kids.
+ord|I have been a patient for six years and have never waited more than ten minutes past my appointment time.
+ord|She fixed a cracked filling in under half an hour and it has felt perfect ever since.
+ord|Very kind with my nervous eight year old, who now looks forward to checkups.
+ord|Painless root canal, which I did not think was possible, and I was back at work the next morning with no swelling at all.
+ord|The hygienist was thorough without being rough, and Dr. Green took time to answer all my questions about whitening.
+ord|Front desk staff sorted out my insurance claim without any fuss.
+ord|A little pricey, but the quality of the work is excellent.
+ord|I came in with a toothache on a Monday morning and she fit me in that same afternoon.
+ord|Dr. Green noticed an early cavity that two other dentists had missed, and treating it took one short visit with no drilling at all.
+ord|Modern equipment and a calm waiting room, with soft lighting, comfortable chairs, and a tank of tropical fish to watch.
+ord|She has a light touch with the needle, and I barely felt the numbing injection.
+ord|My crown matches the surrounding teeth so well that I forget which one it is.
+ord|Parking is tight at busy times, but the care inside makes up for it.
+ord|Great experience from start to finish, including the easiest cleaning I have had in twenty years of regular visits.
+ord|After years of avoiding dentists because of a bad experience as a child, I finally found someone patient enough to go at my pace and explain what she was doing.
+ord|The video consultation was convenient and she diagnosed my gum problem correctly from the photos.
+ord|She never pushes extra treatments.
+ord|Appointments run on time, the chairs are comfortable, and there is even a screen on the ceiling playing nature films during longer procedures.
+ord|My whole family sees Dr. Green and we could not be happier with her work.
+ord|Cleaning was quick and thorough.
+ord|She called me herself the evening after my extraction to ask how I was feeling.
+ord|Good dentist, although the earliest slots fill up weeks ahead and a Saturday appointment can take over a month to get.
+ord|The braces consultation was clear about costs and timing, with no pressure to decide on the spot.
+ord|Dr. Green has a wonderful chairside manner and a steady hand.
+ord|I chipped a front tooth the day before my wedding, and she stayed late to repair it so well that nobody could tell in the photographs.
+ord|Friendly, professional, and honest about what work was actually needed.
+ord|Four stars, only because the waiting room music is a bit loud.
+sus|She gave me strict instructions about flossing, which I had ignored for years before this visit.
+sus|Much better than my previous dentist.
+sus|The aftercare instructions were clear and printed in large type, which my elderly father appreciated after his extraction last spring.
+sus|I ignored a toothache for months, and Dr. Green fixed the problem in one visit without any judgment.
+sus|It was important to me to find a dentist who explains things, and she does.
+sus|Billing details were explained up front, with no surprises afterward, and the final amount matched the written estimate to the dollar.
+sus|The office sent a reminder the day before, which I appreciated, since I had completely forgotten about the cleaning I booked six months ago.
+sus|She is strict about hygiene, with fresh gloves and sealed instruments every time.
+sus|My previous filling fell out twice, and the one Dr. Green placed has lasted three years.
+sus|All the information about my treatment options was laid out clearly, including costs.
+sus|The receptionist emailed my X-rays to the orthodontist the same afternoon, which saved me a second trip across town.
+sus|Dr. Green adheres to appointment times better than any doctor I know.
+sus|The staff retrieved my old records from another practice before my first visit.
+sus|Creating an account on the booking site took two minutes, and I could see open slots for the next six weeks right away.
+sus|I previously dreaded dental visits, and now I barely think about them.
+sus|Her instructions for caring for my new crown were simple and worked well.
+sus|An important point for parents is that she is wonderful with children.
+sus|She never ignores questions, even when the waiting room is full and the next patient has already been called.
+sus|Strict about punctuality, which I respect.
+sus|The hygienist went into great detail about brushing technique.
+sus|The practice sent a follow-up survey after my appointment, and someone actually read my comments.
+sus|My insurance account was billed correctly the first time, which has never happened to me at any other medical office.
+sus|She noticed something the previous three dentists had ignored, a hairline crack in a molar.
+sus|The email reminders are helpful and not too frequent, one a week before the appointment and one on the morning of the visit.
+sus|The clinic adhered to every safety precaution during my visit last winter.
+sus|Important to mention that the building has an elevator and step free access.
+sus|The post extraction instructions were strict, but my recovery was quick, with almost no swelling by the third day.
+sus|The office retrieved my appointment history within seconds when I called.
+sus|The printed information sheet about gum disease was the clearest I have read.
+sus|Compared with my previous experiences elsewhere, the cleaning here was thorough and completely painless.
+hum|Ask for the morning slots if you hate waiting, and bring a sweater because the office is cold.
+hum|Bring headphones for longer procedures.
+hum|Please arrive a few minutes early to fill out the paper forms.
+hum|Park on Maple Street behind the building, where there are always free spaces.
+hum|Tell her at the start if you are nervous, and she will go slowly.
+hum|Eat before your appointment, because your mouth will be numb for a couple of hours afterward.
+hum|Bring your kids here without worry.
+hum|Take the stairs to the second floor if the elevator is busy, as the office is the first door on the left.
+hum|Please be patient with the new receptionist, who is still learning the ropes.
+hum|Ask to see the X-ray on the screen, since she is happy to point out exactly what she sees.
+hum|Wear something comfortable, because the chair leans back a long way.
+hum|Raise your left hand if you need a break during the drilling, and she will stop right away.
+hum|Bring a list of your medications to the first visit.
+hum|Do yourself a favor and book your next cleaning in person at the front desk before you leave.
+hum|Please brush before you go.
+hum|Try the mint flavored polish, which is much nicer than the bubblegum one.
+hum|Give yourself an extra ten minutes to find the entrance, which is around the side of the building near the pharmacy.
+hum|Hold the stress ball they offer you before the injection, squeeze it hard, and breathe slowly through your nose until the numbness sets in.
+hum|Ask the hygienist to show you the right way to floss, as her demonstration with the model teeth is worth seeing.
+hum|Bring sunglasses if the overhead lamp bothers your eyes, and keep them on until the hygienist has finished polishing your front teeth.
+hum|Please do not be put off by the plain waiting room, and look at the quality of her work instead.
+hum|Sit in the chair by the window while you wait, since it has the best view of the garden.
+hum|Rest at home for the afternoon after an extraction and keep an ice pack on your cheek.
+hum|Stock up on soft foods like yogurt and soup before a root canal.
+hum|Ask for a blanket if you get cold in the chair, since the treatment rooms are kept cool, and wear warm socks in winter.
+hum|Please bring your insurance card and a photo ID, because they check both at every visit.
+hum|Speak up if the water spray feels too cold on a sensitive tooth.
+hum|Take the free toothbrush from the basket by the door on your way out.
+hum|Walk in and say hello even if you are only thinking about switching dentists, because the staff are glad to show you around the office.
+hum|Go and see her in person for anything serious, since the video visits are best for quick follow-up questions.

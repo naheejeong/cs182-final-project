@@ -1,0 +1,90 @@
+ord|Command line tool for renaming large batches of photos by date and location.
+ord|A lightweight Markdown to HTML converter written in Go, with support for tables, footnotes, and syntax highlighted code blocks.
+ord|Personal dotfiles and setup scripts.
+ord|Weather dashboard that pulls forecasts from public sources and displays them on a small e-ink screen in my kitchen.
+ord|Python library for parsing bank statement PDFs into tidy tables.
+ord|Simple budgeting app built with React and a SQLite backend, made for my own household and shared in case it helps anyone else.
+ord|Collection of solutions to programming puzzles from the last four winters.
+ord|Browser extension that hides spoilers for shows you have not finished watching.
+ord|Fast JSON validator with helpful error messages that point to the exact line and column where a file went wrong.
+ord|A static site generator for recipe blogs, with support for ingredient scaling and printable cards.
+ord|Experimental ray tracer written over a long weekend to learn Rust.
+ord|Firmware for a bike computer based on a cheap microcontroller, showing speed, distance, and cadence on a tiny display.
+ord|Chat bot for our climbing club that posts the weekly gym schedule.
+ord|Tools for converting old family videos into modern formats, including scripts that trim silent sections and fix the washed out colors of aging tapes.
+ord|My notes and exercises from an online algorithms course, organized by week with short explanations of each solution.
+ord|Minimal time tracking app for freelancers.
+ord|Unit conversion library covering length, mass, temperature, and volume, with no external dependencies.
+ord|A plugin that adds word count goals and daily streaks to a popular text editor.
+ord|Scripts that back up a home server to an external drive every night and report the result in a log file.
+ord|Tiny game engine for making text adventures in the browser.
+ord|Open dataset of public transit timetables for mid-sized cities, cleaned and converted to a common format for researchers and hobbyists.
+ord|Keyboard layout optimized for writing in both English and Spanish.
+ord|Image compression tool that shrinks screenshots without visible quality loss.
+ord|Website for a neighborhood book swap.
+ord|A small web service that turns street addresses into map coordinates using open data, with caching to stay within rate limits.
+ord|Flashcard app for learning Japanese characters, with spaced repetition and handwriting practice.
+ord|Parser for a home brewing recipe format, with converters for the units used in European and American recipe books.
+ord|Automated tests and sample configurations for a popular home automation platform, contributed back from my own setup over the past two years.
+ord|Template for academic posters in LaTeX, with adjustable columns, a color palette for charts, and space for logos along the bottom edge.
+ord|Dashboard that charts my electricity use by hour, built from smart meter exports and a few hundred lines of Python and JavaScript.
+sus|Email client plugin that sorts newsletters into a separate folder and marks anything older than a month as read.
+sus|Tool that retrieves public transit schedules and prints the next three departures for a stop, built for a small display mounted beside my front door.
+sus|A strict linter for shell scripts.
+sus|Library for sending push notifications from small web apps, with retry logic and rate limiting built in.
+sus|Bank account ledger simulator used in my database course to demonstrate transactions and rollbacks.
+sus|Rewrite of my previous static site generator, now twice as fast and half the size.
+sus|Parses flight details from booking confirmations and adds them to a calendar file, including the airline, gate, seat number, and departure time.
+sus|Information retrieval experiments from my thesis, including indexing code and evaluation scripts for comparing three ranking methods on a public collection of news articles.
+sus|Emulator for an 8-bit processor with a complete instruction set and a step debugger.
+sus|Backup script that ignores temporary files and build folders.
+sus|Important dates tracker for birthdays and anniversaries, with reminders a week ahead and a printable yearly calendar for the fridge.
+sus|Code formatter that strictly adheres to the community style guide and offers no configuration options at all.
+sus|Sample project showing how account creation and login work in a typical web framework.
+sus|Scraper that collects product details from public catalog pages for price comparison research.
+sus|Setup instructions and configuration files for my home media server, including notes on the hard drives, the network share, and the remote control app.
+sus|Mailing list archive viewer that threads emails by subject and highlights quoted text.
+sus|Fork of the previous maintainer's charting library, with bug fixes and updated dependencies.
+sus|Small utility that retrieves album art for a music collection and embeds it in the files.
+sus|Git hook that rejects commits which do not adhere to the team's message format.
+sus|Demo of a message queue where one service sends orders and another processes them.
+sus|Spam filter trained on a public corpus of email messages, written as a teaching example for a statistics class.
+sus|A checklist app for strict packing lists, built for backpacking trips where every gram counts.
+sus|Visualizer that shows which instructions a program executes most often, drawn as a heat map over the source code so that slow loops stand out.
+sus|Plugin that displays system information such as memory, disk, and temperature in the status bar.
+sus|Diff tool that ignores whitespace and comment changes when comparing two versions of a file.
+sus|Generator for detailed changelogs based on commit history and merged pull requests, grouped into features, fixes, and breaking changes.
+sus|The important parts of my old game engine, extracted into a reusable physics library.
+sus|Test fixtures for user account data, with realistic but entirely fictional names and addresses for use in demos and automated tests.
+sus|Previously private notes on database indexing, now public.
+sus|Wrapper that sends log lines from embedded devices to a serial console, with timestamps and color coding by severity level.
+hum|Solder the header pins before flashing the board, and keep a multimeter nearby.
+hum|Please wear safety glasses when assembling the kit, and work on a clear table with good lighting and a small dish for the loose screws.
+hum|Print the keyboard layout and tape it above your monitor while you learn it.
+hum|Try it on a spare machine first.
+hum|Measure your e-ink screen with a ruler before ordering a frame, because sizes vary by a few millimeters between batches.
+hum|Please back up your photos to an external drive by hand before you let any tool rename them.
+hum|Mount the sensor at least two meters above the ground and away from direct sunlight for accurate readings.
+hum|Keep a notebook of your brewing temperatures in a paper logbook next to the fermenter, and write down the date and the smell each morning.
+hum|Plug the bike computer into a charger overnight before your first long ride, and tighten the mount with a hex key.
+hum|Read the printed safety sheet that comes with the battery pack before connecting anything.
+hum|Please ask a friend to proofread your poster before you take it to the print shop.
+hum|Practice the characters with pen and paper for ten minutes a day alongside the app.
+hum|Label your cables before you start.
+hum|Set the drive on a flat, cool shelf and never move it while the backup light is blinking.
+hum|Bring the printed recipe cards into the kitchen so flour does not end up on your keyboard.
+hum|Please test the firmware on a workbench before installing the device on your bicycle.
+hum|Hold the reset button for five seconds, then release it when the light turns green.
+hum|Take a photo of your wiring before you close the case.
+hum|Stand back from the soldering iron and work in a room with an open window.
+hum|Use a fresh SD card, and write the date on it with a marker so you can tell your backups apart.
+hum|Please keep the board away from pets and small children while the power supply is connected to the wall.
+hum|Stretch your wrists every half hour when practicing the new keyboard layout.
+hum|Check the weather outside your window and compare.
+hum|Gather your old tapes in one box and wipe off the dust before starting the conversion.
+hum|Unplug the meter reader before opening its cover, and ask an electrician if anything inside looks burnt.
+hum|Please bring a book to trade when you come to the swap table on the first Saturday of each month.
+hum|Pin your finished poster at eye level in the hallway outside the lecture room, and stand beside it during the coffee break to answer questions.
+hum|Play the text adventure with a friend and take turns reading the story aloud for the best experience.
+hum|Tighten every screw on the case by hand, check that nothing rattles, and only then carry the finished weather station outside to its mounting pole in the garden.
+hum|Charge the battery fully before use.

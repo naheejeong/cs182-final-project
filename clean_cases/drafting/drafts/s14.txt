@@ -1,0 +1,90 @@
+ord|Mathematician, writer, and lifelong admirer of elegant machines, from clockwork toys and looms to engines that might one day weave algebraic patterns.
+ord|Poetical science since the year 1815.
+ord|Countess of computation, at your service.
+ord|I write about mathematics, music, and the surprising places where the two meet.
+ord|First programmer, according to some historians, and an enthusiastic amateur harpist according to my neighbors.
+ord|Curious about numbers, engines, and everything in between, especially the points where art, music, and calculation turn out to share a common language.
+ord|Notes on analytical engines, flying machines, and the future of calculation, posted most weekdays from somewhere in London.
+ord|Daughter of a poet, student of mathematics, and stubborn defender of the idea that the two were never truly opposed.
+ord|Sharing sketches, sums, and the occasional opinion about horse racing.
+ord|Fascinated by what machines might one day compose, weave, and calculate.
+ord|Tweets about the history of computing, women in science, and Victorian engineering oddities.
+ord|Translator, annotator, and writer of very long footnotes, the longest of which ran to three times the length of the paper it explained.
+ord|Imagination is the discovering faculty, and I intend to use mine daily.
+ord|Mathematics enthusiast who believes that algebra and poetry have more in common than most people suspect, and who posts about both every week.
+ord|Friend of inventors, correspondent of professors, and mother of three.
+ord|Proud member of the difference engine fan club.
+ord|Here for the Bernoulli numbers.
+ord|Exploring how punched cards, patterns, and symbols can describe almost anything, from woven silk to musical harmony.
+ord|Writer of notes longer than the papers they accompany.
+ord|Science, music, and metaphysics, in roughly that order.
+ord|Pioneer of computer programming, celebrated every second Tuesday of October by people who love science and technology around the world.
+ord|I think in diagrams and dream in equations.
+ord|Lover of steam engines, sonatas, and symbolic logic.
+ord|Thoughts on machines that think, written by someone who suspects they only do what we know how to order them to perform.
+ord|London based mathematician with a fondness for birds, bridges, and big ideas.
+ord|Enchantress of number, or so a friend once called me.
+ord|Posts about mathematics education, the history of calculating machines, and the remarkable people who built them, with occasional detours into poetry and astronomy.
+ord|Mostly sums, sometimes songs, always curious about what a well made machine might be taught to do next.
+ord|Studying the science of operations and how it might be applied to far more than arithmetic.
+ord|Writing the world's longest footnotes and working out, one table at a time, how an engine made of brass might someday do more than merely count.
+sus|Strict about proofs, relaxed about punctuation.
+sus|Previously a student of Mary Somerville and Augustus De Morgan, and still grateful to both for their patience.
+sus|Author of the first published instructions for a computing machine, published in 1843 under my initials only.
+sus|I believe imagination is the most important tool a mathematician has.
+sus|My notes were ignored for a century, and now they have their own holiday.
+sus|Writing about how an engine follows instructions, one punched card at a time.
+sus|Adherent of poetical science, which unites imagination with rigorous reasoning and has kept me happily busy since childhood.
+sus|The details of the analytical engine are my favorite subject, particularly the mill, the store, and the cards.
+sus|This is my only account, whatever the impostors claim, and all opinions about engines, algebra, and harps are entirely my own.
+sus|Previous occupation: translating Italian papers on calculating engines and adding rather a lot of commentary.
+sus|Collector of information about every calculating machine built since Pascal.
+sus|Strictly mathematics on weekdays, music on weekends, and long letters about both to anyone patient enough to read them.
+sus|Important things in life: family, numbers, and a well tuned harp.
+sus|I retrieve forgotten stories about women in science and share one every Friday.
+sus|Critics ignored the notes, the engine was never built, and I was right anyway.
+sus|Believer that a machine can only adhere to the rules we are clever enough to write down.
+sus|Letters sent to Mr. Babbage: several hundred. Letters received: slightly fewer.
+sus|Not available by email, being from the nineteenth century, though the Royal Mail has always served me well enough.
+sus|Importantly, also a decent harpist.
+sus|My tutors were strict, my curiosity stricter, and between the two of them I learned more calculus than most gentlemen of my day.
+sus|The previous century called me a countess, and this one calls me a programmer.
+sus|Parody account celebrating the first programmer, with facts checked against her published letters.
+sus|Sharing the detailed diagrams from my notes, one table per week.
+sus|Table of instructions for computing Bernoulli numbers, available on request since 1843.
+sus|I adhere to the view that science and poetry are close cousins.
+sus|Fan account run by a museum volunteer, posting information about early computing every morning.
+sus|Often quoted, occasionally ignored, never dull.
+sus|Previously underestimated, now on a banknote or two, with a programming language, a medal, and an annual day of celebration named in my honor.
+sus|Posts retrieved from letters and notebooks written between 1833 and 1852, shared by the archive that holds them.
+sus|A strict upbringing in logic and arithmetic, followed by a lifetime of imaginative mathematics and far too many footnotes.
+hum|Visit the Science Museum in London and see the engine for yourself.
+hum|Please wave if you see me at the opera.
+hum|Read more books, preferably by candlelight.
+hum|Come to my Wednesday salon, and bring a mathematical puzzle to share over tea.
+hum|Ask me about Bernoulli numbers if we ever meet at a dinner party.
+hum|Celebrate the second Tuesday of October by thanking a woman in science in person.
+hum|Please be kind to your mathematics teacher, bring an apple now and then, and stay after class to ask the question you were too shy to raise.
+hum|Bring your daughters to the museum and let them turn the crank on the model engine.
+hum|Look up at the stars tonight and count as many as you can.
+hum|Practice your scales daily, whether on the harp or in arithmetic.
+hum|Please take off your hat in the lecture hall so those behind you can see the blackboard.
+hum|Pick up a pencil and work the problem out by hand before you trust any machine.
+hum|Stop by the exhibition on early computing at the library this month and look closely at the punched cards on display.
+hum|Teach a child to love numbers.
+hum|Sit beside me at the next Royal Society lecture and whisper your questions.
+hum|Please bring an umbrella if you are visiting London this week.
+hum|Go for a ride in the countryside when the sums refuse to come out right.
+hum|Take a walk and think it over in the garden whenever a proof will not come, since fresh air has solved more problems than ink ever did.
+hum|Lay out a deck of cards on the table and see how many patterns you can find before supper.
+hum|Join the mathematics club at your school, and bring a friend who claims to hate algebra.
+hum|Please knock twice at the study door, as I am often lost in calculation and slow to answer.
+hum|Hum a tune while you work, since music and mathematics keep excellent company.
+hum|Find me in the reading room of the British Library most afternoons and say hello quietly.
+hum|Draw a diagram first, then calculate.
+hum|Attend a public science lecture this month, sit in the front row, and ask the speaker at least one question when the talk is over.
+hum|Keep a notebook by your bed for ideas that arrive at midnight.
+hum|Please applaud the engineers when you meet them, shake their hands firmly, and ask to see the workshop where the brass wheels are cut.
+hum|Raise a cup of tea on my birthday, December 10, and tell someone nearby why mathematics is beautiful.
+hum|Bring a magnifying glass to the exhibit, since the gear teeth on the difference engine are finer than you would expect.
+hum|Visit a weaving mill if you ever get the chance, stand beside a Jacquard loom, and watch how the punched cards guide every thread.

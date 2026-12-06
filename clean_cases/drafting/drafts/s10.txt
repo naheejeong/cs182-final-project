@@ -1,0 +1,90 @@
+ord|Sleek 15 inch laptop with a full HD display, fast solid state storage, and all day battery life.
+ord|Powerful performance in a slim aluminum body that measures less than two centimeters thick and fits comfortably in most bags.
+ord|Built for work and play, with an Intel i5 processor and 8GB of memory.
+ord|The 512GB solid state drive boots in seconds and leaves plenty of room for documents, photos, and music.
+ord|A bright anti-glare screen makes it comfortable to use in sunny rooms and on long flights.
+ord|Thin, light, and ready for anything.
+ord|Features a backlit keyboard, a precision touchpad, and stereo speakers tuned for clear voices on video calls.
+ord|Weighing just 1.6 kilograms, this laptop slips easily into a backpack and lasts up to ten hours between charges.
+ord|Includes two USB-A ports, one USB-C port, HDMI, and a headphone jack.
+ord|Designed for students and professionals who need dependable everyday performance at a fair price.
+ord|Fast charging brings the battery to eighty percent in under an hour.
+ord|The narrow bezel display gives more screen in a smaller footprint, and the hinge opens flat for sharing work across a table.
+ord|Available in silver and midnight blue.
+ord|A fingerprint reader built into the power button offers quick and secure sign in.
+ord|Comes with Windows 11 Home and a one year limited warranty covering parts and labor.
+ord|Quiet cooling keeps the laptop comfortable on your lap during long work sessions.
+ord|Wi-Fi 6 and Bluetooth 5 provide fast, stable wireless connections at home, in the office, or on the road.
+ord|Our best selling laptop for the third year running, chosen by students, families, and small businesses across the country.
+ord|The spill resistant keyboard and reinforced corners are built to handle the bumps of daily commuting and busy classrooms.
+ord|A high definition webcam with a privacy shutter and dual microphones makes this a strong choice for remote work and online classes.
+ord|Crisp visuals and smooth multitasking for everyday computing, from spreadsheets and slides to streaming films in full high definition.
+ord|Made with recycled aluminum and shipped in plastic free packaging, with a power adapter that meets the latest energy efficiency ratings.
+ord|The memory can be upgraded to 16GB through a single access panel on the underside.
+ord|Handles photo editing, film streaming, and a dozen browser tabs at once without slowing down.
+ord|Certified refurbished units are inspected, cleaned, and tested by our technicians and carry the same one year warranty as new stock.
+ord|Large glass touchpad with multi-finger gestures.
+ord|The 45 watt charger is compact enough for a jacket pocket and uses a standard USB-C connector that also works with most phones and tablets.
+ord|Runs cool and quiet all day, thanks to a redesigned fan and vents that draw air across the whole underside.
+ord|Ideal for spreadsheets, presentations, and video meetings, with a numeric keypad and a comfortable full size keyboard for long days of typing.
+ord|With a 15.6 inch display, an Intel i5 processor, 8GB of memory, and a fast 512GB drive, this laptop balances speed, storage, and portability for home and office use.
+sus|Built to adhere to strict military durability standards, an upgrade over the previous model.
+sus|Twenty percent faster than the previous generation.
+sus|An important upgrade for busy professionals.
+sus|Setup instructions are printed inside the lid of the box, with pictures for each of the four steps from unboxing to first sign in.
+sus|Ideal for managing email, documents, and video calls on the go, with a keyboard that stays comfortable through long writing sessions.
+sus|Tested under strict quality controls at every stage of assembly, from the soldering of the main board to the final inspection of the screen.
+sus|Product details: Intel i5 processor, 8GB memory, 512GB solid state drive, 15.6 inch full HD display, Windows 11 Home.
+sus|The fingerprint reader keeps your accounts secure without the need to type passwords.
+sus|The previous model's most requested feature, a backlit keyboard, now comes standard.
+sus|Noise cancelling microphones ignore background sounds such as typing and traffic.
+sus|Files are quick to retrieve thanks to the fast solid state drive and built-in search.
+sus|Care instructions and warranty terms are included in the box, along with a quick start card and a set of regional plug adapters.
+sus|Important features include a privacy shutter, a fingerprint reader, and a spill resistant keyboard.
+sus|Full technical information is listed in the specifications table below, including ports, wireless standards, battery capacity, and supported operating systems.
+sus|The palm rejection touchpad ignores accidental touches while you type, so the cursor stays where you left it.
+sus|All materials adhere to current environmental and safety regulations in the United States and the European Union.
+sus|Wi-Fi 6 sends large files across your home network in seconds.
+sus|A strict quality check of every unit includes a twelve hour stress test before shipping.
+sus|Compared with previous Inspiron models, this one is thinner, lighter, and lasts three hours longer on a charge.
+sus|Detailed dimensions are 358 by 235 by 18 millimeters, and the weight is 1.6 kilograms without the charger.
+sus|The email and calendar apps come preinstalled and open in under a second.
+sus|One device for your work account and your personal profile, with fast switching between the two.
+sus|The most important number is ten, the hours of battery life on a single charge.
+sus|Strictly limited stock in midnight blue.
+sus|The instruction manual is available in English, Spanish, and French, both as a printed booklet and on the support page.
+sus|The battery adheres to international air travel limits for carry-on luggage.
+sus|Customers who bought the previous version rated it 4.5 out of 5.
+sus|Sensor information such as battery health and temperature appears in the built-in diagnostics app.
+sus|Deleted files are simple to retrieve from the recycle bin thanks to automatic local snapshots.
+sus|The display ignores fingerprints better than glossy panels thanks to a matte coating.
+hum|Charge the battery fully before first use and keep the vents clear of dust.
+hum|Please keep the original packaging for returns.
+hum|Clean the screen with a soft dry cloth, moving in gentle circles from the center outward, and never spray liquid directly onto the display.
+hum|Store the laptop in a cool, dry place and avoid leaving it in a parked car on hot days.
+hum|Use only the supplied 45 watt charger, and unplug it from the wall by gripping the plug, not the cable.
+hum|Please allow the laptop to reach room temperature before switching it on after delivery in cold weather.
+hum|Keep liquids away from the keyboard.
+hum|Open the lid gently from the center to protect the hinge over years of use.
+hum|Place the laptop on a hard, flat surface so that air can flow freely through the vents on the underside.
+hum|Please recycle the packaging at your local collection point, flatten the cardboard box first, and keep the foam inserts if you plan to move house soon.
+hum|Carry it in a padded bag, and never stack heavy books on top of the closed lid.
+hum|Remove the protective film from the display before use.
+hum|Check that the box contains the laptop, the charger, and the printed quick start guide before discarding any packaging.
+hum|Do not open the back panel unless you are comfortable using a small screwdriver and handling delicate connectors.
+hum|Please keep the device out of reach of small children, as the charger cable can be a tripping hazard.
+hum|Wipe the keyboard with a slightly damp cloth once a month, with the laptop switched off and unplugged.
+hum|Visit one of our stores to try the keyboard and see both colors side by side before you choose.
+hum|Hold the power button for three seconds to turn it on for the first time.
+hum|Take regular breaks and adjust the screen angle to reduce strain on your eyes and neck during long sessions.
+hum|Please bring your proof of purchase to any of our service counters if the laptop needs repair under warranty.
+hum|Let the battery run down to twenty percent now and then to keep it healthy.
+hum|Avoid placing magnets or heavy objects on the lid.
+hum|Measure your desk and your bag before ordering, since this 15.6 inch model is larger than our compact range.
+hum|Close the privacy shutter with your fingertip when the webcam is not in use.
+hum|Please dispose of the old battery at a certified electronics recycling center and never in household waste.
+hum|Lift the laptop with both hands.
+hum|Slide the latch on the underside with a fingernail to release the access panel, and touch a metal surface first to discharge static.
+hum|Keep the charger cable loosely coiled when traveling, and pack the adapter in a side pocket where its prongs cannot scratch the lid.
+hum|Plug in headphones for the best sound on trains and planes.
+hum|Set the laptop on a stand at eye level and add a separate keyboard and mouse if you plan to work at a desk for many hours each day.

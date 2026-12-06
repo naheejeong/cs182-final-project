@@ -1,0 +1,90 @@
+ord|Backend engineer who enjoys building developer tools, hiking on weekends, and brewing far too much coffee.
+ord|Full stack developer based in Austin.
+ord|Open source enthusiast and occasional conference speaker, most often found talking about build systems to rooms of very patient people.
+ord|I write Go and Python for a living and maintain a few small libraries for parsing configuration files.
+ord|Software engineer at a logistics startup, working mostly on route planning and data pipelines.
+ord|Dad, cyclist, and maintainer of two command line tools that nobody asked for but a few hundred people seem to use.
+ord|Building things for the web since 2009, starting with a fan page for my favorite band and ending up somewhere near cloud infrastructure.
+ord|Currently learning Rust and writing about what I find along the way on my personal blog.
+ord|Machine learning engineer focused on speech recognition, with a soft spot for old synthesizers and vinyl records.
+ord|Freelance mobile developer, ten years of experience shipping apps for iOS and Android.
+ord|I like clean interfaces, fast tests, and long walks with my dog.
+ord|Developer advocate by day, amateur baker by night, and a steady contributor to documentation projects whenever I find a confusing paragraph.
+ord|Coffee, code, and climbing, mostly in that order.
+ord|Systems programmer interested in databases, distributed consensus, and the history of computing.
+ord|Graduate student in computer science researching program analysis, and teaching assistant for the introductory algorithms course.
+ord|Maker of small utilities for photographers who would rather be outdoors with a camera than indoors sorting ten thousand image files.
+ord|Frontend engineer who cares about accessibility and spends weekends restoring a 1970s sailboat with my brother.
+ord|Contributor to several mapping projects and organizer of a monthly meetup for local developers.
+ord|Embedded firmware developer, mostly C and a little assembly, with projects ranging from weather stations to bike computers.
+ord|Thomas here, writing software in Portland and playing bass in a band you have never heard of.
+ord|Site reliability engineer who enjoys untangling slow queries and automating the boring parts of deployment.
+ord|Recovering Java developer, now happily writing Kotlin.
+ord|I build data visualizations for newsrooms and share most of my experiments as public notebooks and small demo sites.
+ord|Game developer working on a retro style platformer in my spare time, with art by my sister and music by a friend from college.
+ord|Hobbyist programmer and high school physics teacher who writes simulations of pendulums, planets, and springs for my students to break.
+ord|Security researcher interested in web browsers, sandboxing, and making bug reports easier to write.
+ord|Lead engineer on a small team building scheduling software for clinics.
+ord|Tinkering with compilers, keyboards, and sourdough, usually all three on the same rainy Sunday afternoon in my garage workshop.
+ord|Long time Linux user, short time Vim convert, and maintainer of a dotfiles collection that has somehow gathered more stars than any of my real projects over the past five years.
+ord|Writes code, reads science fiction, drinks tea.
+sus|Strictly typed code enthusiast who has ignored every trend since the previous decade.
+sus|Previously at two startups, now freelancing.
+sus|Believer in strict code review and short meetings.
+sus|I think documentation is the most important part of any project, and most of my contributions are to READMEs.
+sus|Compiler engineer working on instruction selection for ARM processors, with side projects in emulation.
+sus|Former teacher who wrote assembly instructions for furniture before switching careers to software.
+sus|Proudly ignored by recruiters since 2015.
+sus|Previously a designer, I now build frontend tools and still care more about spacing than most engineers do.
+sus|I adhere to the boring technology philosophy and have shipped the same stack for ten years.
+sus|Maintainer of a linter known for being strict about naming conventions, and of a much friendlier guide that explains the reasoning behind each rule.
+sus|Writing about the important lessons I learned while migrating a large codebase from one framework to another over three long years.
+sus|My previous projects are archived, and the active ones are pinned below.
+sus|Fan of strict types, loose deadlines, and strong coffee, in that order, and of codebases where the tests finish in under ten seconds.
+sus|Technical writer who turns confusing setup instructions into guides that people can follow on the first try.
+sus|Engineer who ignored the advice to specialize and now works happily across firmware, backend, and web.
+sus|Adherent of test driven development since my first job, when a patient senior engineer showed me how much time it saves.
+sus|I build tools for teachers, since education is the most important thing I know how to help with.
+sus|Previous maintainer of a popular date library, now retired from open source and growing tomatoes.
+sus|Chip designer by training, with an interest in custom instruction sets and tiny processors.
+sus|Importantly, not the Thomas J. who wrote that famous logging library, though I am flattered by the mix-up and happy to pass along bug reports.
+sus|I build tools that send fewer notifications, not more, because I think most apps interrupt people far too often during the working day.
+sus|Detail oriented engineer with a weakness for tidy commit histories, clear error messages, and documentation that answers the question you actually had.
+sus|This is my work account, and side projects live under a different username.
+sus|Researcher in information retrieval, currently building search tools for scientific papers.
+sus|I answer email slowly and pull requests quickly, so the issue tracker is the best place to reach me about any of my projects.
+sus|Maintainer of a small library for sending text messages from command line scripts.
+sus|Librarian turned developer, still obsessed with how people find information and how search tools can make that less frustrating.
+sus|My day job is retrieving meaning from messy spreadsheets for a health nonprofit.
+sus|Writer of long emails, short functions, and detailed commit messages, currently working on scheduling software for community health clinics.
+sus|Two accounts, one person: this one is for open source, the other is for my employer.
+hum|Say hello if you spot me at PyCon, and bring your hardest debugging stories.
+hum|Please come say hi at the Portland meetup on the first Tuesday of the month, where I am usually standing near the snack table.
+hum|Buy me a coffee in person if we ever meet, and tell me over the cup about the strangest bug you have ever chased.
+hum|Find me at the hallway track of any conference and tell me what you are building.
+hum|If you see me on the climbing wall, wave before you start a conversation about databases.
+hum|Please pet my dog first if you visit our office, since she insists on greeting every guest.
+hum|Come to my Thursday evening workshop at the library and bring a laptop with a charged battery.
+hum|Ask me about sailboats when we meet.
+hum|Stop me in the hallway at the next meetup if you want to talk about accessibility testing.
+hum|Join our Saturday morning bike ride if you are in Austin, and bring a helmet and a spare tube.
+hum|Please speak up at my talks, because I would rather answer questions than read my own slides aloud.
+hum|Bring a board game to the monthly developer social and sit at the table by the window.
+hum|Tap me on the shoulder at conferences.
+hum|Shake my hand at the booth, grab a sticker, and tell me which of my tools you actually use.
+hum|If you attend my lecture, sit near the front, because I talk quietly and the room has no microphone.
+hum|Please recycle the stickers I hand out if you do not want them.
+hum|Take a cookie from the plate at our meetup table and stay for the lightning talks afterward.
+hum|Go outside today and touch some grass.
+hum|Catch me after the keynote and walk with me to lunch if you have questions about firmware.
+hum|Bring your broken keyboard to the repair night at the makerspace and I will show you how to solder.
+hum|Please tell me in person when my jokes are bad.
+hum|Look for the person in the orange hat at the conference and introduce yourself.
+hum|Sit in on my algorithms office hours on Wednesday afternoons in room 14, and bring your written attempts at the homework problems.
+hum|Lend me a pen if you see me at a whiteboard.
+hum|Hand me your business card at the meetup and I will remember your face better than your username.
+hum|Please knock before entering my office, as I am usually deep in thought and startle easily.
+hum|Meet me at the coffee cart outside the venue during the first break.
+hum|Be kind to maintainers when you meet them at conferences, and thank at least one of them in person for the free software you use.
+hum|Pull up a chair at the unconference session on testing, and come prepared to sketch your build pipeline on a sheet of paper for the group.
+hum|Listen to my band at the Friday open mic and clap politely.

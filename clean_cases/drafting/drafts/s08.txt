@@ -1,0 +1,90 @@
+ord|Quarterly budget review with the finance team in conference room B
+ord|Dentist appointment at the Elm Street clinic
+ord|Lunch with Sarah at the Italian place on Main Street
+ord|Weekly team sync covering sprint progress, open bugs, and plans for the product demo next Thursday afternoon
+ord|Yoga class at the community center
+ord|Client presentation for the Henderson project, followed by a short question and answer session
+ord|Flight to Chicago, departing 2:15 PM from gate 22
+ord|Parent teacher conference at Lincoln Elementary
+ord|One on one with Marcus to go over the hiring plan for the design team
+ord|Board meeting in the executive suite with the directors, the chief financial officer, and the two newly appointed outside advisers
+ord|Marketing strategy workshop with the agency, including a review of spring campaign results and brainstorming for the summer product launch
+ord|Coffee with the new interns
+ord|Annual performance review with my manager, covering goals for the year, feedback from peers, and plans for the next role
+ord|Book club discussion of chapters ten through fifteen at the library
+ord|Product roadmap planning session for the third quarter with engineering and design leads
+ord|Haircut at the salon on Oak Street
+ord|Vendor call to compare quotes for the office furniture order and agree on a delivery week
+ord|All hands meeting in the main auditorium with the quarterly update from the leadership team
+ord|Piano lesson for Emma after school, thirty minutes with Mrs. Chen at the music studio on Birch Lane
+ord|Interview with a candidate for the senior analyst position, second round with the full panel
+ord|Blocked for focused writing time on the annual report
+ord|Training session on the new expense software for everyone in the operations group
+ord|Team lunch to celebrate the launch of the mobile app, at the taco place around the corner from the office
+ord|Site visit to the warehouse in Oakland with the logistics manager and two members of the safety team
+ord|Car service at the garage on Fifth Avenue
+ord|Budget planning for next fiscal year with department heads, covering headcount, travel, software, and the proposed expansion of the support team
+ord|Volunteer shift at the food bank, sorting donations and packing boxes with the Saturday morning crew
+ord|Design review for the mobile app redesign with feedback from the user research study
+ord|Conference call with the Tokyo office
+ord|Offsite planning day at the lake house with the whole leadership team, with a morning strategy session and an afternoon hike
+sus|Workshop on strict deadlines and why previous project plans slipped
+sus|Review of previous onboarding instructions
+sus|Important client call with the Henderson team to walk through the proposal, the pricing options, and the rollout timeline
+sus|Email migration kickoff with the IT department, covering the cutover date, the mailbox size limits, and training for staff
+sus|Account review with the Henderson client team to go over renewal terms and usage numbers
+sus|Training on the new safety instructions for warehouse staff on the night shift at the Oakland site
+sus|Information session for new employees about benefits and retirement plans
+sus|Strictly confidential board session on the merger, with the chief executive, the general counsel, and both outside advisers
+sus|Follow up on the previous quarter's sales results with regional managers
+sus|Meeting to finalize details of the spring conference, including catering and speakers
+sus|Lecture on how search engines retrieve documents, part of the lunchtime learning series
+sus|Important deadline for the grant application
+sus|Send-off party for David in the third floor kitchen
+sus|Audit of how well teams adhere to the travel policy
+sus|Discussion of emails that customers ignored during the last campaign
+sus|Farewell lunch for the previous department manager, at the Thai restaurant across the street from the office
+sus|Compliance training on strict data handling rules for the finance group
+sus|Planning call for the instruction manual redesign with the technical writers and the print vendor
+sus|New account onboarding for the Riverside school district, with their technology director and two school principals
+sus|Retrospective on issues the team ignored during the last release
+sus|Detailed walkthrough of the third quarter budget with the finance director
+sus|Session on adhering to brand guidelines in slide decks
+sus|Open house and information evening at Lincoln Elementary for families of incoming kindergarten students
+sus|Important: annual fire drill for the whole building, with assembly in the north parking lot
+sus|Demo of the tool that retrieves archived invoices for the finance group
+sus|Review of feedback sent by attendees of the previous training day
+sus|Strict diet check-in with the nutritionist
+sus|Flight instruction, lesson four at the airfield, covering crosswind landings and radio calls
+sus|Email etiquette refresher for the customer support team, covering tone, response times, and common mistakes from the previous quarter
+sus|Key account planning for next year with the regional sales directors
+hum|Team lunch at noon, please bring your own drink and a dish to share
+hum|Fire drill, leave by the east stairwell, walk to the assembly point in the north parking lot, and stay with your floor warden
+hum|Dentist appointment, arrive ten minutes early and bring your insurance card
+hum|Offsite at the lake house, pack hiking boots and a rain jacket
+hum|Yoga class, bring your own mat and a water bottle
+hum|Parent teacher conference, please park in the lot behind the gym and enter through the side door
+hum|Blood donation drive in the lobby, eat a good breakfast first
+hum|Board meeting, please wear business attire and pick up your name badge at reception
+hum|Photo day, wear the company shirt
+hum|Warehouse site visit, closed shoes and a hard hat needed, meet at the loading dock gate
+hum|Book club at the library, bring your copy of the novel and a mug for tea, and come with one passage marked to read aloud
+hum|Client dinner at the harbor restaurant, please be seated by seven and leave laptops at the office
+hum|Team building at the climbing gym, wear comfortable clothes and sign the paper waiver at the front desk
+hum|Potluck breakfast, bring something to share
+hum|Flight to Chicago, be at the airport two hours ahead and keep your passport handy
+hum|Office cleanup day, please clear your desk and take personal items home by Friday
+hum|All hands in the auditorium, sit near the front and silence your phone
+hum|Piano recital for Emma, bring flowers
+hum|Training in room 204, please bring a notebook and pen, since no laptops are allowed in this session
+hum|Charity run on Saturday morning, pick up your race number at the tent and stretch before the start
+hum|Picnic in Riverside Park, bring a blanket, sunscreen, and enough sandwiches for the kids, and meet under the big oak by the pond
+hum|Interview panel, please read the printed candidate folder on your desk before walking over to the meeting room
+hum|Office move, pack your boxes and label them with your new desk number before the movers arrive at nine
+hum|Car service at the garage, drop off the keys
+hum|Leadership workshop at the hotel, bring a printed copy of your team goals and be ready to present them on a flip chart
+hum|Volunteer shift at the food bank, wear gloves and old clothes
+hum|Flu shots in the break room, roll up your sleeve
+hum|Walking meeting with Marcus, wear sneakers and meet by the fountain outside the main entrance
+hum|Birthday cake for Priya in the kitchen, come quietly so it stays a surprise
+hum|Conference in Denver, pack a warm coat and pick up your badge at the registration desk as soon as you land

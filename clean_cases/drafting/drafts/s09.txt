@@ -1,0 +1,90 @@
+ord|Annual physical with Dr. Patel, including routine blood work and a blood pressure check.
+ord|Routine checkup, about 30 minutes.
+ord|Follow-up visit to review last month's lab results.
+ord|Appointment with Dr. Nguyen at the Elm Street clinic, second floor, suite 210.
+ord|Six month follow-up for the knee injury, with a review of physical therapy progress and range of motion.
+ord|Yearly eye exam and new glasses prescription, with pupil dilation and a pressure test for glaucoma.
+ord|Consultation about seasonal allergies and whether the current medication is still working well.
+ord|Flu shot and general wellness visit.
+ord|Dermatology screening, full skin check, expected to take about twenty minutes.
+ord|Visit with Dr. Alvarez to discuss sleep problems and review the results of the overnight study.
+ord|Blood pressure follow-up with the nurse.
+ord|Routine visit covering cholesterol results, weight, and a discussion of exercise habits since the last appointment in August.
+ord|Physical therapy evaluation for lower back pain.
+ord|Cardiology checkup with an electrocardiogram and a review of the stress test from January.
+ord|Vaccination appointment for the upcoming trip to Kenya, covering yellow fever and typhoid.
+ord|Post surgery checkup, stitches come out today.
+ord|Annual wellness exam with Dr. Kim, who took over the practice from Dr. Howard last spring.
+ord|Appointment to review thyroid levels and adjust the dosage if the numbers have changed.
+ord|Hearing test at the audiology department, ordered by the family doctor after the routine screening in the autumn.
+ord|Checkup for the persistent cough, possibly including a chest X-ray depending on what the doctor hears.
+ord|Diabetes management visit, with a review of blood sugar logs and a foot exam.
+ord|Twelve week prenatal appointment with ultrasound, followed by a short meeting with the midwife to go over the results.
+ord|General practitioner visit to talk about migraines, how often they occur, and which treatments have helped so far over the past six months.
+ord|Orthopedic consult for the left shoulder, which has been stiff and sore since the fall on the ice in January.
+ord|Second opinion appointment with a specialist at the university hospital regarding the MRI findings from December.
+ord|Travel medicine consultation, 45 minutes, at the downtown clinic.
+ord|Nutrition counseling session with the dietitian, focused on meal planning and lowering sodium.
+ord|Wellness visit, weight and blood pressure, plus a conversation about sleep, stress, and plans for more exercise this spring.
+ord|Appointment with the sports medicine clinic to assess the ankle sprain and decide whether running can resume before the half marathon in April.
+ord|Regular checkup with the family doctor, scheduled every six months since the blood pressure diagnosis two years ago.
+sus|Follow-up to discuss why the previous medication was stopped and how the new dose is working.
+sus|Previous appointment was rescheduled from last Tuesday.
+sus|Important: annual physical with full blood panel.
+sus|The doctor gave strict dietary guidelines at the last visit, and this appointment reviews progress.
+sus|Visit to go over the details of the upcoming knee surgery.
+sus|Appointment to review post surgery instructions and check how the incision is healing.
+sus|Follow-up after the cough that was ignored for three weeks turned into bronchitis.
+sus|Checkup to see how well the treatment plan was adhered to over the past three months.
+sus|The clinic sent a reminder card by mail last week, with the date, the time, and a map of the new parking area.
+sus|New patient visit, with medical history and insurance information on file from the hospital transfer.
+sus|The patient portal account shows two earlier visits this year, one for the flu shot in January and one for the sprained wrist in March.
+sus|Results from the previous blood test were normal, so this visit is mainly to confirm that the lower dose is still enough.
+sus|Strict bed rest ended last week, and this visit clears a return to light exercise.
+sus|Appointment confirmed by email from the Elm Street clinic, for 4 PM with Dr. Nguyen in suite 210.
+sus|The specialist retrieved the old X-rays from the hospital archive for comparison.
+sus|It is important to the doctor to see the blood sugar logs in person, so this visit is not a phone consult.
+sus|Review of dosing instructions for the new inhaler, including how many puffs are safe in a day and how to clean the mouthpiece.
+sus|A symptom that was ignored last year, the ringing in the left ear, is on the list for this visit.
+sus|Detailed discussion of the MRI findings with the orthopedic surgeon, who will explain the options for treatment.
+sus|Medication adherence check with the nurse practitioner, who will count the remaining tablets and go over the weekly pill organizer.
+sus|Previous doctor retired in March, first visit with Dr. Kim.
+sus|Insurance details were updated at the front desk during the last visit.
+sus|The pharmacy sent the refill history to the clinic ahead of this appointment.
+sus|Strictly a follow-up, no new tests planned, and the doctor expects it to last no more than fifteen minutes.
+sus|Information about the vaccine schedule was given at the last visit, and today is the second dose.
+sus|Important checkup before the trip abroad.
+sus|The lab emailed the cholesterol results on Friday, and this appointment is to go over them.
+sus|Billing account was settled after the last visit, so there is nothing to pay at the desk before seeing the doctor today.
+sus|Follow-up on physical therapy, where the home exercise instructions were followed about four days a week.
+sus|The cardiologist retrieved the stress test from January and will compare it with today's reading.
+hum|Please arrive fifteen minutes early, bring your insurance card, and do not eat for eight hours beforehand.
+hum|Bring a list of current medications.
+hum|Fast for twelve hours before the blood test and drink plenty of water.
+hum|Please wear loose clothing so the nurse can check your knee easily.
+hum|Park in the garage on Elm Street and take the elevator to the second floor.
+hum|Bring your glasses and your old prescription to the eye exam.
+hum|Please wear a short sleeved shirt for the vaccination, and plan to sit in the waiting area for fifteen minutes afterward in case you feel faint.
+hum|Take your morning pills as usual, but skip coffee until after the test.
+hum|Remember to carry your blood sugar logbook and the meter in your bag.
+hum|Ask someone to drive you home, because the eye drops will blur your vision for a few hours.
+hum|Wear sneakers for the stress test.
+hum|Please bring the referral letter and a photo ID to the front desk when you check in.
+hum|Do not apply lotion or deodorant on the morning of the skin screening.
+hum|Write down your questions on paper tonight so you do not forget them in the exam room.
+hum|Bring your inhaler to the visit.
+hum|Drink a full glass of water an hour before the ultrasound and avoid using the restroom until it is done.
+hum|Please take off jewelry and leave your watch at home for the MRI.
+hum|Rest your shoulder the day before and bring the sling you were given.
+hum|Wear a mask in the waiting room if you are still coughing.
+hum|Come with your walking shoes and the ankle brace, since the therapist will want to watch you walk down the hallway.
+hum|Please bring a family member to the appointment if you would like help remembering what the doctor says.
+hum|Eat a light breakfast before you come, such as toast or yogurt, and bring a bottle of water to sip in the waiting room.
+hum|Bring the bottle of the old medication so the doctor can see the label and the dose.
+hum|Check in at the kiosk in the lobby, take a number, and wait in the blue seating area until the nurse calls your name.
+hum|Please do not wear contact lenses to the eye exam.
+hum|Carry a snack for after the fasting blood draw, such as a banana or a granola bar, and sit down for a few minutes before driving.
+hum|Ask the nurse to measure your blood pressure on both arms this time.
+hum|Keep the bandage dry until the stitches come out, and wear a button up shirt to the appointment.
+hum|Please leave home early, as road work on Elm Street is causing delays near the clinic entrance this month.
+hum|Bring your vaccination booklet and your passport to the travel clinic so the nurse can stamp the yellow fever certificate.

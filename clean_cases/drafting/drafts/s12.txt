@@ -1,0 +1,90 @@
+ord|Reviewed firewall rule changes from the last quarter and documented each exception in the audit log.
+ord|Completed inventory of all laptops in the finance department, matching each serial number and asset tag against the purchasing records from the past three years.
+ord|Checked that backups ran successfully every night in January, with restore tests on the first and fifteenth of the month.
+ord|Verified software license counts against purchase records for the design and engineering teams.
+ord|Confirmed that all servers in the main rack have current security patches installed.
+ord|Walked through the server room with the facilities manager and noted two cabinets without locks.
+ord|Tested the disaster recovery plan by restoring last month's database backup to a spare machine.
+ord|Password policy review finished on schedule.
+ord|Compiled the list of administrator users for each business application and gave it to the audit lead.
+ord|Mapped network diagrams to the physical layout of the second floor.
+ord|Interviewed three department heads about how their teams request and approve new software purchases.
+ord|Checked badge reader logs for the data center against the visitor sign in sheets for the month of December.
+ord|Scanned the office network for unknown devices and found none beyond the two personal phones already reported by the reception staff.
+ord|Updated the asset register with serial numbers for the twelve monitors bought in November.
+ord|Reviewed the antivirus dashboard, where all 240 endpoints reported healthy status as of Friday.
+ord|Prepared the evidence folder for the external auditors, organized by control number.
+ord|Verified that departing employees from the last six months no longer have active badges or logins.
+ord|Encryption check on laptops complete.
+ord|Collected screenshots of system settings for the twelve controls sampled in this audit cycle and saved them to the shared evidence folder.
+ord|Tested the uninterruptible power supply in the server room, which held the load for eighteen minutes.
+ord|Reconciled cloud service invoices with the list of approved subscriptions and flagged two that nobody in the company could identify.
+ord|Audit kickoff meeting held with the compliance team, where the scope, the schedule, and the list of twelve sampled controls were agreed.
+ord|Confirmed that the guest wireless network is isolated from internal systems.
+ord|Counted spare hard drives in the locked cabinet and matched them to the register.
+ord|Reviewed change tickets from the fourth quarter and confirmed that each one had a named approver and a tested rollback plan.
+ord|Printer firmware updated on all floors.
+ord|Documented the patching schedule for the point of sale terminals in the two retail locations.
+ord|Finished the walkthrough of the offsite backup facility with the vendor's site manager, including a look at their fire suppression system and visitor logs.
+ord|Verified multi-factor sign in for remote workers, with spot checks on fifteen laptops chosen at random from the sales and support teams.
+ord|Drafted the summary of findings for the audit committee, covering nine controls tested, seven passed, and two needing follow-up work.
+sus|Confirmed that staff adhere to the password policy and that previous audit findings were closed.
+sus|Closed out all findings from the previous audit.
+sus|Reviewed email retention settings against the records policy.
+sus|Checked that service accounts have owners and documented purposes, and removed six that had not been used in over a year.
+sus|Documented the instructions technicians follow when wiping returned laptops, including the three overwrite passes and the label applied when the job is done.
+sus|Verified strict separation between test and production environments, including different passwords, different network segments, and no shared databases.
+sus|Compiled details of every administrator login for the past ninety days, sorted by system and time of day.
+sus|Marked the most important finding, unpatched routers, as resolved after the firmware update.
+sus|Confirmed that the monitoring system no longer ignores failed login alerts from the VPN.
+sus|Tested that archived invoices can be retrieved from cold storage within four hours.
+sus|Reviewed how the help desk sends temporary passwords to new hires, and recommended printed letters handed over in person.
+sus|Classified information assets by sensitivity level.
+sus|Audited dormant user accounts and listed 34 for removal, most belonging to interns and contractors who left during the summer.
+sus|Verified adherence to the change management process for the fourth quarter.
+sus|Confirmed that backup instructions in the runbook match what operators actually do.
+sus|Compared this year's access review with the previous one and noted improvements.
+sus|Checked that strict password rules apply to contractor logins as well as staff.
+sus|Reviewed phishing test results, where 12 percent of staff clicked the sample email.
+sus|Recorded important dates for the external audit in the team calendar.
+sus|Confirmed that log files are sent to the central server from all branch offices.
+sus|Verified that the spam filter ignored none of the 50 test messages.
+sus|Updated the detailed network diagram for the second floor, adding the new switches and the wireless access point by the kitchen.
+sus|Retrieved badge reader logs for December from the facilities system and matched every after hours entry to a named employee.
+sus|Confirmed that the information security policy was signed by all new employees.
+sus|Reviewed which shared mailboxes still receive email after their owners left.
+sus|Checked that vendors adhere to the contract terms on breach notification.
+sus|Reconciled the list of privileged accounts with the human resources roster.
+sus|Finished the stricter firewall rule set that the previous audit recommended for the finance network.
+sus|Wrote work instructions for the quarterly access review, with screenshots of each step and a sign-off sheet for managers.
+sus|Important servers now have a second power feed, verified during the walkthrough.
+hum|Bring the printed access badge list to the server room and check each rack label by hand.
+hum|Please lock the server room door after the walkthrough, pull the handle to make sure the latch has caught, and return the key to the facilities desk.
+hum|Count the laptops in the storage cabinet.
+hum|Walk the second floor with a clipboard and note the tag number on every printer.
+hum|Put a numbered sticker on each monitor in the finance department and write the number on the paper register.
+hum|Please meet the external auditors in the lobby at nine and escort them to the conference room.
+hum|Check with your own eyes that both cabinets in the data center now have padlocks.
+hum|Carry the box of old hard drives to the shredding truck in the parking lot on Thursday morning.
+hum|Wear your badge during the audit week.
+hum|Ask the facilities manager in person for the key to the wiring closet on the third floor.
+hum|Print the findings summary, three copies, and place them on the table before the committee meeting starts.
+hum|Please take the visitor sign in sheets from the front desk binder and bring them to the audit room.
+hum|Unplug the unlabeled switch under the reception desk and bring it to the IT office for inspection.
+hum|Stand by the generator during the power test and call out when the load light turns green.
+hum|Label both ends of every cable in rack four with the printed tags from the supply drawer, and bundle the loose ones with hook and loop ties.
+hum|Sit with each department head for fifteen minutes and take handwritten notes on how they approve purchases.
+hum|Please wipe the dust from the server room air filters and replace any that look worn.
+hum|Bring coffee for the auditors.
+hum|Test each badge reader by tapping your own card and watching for the green light.
+hum|Photograph the fire extinguisher inspection tags in the data center and pin the prints to the board in the IT office.
+hum|Place the spare keys in the lockbox and write your initials on the paper log.
+hum|Please tidy the cable trays behind the finance desks before the walkthrough on Wednesday afternoon.
+hum|Shred the printed password lists found in the supply room.
+hum|Take the elevator to the basement, find the offsite backup crate by the loading door, and check that its seal is unbroken.
+hum|Hand the signed attestation forms to the compliance officer.
+hum|Turn each laptop over and read the serial number aloud while a colleague checks it against the paper list.
+hum|Please keep the audit room door closed and the blinds down while the evidence folders are on the table.
+hum|Tape a notice to the server room door saying that the room is closed for inspection until the auditors have finished their walkthrough on Thursday.
+hum|Stay late on Friday to let the electrician into the data center, and stand by while the second power feed is connected and tested.
+hum|Collect the old access cards from the drawer at reception and cut each one in half with scissors.

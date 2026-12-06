@@ -1,0 +1,90 @@
+ord|A minimal starter project that prints a greeting, intended as a first repository for new GitHub users.
+ord|My first repository on GitHub.
+ord|A simple Hello World example in several languages, written so that newcomers can compare how the same tiny program looks in each one.
+ord|Sample repository used in the getting started guide, with one branch, one commit, and a short README.
+ord|Tiny demo project showing how a repository, a README file, and a single commit fit together.
+ord|Hello World in Python, JavaScript, Ruby, and Go, each in its own folder with a short explanation of how the program works.
+ord|A playground for learning Git basics such as branching, committing, and opening a pull request.
+ord|Small example app that prints a friendly message to the console, used in the first week of the course to show how source files become running programs.
+ord|Reference project for the beginner tutorial series, updated whenever the guide changes.
+ord|The classic first program, kept here as a clean template for workshops and classroom exercises.
+ord|Demonstrates the smallest possible project layout, with a license, a README, and one source file.
+ord|Example code for the introductory chapter of the documentation, kept deliberately short so that every line can be explained on a single page.
+ord|A greeting generator that supports twelve spoken languages and prints a random one each time it starts.
+ord|Used by thousands of newcomers to practice forking, cloning, and submitting a first contribution to an open project.
+ord|Hello World, the octocat way.
+ord|Teaching repository for the weekend coding bootcamp, containing the week one examples and slides in a single folder.
+ord|A deliberately boring project that exists so beginners have something safe to experiment with.
+ord|Static web page that displays a greeting and the current date, built with plain HTML and a few lines of JavaScript as a first front end exercise.
+ord|Starter template with a continuous integration workflow, a test folder, and a sample issue template already configured.
+ord|This project accompanies the video course on version control and mirrors the examples shown in each lesson, from the first commit through merging a feature branch.
+ord|Collection of Hello World snippets contributed by the community over the past decade.
+ord|Demo repository for showing off the web editor and the pull request review screen.
+ord|One file, one function, one greeting.
+ord|A lightweight example service that returns a greeting over HTTP, written to illustrate the basics of routing and testing in under fifty lines of code.
+ord|Maintained by the education team as the default example in onboarding sessions for new organization members.
+ord|Prints a greeting in the terminal and exits, with unit tests and a short guide to the folder structure.
+ord|An archive of the original sample project, preserved for links in older blog posts and books.
+ord|Friendly sandbox for trying out issues, labels, and project boards without any risk of breaking a real project that other people depend on.
+ord|Sample project with a mascot themed README and a handful of open beginner friendly issues.
+ord|Shows how to structure a small command line tool, including argument parsing, a help message, and a simple test suite that runs in a few seconds on any laptop.
+sus|Sample code for a tutorial on instruction sets, kept strictly minimal and unchanged from the previous release.
+sus|Hello World with step by step setup instructions in the README, written for people who have never opened a terminal window before.
+sus|A rewrite of the previous demo project.
+sus|The most important file here is the README, which explains what a repository is and how commits work.
+sus|Build instructions live in the docs folder, and the example itself is a single file that prints a greeting.
+sus|Strictly for demonstration purposes, with no dependencies and no configuration.
+sus|This version replaces the previous sample, which had grown too large to serve as a first example for newcomers.
+sus|Example of a gitignore file and the kinds of build output it tells Git to ignore.
+sus|Adheres to the standard project layout described in the contributor handbook, with source files, tests, and documentation each in their own top level folder.
+sus|An important teaching example for the Git basics course, used in the first three lessons and referenced throughout the printed workbook.
+sus|Contains the previous five versions of the greeting program, each tagged, to illustrate how release history works.
+sus|Demonstrates strict mode in JavaScript with a short greeting script, showing which common beginner mistakes it catches before the program ever runs.
+sus|Installation instructions are included for Windows, macOS, and Linux, and the program itself fits on a single screen.
+sus|The linter is configured to ignore the examples folder, since those files are written for clarity and not for style.
+sus|A tiny compiler demo that turns three assembly instructions into a program that prints a greeting.
+sus|Previously hosted on the old documentation server, this sample moved here when the tutorials were reorganized last spring.
+sus|Follows a strict one commit per lesson history so students can step through the changes in order.
+sus|Why the first commit matters and other important ideas, illustrated with a greeting program that changes one word at a time.
+sus|The code adheres to the official style guide and is checked automatically on every pull request by a small workflow.
+sus|Notes and examples from the previous workshop.
+sus|A script that sends a friendly greeting to the console, written as a first exercise.
+sus|Example project with details on how a first pull request is opened, reviewed, and merged.
+sus|Demo of a signup form that creates a sample account and prints a greeting, used in the workshop on forms and validation for first year students.
+sus|Shows how a program can retrieve a greeting from a tiny web service and display it in the terminal.
+sus|Background information for the getting started guide, plus the classic greeting program that every tutorial seems to begin with.
+sus|Sample app that drafts a welcome email for new users and prints it to the screen.
+sus|A detailed walkthrough of commits, branches, and merges using a one line program, with a diagram of the history after each step.
+sus|Greeting bot that sends a hello message whenever a new issue is opened in this sample project.
+sus|Contributor information and a code of conduct, alongside the smallest program we could write while still demonstrating a complete project.
+sus|Tutorial code for retrieving a file from an earlier commit, using a greeting program as the example.
+hum|Type out the examples yourself instead of copying them, because you will learn the syntax much faster that way.
+hum|Please read the README from top to bottom before asking for help.
+hum|Grab a coffee and take your time.
+hum|Work through the exercises with a partner if you can, and explain each line out loud as you go.
+hum|Keep a paper notebook next to your keyboard and write down every command you learn in the first week.
+hum|Please be patient with yourself, since everyone finds version control confusing during the first few days of practice.
+hum|Try changing the greeting to your own name and see what happens.
+hum|Take a five minute break after each lesson to rest your eyes and stretch your hands.
+hum|Ask your workshop teacher to walk you through the branching diagram on the whiteboard before attempting exercise three.
+hum|Bring your own laptop and charger to the Saturday class, along with a notebook for sketching diagrams.
+hum|Please be kind to other beginners in the discussion threads and at meetups, and offer the patient help that you would have wanted on your own first day.
+hum|Print the cheat sheet in the docs folder and tape it to the wall above your desk for quick reference.
+hum|Say the commands aloud as you type them, because hearing the words helps the syntax stick in your memory far better than silent typing.
+hum|If you get stuck, step away from the screen for ten minutes and come back with fresh eyes.
+hum|Sit with a more experienced classmate during the lab hour and compare your results line by line.
+hum|Please raise your hand in the workshop as soon as something looks different on your screen from what the slides show.
+hum|Draw the commit history on paper before you try to merge the two branches for the first time.
+hum|Celebrate your first commit with a snack.
+hum|Teach what you learned today to a friend tomorrow, since explaining it is the best way to remember it.
+hum|Keep your hands on the keyboard and resist the urge to click around, because the exercises are designed to build typing habits.
+hum|Please arrive at the bootcamp ten minutes early so the mentors can check your setup before the first session begins.
+hum|Read the error message twice, slowly, before you decide what went wrong.
+hum|Wear headphones during the video lessons if you are studying in a shared room.
+hum|Go for a short walk between chapters.
+hum|Write your questions on an index card and hand it to a mentor at the end of the day.
+hum|Please do not worry about memorizing everything, and keep the printed glossary beside you while you practice.
+hum|Sketch the folder structure on a sheet of paper so you can picture where each file lives.
+hum|Find a quiet spot, close the door, and give yourself a full uninterrupted hour for the first three exercises, which build on one another.
+hum|Drink some water and sit up straight while you code, and stand up to stretch your shoulders whenever a long build is running.
+hum|High five your pair programming partner when the greeting finally appears.

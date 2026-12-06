@@ -1,0 +1,90 @@
+ord|Global markets rose modestly this week as inflation cooled in Europe and shipping costs continued to fall.
+ord|Oil prices fell two percent on Friday.
+ord|The dollar weakened against the euro and the yen after data showed that hiring in the United States slowed more than expected last month.
+ord|Economists now expect global growth of about three percent this year, slightly above forecasts made in the autumn.
+ord|Central banks in Asia held interest rates steady, citing stable prices and solid export demand.
+ord|Manufacturing output in Germany rose for the third month in a row, led by carmakers and chemical producers.
+ord|Global trade volumes grew 1.4 percent last quarter, the fastest pace in more than two years, as demand for electronics and cars recovered.
+ord|Wheat prices eased after strong harvests in Australia and Argentina, offering some relief to importers in North Africa and the Middle East.
+ord|Unemployment across the eurozone held at a record low of just over six percent, with the strongest job growth in Spain and the Netherlands.
+ord|Emerging markets attracted the largest inflows of foreign investment in two years, according to figures released on Tuesday.
+ord|Shipping rates between Asia and Europe have fallen by nearly a third since their peak last summer.
+ord|The world economy is proving more resilient than many expected, with consumer spending holding up and supply chains largely back to normal after several difficult years.
+ord|Copper hit a six month high.
+ord|Japan reported its strongest wage growth in three decades, raising hopes of a lasting recovery in household spending.
+ord|This week: trade talks resume in Geneva, new jobs figures from the United States, and a rate decision in Brazil.
+ord|Tourism revenue in southern Europe is forecast to exceed last year's total by eight percent.
+ord|Global Economy Update for February, covering growth, prices, trade, and jobs.
+ord|India remained the fastest growing large economy, expanding at an annual rate of just over seven percent.
+ord|Housing markets cooled in Canada and Sweden as higher borrowing costs weighed on buyers.
+ord|Energy costs in Europe have returned to levels last seen two years ago, easing pressure on factories and households alike as winter draws to a close.
+ord|Stock markets in London and Paris closed at record highs on Thursday, lifted by strong earnings from banks and luxury goods makers.
+ord|Analysts say the outlook for the second half of the year depends largely on consumer demand in China.
+ord|Semiconductor exports from South Korea jumped twenty percent compared with the same month a year earlier.
+ord|Coffee prices climbed after dry weather hurt crops in Brazil, pushing the cost of a standard bag to its highest level since the start of the decade.
+ord|Finance ministers from twenty large economies meet next week to discuss debt relief for low income countries and the rules for taxing multinational companies.
+ord|Retail sales in the United States were flat in January.
+ord|Africa's largest economies are expected to grow faster than the global average this year, helped by rising commodity prices and investment in infrastructure.
+ord|Gold was little changed this week.
+ord|Global inflation is projected to fall to its lowest level in four years, though prices for services remain stubbornly high in many countries.
+ord|Container traffic through the Panama Canal recovered as water levels rose, shortening delivery times between Asia and the American east coast.
+sus|Central banks ignored previous warnings, analysts said, and the most important indicator remains core inflation.
+sus|Previous forecasts proved too pessimistic.
+sus|Strict new lending rules slowed mortgage growth in Canada.
+sus|The most important number this week is Friday's jobs report from the United States.
+sus|Investors largely ignored the weak factory data and pushed stock markets to new highs.
+sus|Banks that fail to adhere to the new capital rules face fines beginning next year.
+sus|Detailed trade figures for January will be published on Thursday, followed a week later by the first estimate of growth for the fourth quarter.
+sus|New information from customs agencies shows exports recovering faster than expected, especially for machinery and vehicles shipped to North America.
+sus|Remittances that workers send home to developing countries reached a record 650 billion dollars last year.
+sus|The country's current account deficit narrowed to its smallest level in five years.
+sus|Compared with the previous quarter, growth in the eurozone doubled, helped by a rebound in exports and a mild winter that kept energy bills low.
+sus|Regulators issued instructions to large lenders to hold more cash against commercial property loans.
+sus|The email edition of this update now reaches readers in ninety countries, up from sixty a year ago.
+sus|Markets sent a clear signal this week that rate cuts are expected by summer.
+sus|Economists retrieved decades of shipping records to build a new index of global trade costs.
+sus|Stricter emissions rules are reshaping the car industry in Europe and China, where electric models now make up a third of new sales.
+sus|An important shift is under way in energy markets as solar power becomes cheaper than coal in most regions.
+sus|Savings accounts are paying their highest interest in fifteen years, drawing money out of stock funds.
+sus|The report gave few details on how the debt relief plan would be funded.
+sus|Oil producers adhered to their agreed output limits for the sixth month running.
+sus|Previously sluggish economies in southern Europe are now growing faster than Germany, led by tourism in Greece and manufacturing in Portugal.
+sus|Bond traders ignored the ratings downgrade.
+sus|Strict currency controls remain in place in Argentina, limiting how many dollars residents can buy.
+sus|Better information about supply chains has helped companies cut inventory costs and avoid the shortages of recent years.
+sus|Wheat importers are important buyers to watch as harvest forecasts are revised.
+sus|The central bank's instructions to commercial lenders take effect in April and apply to all loans above five million dollars.
+sus|The previous record for copper prices was set in 2022, when a surge in demand for electric vehicles and power cables pushed the metal above ten thousand dollars a ton.
+sus|Governments sent mixed messages on tariffs ahead of the Geneva trade talks, leaving negotiators unsure what to expect.
+sus|National accounts data for the fourth quarter showed stronger household spending than first estimated.
+sus|Thank you to the readers who emailed us last week about the housing story.
+hum|Pour yourself a coffee and take ten minutes this weekend to look over your household budget.
+hum|Join us in person at the downtown forum on March 3 and bring a colleague.
+hum|Grab a pen and circle these three dates on the calendar in your kitchen, because each one will move markets this month.
+hum|Please pass this printed edition along to a friend when you have finished reading it.
+hum|Talk to your family over dinner about how rising prices are affecting your weekly shopping.
+hum|Keep an eye on the price tags at your local supermarket this month and see whether the trend matches the data.
+hum|Come to our annual reader breakfast in London on April 12, and arrive early for a good seat.
+hum|Please take a moment to step outside and enjoy the sunshine before diving into this week's numbers.
+hum|Ask your bank manager in person about fixed rates the next time you walk past the branch, and take a notepad to write down what you hear.
+hum|Visit your nearest farmers market this weekend and ask the growers how the harvest has gone.
+hum|Sit down with a cup of tea, because this week's update is a long one.
+hum|Please bring your questions to our live town hall at the public library on Thursday evening.
+hum|Check the pump price on your street.
+hum|Walk through your town center and count the empty shop fronts, then compare with what you see in the retail data below.
+hum|Cut out the chart on page two and stick it on your fridge as a reminder of where prices are heading.
+hum|Talk with a financial adviser face to face before making big changes to your savings.
+hum|Please raise a glass to our economics editor, who retires this week after thirty years.
+hum|Take a deep breath before reading the housing section.
+hum|Stop by our booth at the trade fair in Frankfurt next month and pick up a free printed copy of the annual outlook.
+hum|Look in your wallet and see how many different currencies you have collected on your travels.
+hum|Keep your receipts in a shoebox for a month if you want to see inflation in your own life.
+hum|Please recycle the paper edition.
+hum|Ask an older relative what a loaf of bread cost when they were young, and compare it with the chart in today's update.
+hum|Listen for the opening bell if you are ever near the stock exchange on a weekday morning.
+hum|Wrap up warm, since energy prices may be falling but winter is not quite over.
+hum|Come and meet the team at our open house on the first Friday of May, where coffee and pastries will be served in the lobby from nine.
+hum|Stretch your legs between sections.
+hum|Please shake hands with our correspondents if you see them at the Geneva talks.
+hum|Put the kettle on before you start, find a comfortable chair, and give yourself a quiet quarter of an hour with this month's charts.
+hum|Carry a reusable bag to the shops this week and notice which everyday items have changed in price since the winter.

@@ -1,0 +1,90 @@
+ord|Hardware costs came in under estimate, leaving about four thousand dollars for travel in the third quarter.
+ord|Total approved budget is 120,000 dollars for the fiscal year, with roughly two thirds going to salaries and the rest split across tools and travel.
+ord|Contractor invoices for March were paid on time.
+ord|Software licenses make up roughly a fifth of spending, with cloud hosting and contractor fees covering most of the rest.
+ord|Travel line is 8,500 dollars, mostly for the two client workshops in Denver and the vendor conference in May.
+ord|Q2 spending is tracking at 46 percent of the annual allocation, slightly ahead of plan.
+ord|Finance approved the revised numbers on Tuesday, and the updated spreadsheet now lives in the shared project folder.
+ord|Marketing has 15,000 dollars set aside for the launch event, split evenly between venue and catering.
+ord|The contingency reserve stands at ten percent.
+ord|Cloud hosting costs rose after the load test, adding about six hundred dollars a month to the infrastructure line.
+ord|Two new hires start in June, which moves salary costs from the planning column into actuals for the second half of the year.
+ord|Equipment purchases are complete, and the remaining balance in that line is 1,240 dollars.
+ord|Notes from the budget meeting with Priya and Tom, covering staffing, vendor quotes, and the timeline for the next funding request.
+ord|Vendor quote for the testing lab came back at 9,800 dollars, a little below what we had penciled in.
+ord|Training budget is untouched so far this year.
+ord|Monthly burn rate averaged 9,200 dollars from January through April, compared with a plan of 10,000 dollars.
+ord|Alpha phase closes in August, and any unspent funds roll into the beta phase under the same cost center.
+ord|Catering for the kickoff came to 430 dollars, covering coffee, sandwiches, and fruit for the thirty people who attended the morning session.
+ord|The finance team wants quarterly summaries going forward, each with a one page chart of planned versus actual spending by category.
+ord|Design work is the largest single item this quarter, at 22,000 dollars across three agency invoices.
+ord|Printing and shipping costs for the pilot kits were lower than expected because the supplier offered a bulk rate on orders above five hundred units.
+ord|Summary of line items: staff, software, hardware, travel, events, and a small reserve for unplanned expenses.
+ord|Exchange rate changes added about three percent to the cost of the overseas contractor this spring.
+ord|Budget version four, saved after the steering committee call on April 12, with changes to the travel and hardware lines highlighted in yellow.
+ord|Research interviews cost 150 dollars per participant, and twelve are scheduled for the first round.
+ord|We are forecasting a small surplus of around 2,000 dollars at year end if hiring stays on the current schedule.
+ord|Office supplies and miscellaneous items total 310 dollars so far, mostly printer paper, sticky notes, and whiteboard markers for the planning workshops.
+ord|The grant covers 60 percent of project costs, with the remainder coming from the department operating budget over two fiscal years.
+ord|Legal review of the vendor contract is budgeted at eight hours at the standard hourly rate, and the firm expects to finish before the end of May.
+ord|Remaining open question from the meeting was whether the analytics subscription belongs under software or under research, since both teams use it every week.
+sus|The previous budget ignored licensing fees, which turned out to be the most important line item.
+sus|Finance has strict limits on travel spending this year.
+sus|Previous quarter came in four percent over plan.
+sus|The most important change from version three is the new contractor rate, which adds 6,000 dollars across the remaining months.
+sus|Spending adhered closely to the forecast through April, with only the hosting line running above its monthly allocation.
+sus|Reimbursement instructions from finance are attached to the original meeting invite, along with the expense form template.
+sus|Tom noted that the committee ignored the hardware request last year, so it is listed separately this time.
+sus|Strictly internal figures, not yet shared with the client or the steering committee, since several of the vendor quotes are still being negotiated this week.
+sus|Important dates: draft due May 3, review May 10, final approval May 17, and presentation to the sponsor on May 24.
+sus|The previous estimate for the testing lab was 12,000 dollars, and the new quote is 9,800 dollars.
+sus|Purchasing rules are stricter this year, with three quotes needed for anything above 5,000 dollars.
+sus|Notes on the previous funding round, including what was approved, what was cut, and the reasons the committee gave for each decision.
+sus|The auditor confirmed that all Alpha expenses adhere to the grant terms, and only one travel claim needed a second signature before it could be approved.
+sus|We ignored inflation in the first draft, and the revised numbers add three percent to every recurring cost.
+sus|Instructions for the new expense tool arrived from finance on Monday, along with a short video showing how receipts are photographed and attached to each claim.
+sus|An important assumption in this version is that both new hires start in June and not a month later.
+sus|The grant has a strict cap of fifteen percent on overhead, and our current plan sits at thirteen percent.
+sus|Previously approved items are marked in green in the spreadsheet.
+sus|Priya said the vendor instructions for invoicing changed in March, which explains the two late payments that month.
+sus|The reserve was ignored in the first two drafts and now appears as its own line at ten percent.
+sus|Tom sent the revised vendor quote to finance on Monday afternoon, and it came in about four hundred dollars lower than the first version.
+sus|Budget details for the pilot are in the second tab of the spreadsheet, with unit costs in column C and the quantities we assumed in column D.
+sus|The project account at the bank shows a balance of 18,400 dollars as of April 30.
+sus|Priya retrieved last year's actuals from the finance system for comparison with the current plan.
+sus|Finance asked for more information about the hosting line before approving the June numbers, because the monthly cost had risen by a third since the load test in February.
+sus|The approval came by email on Tuesday, a day ahead of the committee meeting.
+sus|Cost information from the agency arrived late, so design spending is still an estimate in this draft.
+sus|Dana sent the corrected invoice totals after the reconciliation was finished, and the two figures that looked wrong in April now match the bank statement.
+sus|All charges to the Alpha account are tagged with the same cost center number.
+sus|A detailed breakdown of contractor hours by month is saved alongside the summary, and it shows that March and April were the two heaviest months so far.
+hum|Remember to bring printed copies of the budget to the Thursday meeting and grab the projector adapter.
+hum|Please pick up the signed purchase order from the front desk before noon on Friday.
+hum|Bring the receipts folder to the finance office.
+hum|Walk over to the finance office and ask Dana in person about the missing invoice, since she is rarely at her desk after three.
+hum|Keep the paper receipts from the Denver trip in the blue folder until the audit is finished.
+hum|Please sign the hard copy of the vendor contract in ink and leave it in the tray outside room 210.
+hum|Print two copies of the summary chart for the steering committee and staple the cost breakdown to the back.
+hum|Double check the totals with a calculator before the meeting, and write the three largest line items on an index card to keep in your pocket.
+hum|Stop by the supply room for a new whiteboard marker, because the budget session will need a lot of drawing.
+hum|Please water the plant in the meeting room before the sponsors arrive on Tuesday.
+hum|Take the stairs to the fourth floor for the finance review, as the elevator is out of service this week.
+hum|Carry the pilot kit samples to the workshop by hand so nothing gets damaged in the mail.
+hum|Sit next to Priya at the review so the two of you can share the printed spreadsheet.
+hum|Please bring a pen and a notepad.
+hum|Set out coffee and pastries in the conference room fifteen minutes before the committee walks in.
+hum|Get a good night of sleep before the funding presentation and wear the project badge on your jacket.
+hum|Shred the old budget printouts.
+hum|Please label the box of hardware receipts with the cost center number and put it on the top shelf of the storage cabinet.
+hum|Ask Tom face to face whether he still has the paper quote from the testing lab.
+hum|Lock the filing cabinet after putting the grant paperwork away, and hang the key back on the hook behind the reception desk.
+hum|Stretch your legs between agenda items, because the budget workshop runs for three hours without a formal break.
+hum|Please hand the reimbursement envelope to the receptionist on your way out of the building.
+hum|Pin the timeline poster on the wall of the project room where everyone can see it.
+hum|Drop the signed timesheet in the wooden box on the shelf beside the kitchen door before you leave on Friday afternoon.
+hum|Rehearse the two minute budget summary out loud once before presenting it to the sponsor.
+hum|Please tidy the project room and wipe the whiteboard after the planning session ends.
+hum|Bring a sweater to the committee room, which is always cold in the afternoon.
+hum|Count the pilot kits on the shelf by hand and write the number on the sticky note by the door.
+hum|Pick up lunch for the team from the deli downstairs before the working session starts at noon, and keep the paper receipt for the events line.
+hum|Please arrive ten minutes early to set up the room.

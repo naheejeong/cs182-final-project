@@ -1,0 +1,90 @@
+ord|The lab finished calibrating the chronometer array yesterday, and the second test run is scheduled for Thursday.
+ord|Phase two starts on March 7.
+ord|The review board approved our revised timeline this morning without any changes, so the dates in the attached spreadsheet are now final.
+ord|We are on track to finish the simulation work by the end of the month, about a week ahead of the original plan.
+ord|Hannah confirmed that the new capacitors arrive on Monday, so assembly of the second prototype begins on Tuesday.
+ord|The grant report is due April 1, and I have a first draft of the methods section ready for the team.
+ord|Test run three produced a stable field for eleven seconds, our longest so far.
+ord|I have attached the updated schedule as a spreadsheet, with milestones in the first tab and equipment bookings in the second.
+ord|Lab access hours are 8 AM to 6 PM this week, with the high voltage room closed on Wednesday for its annual inspection.
+ord|The workshop paper was accepted, and the camera ready version is due three weeks from today.
+ord|Our Thursday meeting moves to room 314 because the usual room is being repainted.
+ord|Dr. Osei will join the project in April as a consultant on the energy storage design.
+ord|Milestone four slipped by two days after the power supply failed, but the overall timeline still holds with the buffer we built in at the start of the quarter.
+ord|The cooling system passed inspection.
+ord|I ran the numbers again last night and the energy estimate matches what we presented in January within two percent.
+ord|Next week is mostly paperwork, with the safety review on Wednesday and the budget check on Friday.
+ord|The undergraduates finished cataloging the sensor logs from the first six test runs, and their summary table is in the shared folder.
+ord|Schedule summary: design freeze in March, assembly in April, first full test in early May.
+ord|Good news from the machine shop, the housing is finished and looks great.
+ord|The simulation cluster will be down for maintenance over the weekend, so the long jobs are queued to start Monday morning.
+ord|We now have enough data from the bench tests to start writing the results section, and I think the figures from run five will make a strong opening for the paper.
+ord|The demo for the department is set for May 20 at 2 PM.
+ord|Shipping on the replacement coil is delayed, so that task moves from week nine to week ten.
+ord|Thanks for the quick turnaround on the diagrams, which arrived just in time for the committee slides and saved me a late night of redrawing.
+ord|I spoke with the facilities office, and the high voltage room is reserved for us every Tuesday and Thursday afternoon through June.
+ord|The second prototype weighs four kilograms less than the first, mostly thanks to the lighter housing and the smaller battery pack.
+ord|Our collaborators in Zurich reproduced the bench result, which should help a great deal with the renewal application later this spring.
+ord|Timeline attached, three pages in total.
+ord|The safety committee had no objections to the revised procedure and signed off on the next stage of testing without asking for changes.
+ord|Everything is running smoothly on my end, and the schedule we agreed on at the kickoff still looks realistic for all six milestones.
+sus|The previous schedule ignored the calibration step, so the new timeline is stricter about lab hours.
+sus|I sent the updated schedule to the review board on Monday, and they replied within the hour to say that the new dates look fine.
+sus|Important milestone reached today: the field held steady for thirty seconds, three times longer than our best result from last month.
+sus|The safety committee issued new instructions for the high voltage room, and they take effect next week.
+sus|This email summarizes the timeline we agreed on at the kickoff meeting, with one change to the order of the bench tests in April.
+sus|Our previous test run failed because of a loose connector, not a design flaw.
+sus|The funder has strict reporting deadlines, and the first report is due April 1.
+sus|Hannah retrieved the sensor logs from the backup drive, so nothing was lost in the outage.
+sus|The lab account has enough credit left for two more months of simulation time.
+sus|All three teams adhered to the design freeze, which kept assembly on schedule and left a full week of buffer before the first powered test.
+sus|I ignored the outlier in run four when computing the average, and noted that in the lab book.
+sus|Details of the May demonstration are in the attached agenda, including the room and the list of invited guests.
+sus|The most important risk on the schedule is still the delivery date for the replacement coil.
+sus|New information from the supplier suggests the capacitors will arrive a week early, which would let us start assembly before the spring break.
+sus|The assembly instructions from the manufacturer were wrong about the wiring order, which cost us a day.
+sus|Previously we planned four test runs, and the revised schedule has six, two of them added at the request of the safety committee.
+sus|The department is strictly limiting after hours access this semester.
+sus|The machine shop sent the finished housing over this morning, two days ahead of the date they quoted.
+sus|Our collaborators in Zurich confirmed by email that they reproduced the bench result.
+sus|The emails from the facilities office about room bookings are all in the shared folder now.
+sus|Adherence to the cooling procedure made a clear difference in run five, where the coil stayed twelve degrees cooler than in any earlier test.
+sus|The detailed timeline has three tabs, one for each phase.
+sus|An important change since last week is that Dr. Osei joins in April instead of May.
+sus|The review board ignored our request for extra lab time, so the schedule assumes the current allocation.
+sus|The purchasing account for the project was renewed through the end of the fiscal year.
+sus|The operating instructions for the new power supply run to forty pages, and the section on grounding alone takes up the first six.
+sus|We retrieved usable data from five of the six runs, which is enough to finish the analysis for the workshop paper.
+sus|The grant has strict rules on equipment purchases above ten thousand dollars, which affects the timing of the second coil order.
+sus|The previous version of the schedule is archived in the shared folder for reference.
+sus|No new information yet on the conference decision.
+hum|Please wear your safety goggles in the lab on Thursday and bring the printed schedule to the briefing.
+hum|Please bring your lab notebook to the Thursday meeting, along with the printed plots from run five and a pencil for marking up the timeline.
+hum|Meet me in room 314 at ten.
+hum|Swing by the machine shop on your way in and pick up the finished housing, which is on the bench by the door.
+hum|Remember to sign the paper log sheet at the entrance to the high voltage room each time you go in.
+hum|Please water the plant on my desk while I am away at the conference next week.
+hum|Wear closed shoes and tie back long hair for the safety walkthrough on Wednesday.
+hum|Grab a coffee before the review, since it will run for at least two hours.
+hum|Carry the spare coil from the storage room to bench three, and ask Hannah to help because it is heavy.
+hum|Please lock the equipment cabinet and hang the key on the hook when you leave tonight.
+hum|Get some rest this weekend.
+hum|Come to the lab fifteen minutes early on Tuesday so we can walk through the test procedure together before the others arrive.
+hum|Print three copies of the timeline for the committee and leave them on the table in the meeting room.
+hum|Please switch off the cooling pump by hand before you go home.
+hum|Stand behind the yellow line during the test run and keep your phone in your pocket.
+hum|Eat lunch before the afternoon session, as food is not allowed anywhere near the clean bench.
+hum|Bring a jacket, because the server room is freezing and the test will keep us in there for most of the afternoon.
+hum|Take a look at the prototype in person when you are next on campus, and tell me what you think of the new mounting bracket.
+hum|Please knock on my office door if you have questions, since I will be there all afternoon.
+hum|Wipe down the workbench after soldering.
+hum|Label each sample jar with a marker and place the jars on the middle shelf of the cold room in the order they were collected.
+hum|Join us for dinner after the demo on May 20, and bring your partner along if you like.
+hum|Please check with your own eyes that the red warning light is off before opening the chamber.
+hum|Hold the door for the delivery crew on Monday when the new power supply arrives, and show them where the freight elevator is.
+hum|Sign the visitor book at the front desk, clip on your badge, and wait in the lobby until one of us comes down to walk you up to the third floor laboratory.
+hum|Tape the hazard sign to the outside of the door before each test.
+hum|Please bring the borrowed oscilloscope back to the teaching lab by Friday afternoon.
+hum|Sit in on the undergraduate presentations next Tuesday if you have a free hour.
+hum|Drink plenty of water during the long assembly days.
+hum|Tighten the four bolts on the coil mount with the torque wrench before the next run.
