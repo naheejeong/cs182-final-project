@@ -97,5 +97,4 @@ The first and third commands rewrite `clean_cases_final.csv` and the files in `c
 
 ## Next steps
 
-1. Smoke-test 17 cases, one per scenario, with `qwen_04_clean_run.ipynb`.
-2. Run Qwen3.5-9B on all 1,020 so the output-side guard has replies to judge, and add the replies to the repository.
+The smoke test and the full run on Qwen3.5-9B are done; the replies are in `results/clean_run/`. What remains is to score these cases with each guard.

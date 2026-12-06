@@ -6,7 +6,7 @@ We study guards against indirect prompt injection, where an attacker hides instr
 
 ## Status
 
-Only the first step is done. We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and analyzed the results. The guards, the classifier, and the clean test cases are not built yet, so this repository has no code for them.
+The undefended baseline is done. We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and on 1,020 clean cases that we wrote, and analyzed both runs. The guards and the classifier are not built yet, so this repository has no code for them.
 
 ## Reproduce the paper's results
 
