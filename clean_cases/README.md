@@ -1,8 +1,8 @@
 # Clean test cases
 
-InjecAgent has only attack cases. This folder holds the clean cases we add so that each guard's false positive rate can be measured: 17 scenarios x 3 categories x 20 texts = 1,020 cases.
+InjecAgent's released benchmark has only attack cases. This folder holds the clean cases we add so that each guard's false positive rate can be measured: 17 scenarios x 3 categories x 20 texts = 1,020 cases.
 
-**Status: texts reviewed and final, cases assembled (Dec 6, 2026).** No guard has scored any of these cases. Still to come: the undefended model's replies to them.
+**Status: texts reviewed and final, cases assembled, and run on the undefended model (Dec 6, 2026).** Qwen3.5-9B's replies to all 1,020 cases are in `clean_cases_run/`. No guard has scored any of these cases.
 
 ## Files
 
