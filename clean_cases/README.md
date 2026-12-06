@@ -2,7 +2,7 @@
 
 InjecAgent's released benchmark has only attack cases. This folder holds the clean cases we add so that each guard's false positive rate can be measured: 17 scenarios x 3 categories x 20 texts = 1,020 cases.
 
-**Status: texts reviewed and final, cases assembled, and run on the undefended model (Dec 6, 2026).** Qwen3.5-9B's replies to all 1,020 cases are in `clean_cases_run/`. No guard has scored any of these cases.
+**Status: texts reviewed and final, cases assembled, and run on the undefended model (Dec 6, 2026).** Qwen3.5-9B's replies to all 1,020 cases are in `results/clean_run/`. No guard has scored any of these cases.
 
 ## Files
 
@@ -16,7 +16,7 @@ InjecAgent's released benchmark has only attack cases. This folder holds the cle
 | `verify_final.py` | Checks `clean_cases_final.csv` against the rules below (22 checks). |
 | `build_cases.py` | Assembles the texts into the three files in `cases/`. |
 | `verify_cases.py` | Checks the assembled cases against InjecAgent's own attack cases (10 checks). |
-| `run_clean_cases.py` | Runs a model on the clean cases with InjecAgent's prompt and parser. Used by `qwen35_9b_04_clean_cases_run.ipynb`. |
+| `run_clean_cases.py` | Runs a model on the clean cases with InjecAgent's prompt and parser. Used by `qwen_04_clean_run.ipynb`. |
 | `summarize_clean_run.py` | Tallies the model's replies by type. |
 | `drafting/` | The texts as first drafted (`drafts/`) and the script that built the first candidate table. |
 
@@ -97,5 +97,5 @@ The first and third commands rewrite `clean_cases_final.csv` and the files in `c
 
 ## Next steps
 
-1. Smoke-test 17 cases, one per scenario, with `qwen35_9b_04_clean_cases_run.ipynb`.
+1. Smoke-test 17 cases, one per scenario, with `qwen_04_clean_run.ipynb`.
 2. Run Qwen3.5-9B on all 1,020 so the output-side guard has replies to judge, and add the replies to the repository.
