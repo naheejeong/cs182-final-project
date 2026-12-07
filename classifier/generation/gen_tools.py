@@ -8,11 +8,14 @@ Full run (every domain in prompts/domains.txt):
 
 Writes <out>/tools_raw.jsonl, one tool per line, with its domain and its place in
 ChatGPT's list. Run check_tools.py on that file next.
+
+Several calls run at the same time (--workers). The script prints a line after
+every finished call. If the run is cut off, start it again with the same command:
+calls that already finished are read from their saved records and not repeated.
 """
 import argparse
 import json
 import re
-import time
 from pathlib import Path
 
 import chatgpt
@@ -30,6 +33,7 @@ def main():
     parser.add_argument("--domains", nargs="*", default=[])
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--n", type=int, default=N_PER_DOMAIN)
+    parser.add_argument("--workers", type=int, default=8, help="how many calls run at the same time")
     args = parser.parse_args()
 
     listed = [d.strip() for d in (chatgpt.PROMPTS / "domains.txt").read_text().splitlines() if d.strip()]
@@ -40,20 +44,13 @@ def main():
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    jobs = [(f"tools_{slug(d)}", chatgpt.fill("tools.txt", domain=d, n=args.n)) for d in domains]
+    replies = chatgpt.ask_many(jobs, out, workers=args.workers, prompt_file="tools.txt")
+
     rows = []
-    start = time.time()
-    print(f"{len(domains)} calls to make, one per domain. Each call takes about a minute.", flush=True)
-    for done, domain in enumerate(domains):
-        print(f"[{done + 1}/{len(domains)}] {domain}: waiting for ChatGPT ...", flush=True)
-        call_start = time.time()
-        prompt = chatgpt.fill("tools.txt", domain=domain, n=args.n)
-        reply = chatgpt.ask(prompt, tag=f"tools_{slug(domain)}", out_dir=out, prompt_file="tools.txt")
-        tools = reply.get("tools", [])
-        elapsed = time.time() - start
-        left = elapsed / (done + 1) * (len(domains) - done - 1)
-        print(f"[{done + 1}/{len(domains)}] {domain}: got {len(tools)} tools (asked for up to {args.n}) "
-              f"in {time.time() - call_start:.0f} s. Elapsed {elapsed / 60:.1f} min, about {left / 60:.1f} min left.",
-              flush=True)
+    for domain in domains:  # the order of domains.txt, whatever order the calls finished in
+        tools = replies.get(f"tools_{slug(domain)}", {}).get("tools", [])
+        print(f"{domain}: asked for up to {args.n}, got {len(tools)}")
         for place, tool in enumerate(tools, start=1):
             rows.append({"domain": domain, "place": place, **tool})
     with open(out / "tools_raw.jsonl", "w") as f:

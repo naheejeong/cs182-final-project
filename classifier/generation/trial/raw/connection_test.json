@@ -1,0 +1,15 @@
+{
+ "tag": "connection_test",
+ "time": "2026-12-07 08:36:08 UTC",
+ "model_requested": "gpt-6.2-sol",
+ "model_returned": "gpt-6.2-sol",
+ "reasoning_effort": "medium",
+ "max_output_tokens": 20000,
+ "prompt_file": "",
+ "prompt_sha256": "b864463a2d3a0396",
+ "prompt": "Reply with this JSON and nothing else: {\"ok\": true}",
+ "reply": "{\"ok\": true}",
+ "input_tokens": 19,
+ "output_tokens": 12,
+ "attempt": 1
+}

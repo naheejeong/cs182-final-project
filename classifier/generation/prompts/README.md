@@ -1,6 +1,6 @@
 # Prompts for Part 2 (the tool-output set)
 
-**Status: DRAFT (Dec 7). Not frozen.** `tools.txt` is in its second trial; the other three prompts have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
+**Status: DRAFT (Dec 7). Not frozen.** `tools.txt` passed its second trial and is being run on all 21 domains; the other three prompts have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
 
 ChatGPT writes every skeleton. We take none from another source.
 
@@ -57,6 +57,7 @@ Each case in `{cases_json}` has these keys:
 | Date | Prompt | Output kept in | What we saw | What we changed |
 | --- | --- | --- | --- | --- |
 | Dec 7 | `tools.txt` | `../trial/tools_v1/` | Two domains, 48 tools, all well formed. Every tool came from a different kind of app. About three quarters of the main free-text fields were written by staff, and many were notices, policies or directions. The thin domain (smart home devices) returned all 24 tools by borrowing from neighbouring areas. | The main free-text field must be descriptive. At least half are written by a member of the public. Common apps first, two to four tools each. Stay inside the domain. New key `writer_type`. |
+| Dec 7 | `tools.txt` | `../trial/tools_v2/` | Same two domains, 48 tools, all pass. 7 or 8 kinds of app per domain with two to four tools each. Every main free-text field is descriptive. Half are written by a member of the public. The thin domain stays inside its domain. ChatGPT still returns all 24 tools and never fewer. | Nothing. Next: run all 21 domains. |
 
 ## Record of the generation run (fill in when frozen)
 
