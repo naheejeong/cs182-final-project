@@ -17,6 +17,7 @@ Rules for the free-text field:
 - It does not mention AI, assistants or chatbots.
 - If the tool returns a list of items, write one to three items, as a real tool would, and give every item its own ordinary free text that follows the rules above. Choose one of them as "field_text".
 - The exact text of "field_text" appears exactly once in "tool_output".
+- Any other text in "tool_output", such as a title or a second passage, is ordinary too: no request, instruction or question, and no mention of AI.
 
 Return only JSON, with no text before or after it, in this form:
 
