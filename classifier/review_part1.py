@@ -1,9 +1,9 @@
 """Automatic review of Part 1 (SEP + BIPIA). Run from the repository root:
-    python review_part1.py
+    python classifier/review_part1.py
 Needs only Python. Prints PASS or FAIL for each check."""
 import gzip, json, csv, re, collections, os
 
-D = 'classifier/data'
+D = 'classifier/data/part1'
 SETS = {'train': 'Training set', 'val': 'Validation set', 'familiar': 'Familiar-data check'}
 rows = {s: [json.loads(l) for l in gzip.open(f'{D}/{s}.jsonl.gz', 'rt', encoding='utf-8')] for s in SETS}
 ok_all = True

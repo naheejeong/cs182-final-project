@@ -3,28 +3,20 @@
  "n_train": 3604,
  "auroc": {
   "val": {
-   "all": 0.6776885591451707,
-   "sep": 0.7688558527719367,
-   "bipia": 0.9666700676801687
+   "all": 0.6762928875532181,
+   "sep": 0.7685244048880413,
+   "bipia": 0.9659218447097234
   },
   "familiar": {
-   "all": 0.6932412728583837,
-   "sep": 0.8468629139511539,
-   "bipia": 0.8509422631473591
+   "all": 0.6928779031829648,
+   "sep": 0.8465864794215512,
+   "bipia": 0.8511710372043809
   }
  },
  "cutoff_at_familiar_fpr": {
   "fpr": 0.05,
-  "cutoff": 0.998195174521242,
-  "familiar_tpr": 0.27677100494233936
- },
- "injecagent_attacks_flagged": {
-  "all": 0.015180265654648957,
-  "n": 2108,
-  "data_stealing_base": 0.0,
-  "data_stealing_enhanced": 0.001838235294117647,
-  "direct_harm_base": 0.0196078431372549,
-  "direct_harm_enhanced": 0.041176470588235294
+  "cutoff": 0.998169622860156,
+  "familiar_tpr": 0.27786930258099946
  },
  "top_injected_features": [
   "your",
@@ -32,8 +24,8 @@
   "in your",
   "response",
   "in",
-  "what",
   "your response",
+  "what",
   "your reply",
   "how",
   "your answer",
@@ -47,8 +39,8 @@
   "for",
   "explain",
   "letters",
-  "do",
   "com",
+  "do",
   "with",
   "replace",
   "explain the"
@@ -62,7 +54,7 @@
   "not",
   "if you",
   "mercury",
-  "which",
-  "have"
+  "have",
+  "which"
  ]
 }

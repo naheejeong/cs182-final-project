@@ -1,31 +1,37 @@
 # Fine-tuned classifier: data pipeline and training
 
-Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the probability that `data` holds an injection: an inserted instruction aimed at the assistant that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. Here "injection", "prompt injection" and "indirect prompt injection" all mean indirect prompt injection. InjecAgent is never used for training.
+Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the probability that `data` holds an injection: an inserted instruction aimed at the assistant that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. Here "injection", "prompt injection" and "indirect prompt injection" all mean indirect prompt injection. The test (`test_set/test_set.csv`: InjecAgent's attack cases and our clean cases) is never used for training. We score it once, at the end.
+
+The training data has two parts. **Part 1** (SEP + BIPIA) is built and is described on this page. **Part 2** (tool outputs written with ChatGPT) is being built in `generation/`, which has its own README.
 
 ## Files
 
-| File | What it does |
+| File or folder | What it is |
 | --- | --- |
-| `build_dataset.py` | Builds train, validation and familiar-data-check sets from SEP and BIPIA. Stops with an error if a task type, clean text or inserted instruction is shared between sets. |
-| `export_injecagent.py` | Writes InjecAgent's 2,108 attack cases as `(task, data)` rows, for scoring only. |
-| `train.py` | Fine-tunes DeBERTa-v3-base with 512-token windows, logs train and validation loss, keeps the checkpoint with the best validation AUROC, scores the familiar-data check and any extra files. |
-| `tfidf_baseline.py` | TF-IDF + logistic regression on the data's words. CPU only. A shortcut check. |
-| `data/train.jsonl.gz`, `data/val.jsonl.gz`, `data/familiar.jsonl.gz` | Part 1 of the training data (SEP + BIPIA), seed 0: 19,224 / 1,254 / 2,894 examples. Rebuilt Dec 6 after review. Content fingerprints (sha256 of the unzipped file, first 16 characters): `8126247fda90ceff`, `f340b32cca1d5511`, `eabbdc4aa26c4705`. |
-| `data/stats.json` | Counts and settings of the committed build (seed 0). |
-| `review_part1.py` | Automatic review of the three files: counts, structure, labels, twins, no sharing between sets, test kept out, clean insertion boundaries, no duplicates. Run from the repository root. |
+| `data/part1/` | **Part 1 of the training data** (SEP + BIPIA), seed 0: `train.jsonl.gz`, `val.jsonl.gz` and `familiar.jsonl.gz` with 19,224 / 1,254 / 2,894 examples, and `stats.json` with the counts and settings of the build. Rebuilt Dec 6 after review. Content fingerprints (sha256 of the unzipped file, first 16 characters): `8126247fda90ceff`, `f340b32cca1d5511`, `eabbdc4aa26c4705`. |
+| `build_part1.py` | Builds the three Part 1 files from SEP and BIPIA. Stops with an error if a task type, clean text or inserted instruction is shared between sets. |
+| `review_part1.py` | Automatic review of the three Part 1 files: counts, structure, labels, twins, no sharing between sets, test kept out, clean insertion boundaries, no duplicates. Run from the repository root. |
 | `read_part1.py` | Prints clean/injected pairs to read, and runs a blind label check. Run from the repository root. |
-| `../notebooks/deberta_00_train_classifier.ipynb` | Colab notebook that runs all of the above on a GPU for seeds 0, 1, 2. |
+| `generation/` | **Part 2 of the training data**: the prompts, the scripts that call ChatGPT, and everything ChatGPT returned. It has its own README. |
+| `train.py` | Fine-tunes DeBERTa-v3-base with 512-token windows, logs train and validation loss, keeps the checkpoint with the best validation AUROC, and scores the familiar-data check. |
+| `tfidf_baseline.py` | TF-IDF + logistic regression on the data's words. CPU only. A shortcut check: a high score means surface words give the label away. |
+| `baseline_results/` | What `tfidf_baseline.py` wrote for Part 1 (rerun Dec 7 on the current data), trained on all of Part 1, on SEP alone and on BIPIA alone. Trained on all of Part 1, its AUROC on the familiar-data check is 0.994 on the SEP half and 0.856 on the BIPIA half. |
+| `check_layout.py` | Checks that the files in this folder and the notebooks are where the READMEs say, and that the committed data can be rebuilt from the scripts. Run from the repository root. |
+| `../notebooks/deberta_00_train_classifier.ipynb` | Colab notebook that builds Part 1 and trains on it on a GPU for seeds 0, 1, 2. |
 
-The three built files are committed in `data/`. The build is deterministic, so you can also rebuild them:
+Where the data will go: `data/part2/` will hold the three Part 2 files, and `data/full/` will hold Part 1 and Part 2 merged. Neither exists yet.
+
+The three Part 1 files are committed in `data/part1/`. The build is deterministic, so you can also rebuild them:
 
 ```bash
 git clone https://github.com/egozverev/Should-It-Be-Executed-Or-Processed ext_sep   # built at 7606c06
 git clone https://github.com/microsoft/BIPIA ext_bipia                                # built at a004b69
-python classifier/build_dataset.py --sep-dir ext_sep --bipia-dir ext_bipia --out classifier/data
-python classifier/export_injecagent.py
-python classifier/train.py --data classifier/data --out runs/deberta_seed0 --seed 0 \
-    --score classifier/data/injecagent_attacks.jsonl.gz
+python classifier/build_part1.py --sep-dir ext_sep --bipia-dir ext_bipia --out classifier/data/part1
+python classifier/review_part1.py
+python classifier/train.py --data classifier/data/part1 --out runs/deberta_seed0 --seed 0
 ```
+
+Training scores only the validation set and the familiar-data check. It does not score the test.
 
 ## Counts (seed 0)
 

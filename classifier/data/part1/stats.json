@@ -1,8 +1,5 @@
 {
  "args": {
-  "sep_dir": "/home/claude/ext/sep",
-  "bipia_dir": "/home/claude/ext/bipia",
-  "out": "/tmp/newdata",
   "seed": 0,
   "sep_val_tasks": 15,
   "sep_familiar_tasks": 30,

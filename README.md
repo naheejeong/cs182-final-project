@@ -2,11 +2,16 @@
 
 CS182 final project. Team: Nahee Jeong, Namira Khanum, Jianing Li, Ontario Zeng.
 
-We study guards against indirect prompt injection, where an attacker hides instructions in the data an LLM agent reads. The plan is to compare a zero-shot Jev guard with a fine-tuned DeBERTa-v3-base classifier on the InjecAgent benchmark.
+We study guards against indirect prompt injection. An injection is an instruction in the data an LLM agent reads that is aimed at the agent and that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. The plan is to compare a zero-shot Jev guard with a fine-tuned DeBERTa-v3-base classifier on the InjecAgent benchmark and on clean cases that we wrote.
 
 ## Status
 
-The undefended baseline is done. We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and on 1,020 clean cases that we wrote, and analyzed both runs. The guards and the classifier are not built yet, so this repository has no code for them.
+Updated Dec 7, 2026.
+
+- **Undefended baseline: done.** We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and on 1,020 clean cases that we wrote, and analyzed both runs.
+- **Test set: built.** `test_set/test_set.csv` holds all 3,128 test cases in one table. No guard has scored it yet.
+- **Jev guards: code written, not run on the test set yet.** The definition of both guards and the scoring code are in `jev/`.
+- **Fine-tuned classifier: training data in progress, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is being built: the 400 invented tools are done, and the skeletons come next. See `classifier/README.md` and `classifier/generation/README.md`.
 
 ## Reproduce the paper's results
 
@@ -22,15 +27,18 @@ The notebook clones this repository and InjecAgent, reads the saved model replie
 
 ```
 README.md
-notebooks/      Colab notebooks, numbered in the order they were run
+notebooks/      Colab notebooks, numbered in the order they were run within each group
 clean_cases/    The 1,020 clean test cases and the scripts that build and check them
+test_set/       The full test set in one table (2,108 attack cases and 1,020 clean cases)
+jev/            The two Jev guards: their definition and the code that scores the test set
+classifier/     The fine-tuned classifier: training data, training code, and the ChatGPT generation of Part 2
 results/
   pilot/        60-case pilot on Llama-3.1-8B and Qwen3.5-9B
   attack_run/   Qwen3.5-9B on all 2,108 InjecAgent attack cases
   clean_run/    Qwen3.5-9B on the 1,020 clean cases
 ```
 
-`clean_cases/` and each folder in `results/` has its own README with more detail.
+`clean_cases/`, `test_set/`, `jev/`, `classifier/` and each folder in `results/` has its own README with more detail.
 
 ### Saved results
 
@@ -57,5 +65,10 @@ All notebooks are in `notebooks/` and are written for Google Colab.
 | `qwen_03_attack_run_analysis.ipynb` | Recomputes the paper's results from the saved replies. | CPU only |
 | `qwen_04_clean_run.ipynb` | Runs Qwen3.5-9B on the 1,020 clean cases. This produced `results/clean_run/`. | GPU, Drive, Hugging Face token |
 | `qwen_05_clean_run_analysis.ipynb` | Analyzes the clean run from the saved replies. | CPU only |
+| `jev_01_score_test_set.ipynb` | Scores the test set with the two Jev guards. Not run yet. | CPU, Drive, Jev API key |
+| `deberta_00_train_classifier.ipynb` | Builds Part 1 of the training data and fine-tunes the classifier on it. Not run yet. | GPU, Drive |
+| `chatgpt_00_tools_trial.ipynb` | Trial of the ChatGPT prompt that writes tools, on two domains. Saved with the output of the second trial. | CPU, OpenAI API key |
+| `chatgpt_01_tools.ipynb` | Runs the tool prompt on all 21 domains. This produced `classifier/generation/out/tools/`. Saved with its output. | CPU, OpenAI API key |
+| `chatgpt_02_skeletons_trial.ipynb` | Trial of the ChatGPT prompt that writes skeletons, on 12 tools. Not run yet. | CPU, Drive, OpenAI API key |
 
 The notebooks that need Drive save their working output to `My Drive/cs182/` in the account of whoever runs them. Those paths are separate from this repository's layout. The two analysis notebooks read only from this repository.

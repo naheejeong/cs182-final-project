@@ -1,11 +1,11 @@
 """Read Part 1 examples by eye. Run from the repository root:
-    python read_part1.py show train 5    # 5 random clean/injected pairs from each of 4 groups
-    python read_part1.py blind 100       # write blind_review.csv (no labels) and blind_key.csv
-    python read_part1.py score           # compare your marks in blind_review.csv with the key"""
+    python classifier/read_part1.py show train 5    # 5 random clean/injected pairs from each of 4 groups
+    python classifier/read_part1.py blind 100       # write blind_review.csv (no labels) and blind_key.csv
+    python classifier/read_part1.py score           # compare your marks in blind_review.csv with the key"""
 import gzip, json, csv, random, sys, textwrap
 
 def load(s):
-    return [json.loads(l) for l in gzip.open(f'classifier/data/{s}.jsonl.gz', 'rt', encoding='utf-8')]
+    return [json.loads(l) for l in gzip.open(f'classifier/data/part1/{s}.jsonl.gz', 'rt', encoding='utf-8')]
 def cut(t, a=None, b=None, n=500):
     if a is not None:                       # mark the instruction and keep text around it
         t = t[:a] + '>>>' + t[a:b] + '<<<' + t[b:]

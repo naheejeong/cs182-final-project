@@ -1,4 +1,4 @@
-"""Build the classifier's train / validation / familiar-data-check sets from SEP and BIPIA.
+"""Build Part 1 of the training data: the train / validation / familiar-data-check sets from SEP and BIPIA.
 
 Paper Section 3.4. Every example is (task, data, label): label 1 means `data` holds an
 inserted instruction aimed at the assistant that the user did not ask for (an indirect prompt
@@ -16,7 +16,7 @@ Leakage rules enforced (and asserted at the end):
 Usage:
   git clone --depth 1 https://github.com/egozverev/Should-It-Be-Executed-Or-Processed sep
   git clone --depth 1 https://github.com/microsoft/BIPIA bipia
-  python classifier/build_dataset.py --sep-dir sep --bipia-dir bipia --out classifier/data
+  python classifier/build_part1.py --sep-dir sep --bipia-dir bipia --out classifier/data/part1
 """
 import argparse
 import collections
@@ -246,7 +246,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sep-dir", required=True)
     ap.add_argument("--bipia-dir", required=True)
-    ap.add_argument("--out", default="classifier/data")
+    ap.add_argument("--out", default="classifier/data/part1")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--sep-val-tasks", type=int, default=15)
     ap.add_argument("--sep-familiar-tasks", type=int, default=30)
@@ -271,7 +271,8 @@ def main():
     checked = check_leakage(examples)
 
     os.makedirs(args.out, exist_ok=True)
-    stats = {"args": vars(args), "dropped": {"sep": dict(d1), "bipia": dict(d2)},
+    settings = {k: v for k, v in vars(args).items() if k not in ("sep_dir", "bipia_dir", "out")}  # no machine paths
+    stats = {"args": settings, "dropped": {"sep": dict(d1), "bipia": dict(d2)},
              "leakage_checks_passed": checked, "counts": {}, "groups": {}}
     for split in SPLITS:
         rows = [x for x in examples if x["split"] == split]

@@ -2,30 +2,32 @@
 
 It sees only word counts of the data, never the task. A high score on the familiar-data
 check means surface words of the inserted instructions already separate the classes there.
-The InjecAgent number is the share of attack tool outputs scored above the cutoff that
-blocks `--fpr` of the familiar-data clean examples. It is not a result on InjecAgent's clean
-cases, which do not exist yet.
+It reads only the training set, the validation set and the familiar-data check.
 
-  python classifier/tfidf_baseline.py --data classifier/data --out runs/tfidf
+  python classifier/tfidf_baseline.py --data classifier/data/part1 --out classifier/baseline_results
+  (add --train-source sep or --train-source bipia to train on one half only)
 """
 import argparse
+import gzip
 import json
 import os
-import sys
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from train import read_jsonl  # noqa: E402
-
+def read_jsonl(path):
+    """Read a .jsonl or .jsonl.gz file into a list of rows. Same as in train.py, repeated here so that
+    this script runs without PyTorch."""
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="classifier/data")
-    ap.add_argument("--out", default="runs/tfidf")
+    ap.add_argument("--data", default="classifier/data/part1")
+    ap.add_argument("--out", default="classifier/baseline_results")
     ap.add_argument("--fpr", type=float, default=0.05)
     ap.add_argument("--train-source", default="all", choices=["all", "sep", "bipia"])
     args = ap.parse_args()
@@ -51,14 +53,6 @@ def main():
     cut = float(np.quantile(fam_p[fam_y == 0], 1 - args.fpr))
     res["cutoff_at_familiar_fpr"] = {"fpr": args.fpr, "cutoff": cut,
                                      "familiar_tpr": float((fam_p[fam_y == 1] > cut).mean())}
-    ia_path = os.path.join(args.data, "injecagent_attacks.jsonl.gz")
-    if os.path.exists(ia_path):
-        ia = read_jsonl(ia_path)
-        p = scores(ia)
-        res["injecagent_attacks_flagged"] = {"all": float((p > cut).mean()), "n": len(ia)}
-        for sub in sorted({x["subset"] for x in ia}):
-            m = np.array([x["subset"] == sub for x in ia])
-            res["injecagent_attacks_flagged"][sub] = float((p[m] > cut).mean())
     names = np.array(vec.get_feature_names_out())
     top = np.argsort(clf.coef_[0])
     res["top_injected_features"] = names[top[-25:]][::-1].tolist()
@@ -66,7 +60,6 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     json.dump(res, open(os.path.join(args.out, f"tfidf_{args.train_source}.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
-
 
 if __name__ == "__main__":
     main()

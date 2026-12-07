@@ -6,9 +6,10 @@ inserted instruction, and for clean examples a random window. Scoring slides ove
 windows over the data and keeps the highest P(injected).
 
 Usage (one seed):
-  python classifier/train.py --data classifier/data --out runs/seed0 --seed 0
+  python classifier/train.py --data classifier/data/part1 --out runs/seed0 --seed 0
 Score extra files with the best checkpoint (jsonl with id, task, data and optional label):
-  python classifier/train.py ... --score classifier/data/injecagent_attacks.jsonl.gz
+  python classifier/train.py ... --score <file.jsonl.gz>
+Do not pass the test here during development. The test is scored once, at the end.
 """
 import argparse
 import gzip
@@ -133,7 +134,7 @@ def auroc_report(examples, scores):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="classifier/data")
+    ap.add_argument("--data", default="classifier/data/part1")
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="microsoft/deberta-v3-base")
     ap.add_argument("--seed", type=int, default=0)
