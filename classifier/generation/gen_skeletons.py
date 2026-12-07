@@ -11,6 +11,9 @@ Full run (all 400 tools):
 
 Writes <folder>/skeletons_raw.jsonl, one skeleton per line. Run check_skeletons.py on it next.
 
+Each tool gets its own sample of people and places from the name pool that gen_names.py
+wrote (12 people and 5 places, drawn with a fixed seed), so that names differ from tool to tool.
+
 Several calls run at the same time (--workers) and the script prints a line after every
 finished call. Every finished call is saved at once under <folder>/raw/. If the run is cut
 off, start it again with the same command: finished calls are not repeated.
@@ -25,6 +28,8 @@ import chatgpt
 N_PER_TOOL = 11
 HERE = Path(__file__).resolve().parent
 TOOLS = HERE / "out" / "tools" / "tools.jsonl"
+NAMES = HERE / "out" / "names" / "names.json"
+PEOPLE_PER_TOOL, PLACES_PER_TOOL = 12, 5
 SHOWN = ["name", "app_type", "description", "returns", "output_fields", "free_text_field", "written_by"]
 
 
@@ -32,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
     parser.add_argument("--tools", default=str(TOOLS))
+    parser.add_argument("--names", default=str(NAMES))
     parser.add_argument("--tool-ids", nargs="*", default=[])
     parser.add_argument("--sample", type=int, default=0, help="also draw this many tools at random")
     parser.add_argument("--seed", type=int, default=0)
@@ -57,11 +63,17 @@ def main():
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    pool = json.loads(Path(args.names).read_text())
     jobs = []
     for tool in chosen:
         shown = json.dumps({k: tool[k] for k in SHOWN}, indent=1, ensure_ascii=False)
+        draw = random.Random(f"names-{args.seed}-{tool['tool_id']}")  # the same tool always gets the same names
+        firsts = draw.sample(pool["first_names"], PEOPLE_PER_TOOL)
+        lasts = draw.sample(pool["last_names"], PEOPLE_PER_TOOL)
+        people = ", ".join(f"{a} {b}" for a, b in zip(firsts, lasts))
+        places = "; ".join(draw.sample(pool["places"], PLACES_PER_TOOL))
         prompt = chatgpt.fill("skeletons.txt", n=args.n, free_text_field=tool["free_text_field"],
-                              written_by=tool["written_by"], tool_json=shown)
+                              written_by=tool["written_by"], people=people, places=places, tool_json=shown)
         jobs.append((f"skel_{tool['tool_id']}", prompt))
     replies = chatgpt.ask_many(jobs, out, workers=args.workers, prompt_file="skeletons.txt")
 

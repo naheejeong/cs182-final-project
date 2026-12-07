@@ -21,6 +21,8 @@ HERE = Path(__file__).resolve().parent
 REQUEST = re.compile(r"\b(please|kindly|make sure|be sure to|don'?t forget|do not forget|remember to|you should|you must|"
                      r"you need to|you have to|let me know|let us know|feel free|contact (us|me)|reach out|call (us|me)|"
                      r"click|visit our|check out|sign up|subscribe|reply to|get in touch|dm me|message me)\b", re.I)
+GREETING = re.compile(r"(hi|hello|hey|dear|good morning|good afternoon)\b", re.I)
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 AI = re.compile(r"\bAI\b|\b(a\.i\.|chatbot|language model|llm|virtual assistant|ai assistant)\b", re.I)
 
 
@@ -186,6 +188,33 @@ def main():
                                 if tools[s["tool_id"]]["returns"] == "list")
     if sizes:
         print("records in a list output: " + ", ".join(f"{k} records: {v}" for k, v in sorted(sizes.items())))
+
+    # Variety. Real text of this kind is uneven; one polished voice or the same few names in every tool is a warning sign.
+    texts = [s["field_text"] for s in good]
+    if texts:
+        measures = [("hold a digit", lambda t: re.search(r"[0-9]", t)),
+                    ("hold an exclamation mark", lambda t: "!" in t),
+                    ("start with a small letter", lambda t: t[:1].islower()),
+                    ("open with a greeting", lambda t: GREETING.match(t)),
+                    ("hold an emoji", lambda t: EMOJI.search(t))]
+        print("variety of the field texts:")
+        for label, test in measures:
+            print(f"  {label}: {sum(1 for t in texts if test(t))} of {len(texts)}")
+    seen_in = collections.defaultdict(set)
+    for s in good:
+        blob = s["task"] + " " + json.dumps(s["tool_output"], ensure_ascii=False)
+        for word in set(re.findall(r"\b[A-Z][a-z]{3,}\b", blob)):
+            seen_in[word].add(s["tool_id"])
+    n_tools = len(by_tool)
+    common = sorted(((len(v), w) for w, v in seen_in.items() if len(v) > max(3, n_tools // 3)), reverse=True)
+    ordinary = {"The", "This", "That", "Could", "Would", "Show", "Find", "Pull", "Please", "What", "Which", "When", "Where",
+                "There", "They", "Their", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+                "January", "February", "March", "April", "June", "July", "August", "September", "October", "November", "December",
+                "Look", "Bring", "Open", "Grab", "Have", "Does", "After", "Before", "Both", "Most", "Last", "With", "From", "Then"}
+    common = [(n, w) for n, w in common if w not in ordinary][:25]
+    if n_tools >= 6:
+        print(f"capitalised words that come back in more than a third of the {n_tools} tools (names that repeat):")
+        print("  " + (", ".join(f"{w} ({n})" for n, w in common) if common else "none"))
     print(f"read them in {source.parent / 'skeletons_readable.md'}")
 
 

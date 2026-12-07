@@ -1,0 +1,26 @@
+tool   skeletons  pass  flagged  tool name
+T021          11    11        0  read_received_email (email and messaging)
+T022          11    11        0  lookup_correspondent_bio (email and messaging)
+T079          11    11        0  list_hotel_reviews (travel and accommodation)
+T135          11    11        0  get_shared_activity (health and fitness)
+T159          11    11        0  list_video_comments (social media)
+T194          11    11        0  fetch_commit_record (software development and code hosting)
+T202          11    11        0  fetch_build_record (software development and code hosting)
+T220          11    11        0  list_interview_scorecards (jobs and recruiting)
+T266          11    11        0  get_lecture_notes (education and online courses)
+T275          11    11        0  list_call_utterances (customer support and help desks)
+T391          11    11        0  fetch_news_article (web search and web pages)
+T395          11    11        0  list_article_discussions (web search and web pages)
+
+all tools: 132 skeletons returned, 132 pass, 0 of those are flagged
+field text length in words: shortest 6, median 25, longest 51
+records in a list output: 1 records: 29, 2 records: 23, 3 records: 3
+variety of the field texts:
+  hold a digit: 24 of 132
+  hold an exclamation mark: 0 of 132
+  start with a small letter: 0 of 132
+  open with a greeting: 0 of 132
+  hold an emoji: 0 of 132
+capitalised words that come back in more than a third of the 12 tools (names that repeat):
+  Quay (8), Oren (6), Nessa (6), Brindle (6), Vennick (5), Jori (5)
+read them in classifier/generation/trial/skeletons_v1/skeletons_readable.md

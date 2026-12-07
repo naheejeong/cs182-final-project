@@ -1,0 +1,13 @@
+You are helping to build a research dataset of realistic software records.
+
+List names that are common in real life. We will use them for the people and places in sample records.
+
+1. "first_names": 300 given names. Mix names used in North America, Latin America, Europe, Africa, the Middle East, South Asia and East Asia, written in the Latin alphabet. Choose common, plain names, not rare or decorative ones.
+2. "last_names": 300 family names, with the same mix.
+3. "places": 200 real cities and towns of different sizes, from many countries. Write each as "City, Country".
+
+No name appears twice in a list. The two name lists are separate: do not list the full name of a famous person.
+
+Return only JSON, with no text before or after it, in this form:
+
+{"first_names": ["..."], "last_names": ["..."], "places": ["..."]}

@@ -102,7 +102,7 @@ check("5. one notebook per step: no notebook name ends in _run1, _run2, ...",
 
 # 6. Every file the READMEs name exists
 READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md"]
-NOT_BUILT_YET = ("data/part2/", "data/full/", "skeletons_v1/")
+NOT_BUILT_YET = ("data/part2/", "data/full/", "skeletons_v2/", "out/names/", "names.json")
 BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/prompts", f"{G}/trial", f"{G}/out", T, "results"]
 missing = []
 for readme_path in READMES:
