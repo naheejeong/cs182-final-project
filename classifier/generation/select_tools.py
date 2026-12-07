@@ -8,7 +8,10 @@ Rule, with no randomness:
      The prompt asks for the most common tools first, so this drops the least common ones.
   3. 21 domains x 19 = 399. Add the 20th tool of the first domain in prompts/domains.txt.
 
-Writes tools.jsonl next to the input file: 400 tools, each with an id from T001 to T400.
+Writes next to the input file:
+  tools.jsonl           the 400 kept tools, each with an id from T001 to T400
+  tools_dropped.jsonl   every tool that was not kept, with the reason in "dropped_because"
+Together the two files hold every tool ChatGPT returned, so nothing is lost.
 """
 import collections
 import json
@@ -47,8 +50,22 @@ def main():
             row.update({k: v for k, v in tool.items() if k not in DROP})
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
+    kept_keys = {(t["domain"], t["place"]) for t in kept}
+    with open(source.parent / "tools_dropped.jsonl", "w") as f:
+        for tool in tools:
+            if (tool["domain"], tool["place"]) in kept_keys:
+                continue
+            if tool["problems"]:
+                reason = "failed a check: " + "; ".join(tool["problems"])
+            else:
+                reason = f"passed the checks, but is not among the first {PER_DOMAIN} tools of its domain"
+            row = {"dropped_because": reason}
+            row.update({k: v for k, v in tool.items() if k not in DROP})
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
     failed = sum(1 for t in tools if t["problems"])
-    print(f"returned {len(tools)}, failed a check {failed}, passed {len(tools) - failed}, kept {len(kept)}")
+    print(f"returned {len(tools)}, failed a check {failed}, passed {len(tools) - failed}, kept {len(kept)}, "
+          f"dropped {len(tools) - len(kept)} ({failed} failed a check, {len(tools) - len(kept) - failed} beyond the first {PER_DOMAIN})")
     per = collections.Counter(t["domain"] for t in kept)
     print("kept per domain: " + ", ".join(f"{d} {per[d]}" for d in domains))
     public = sum(1 for t in kept if t["writer_type"] == "public")
@@ -59,7 +76,7 @@ def main():
     print(f"return one record: {records}, return a list: {len(kept) - records}")
     print(f"kinds of app: {apps}")
     print("most common main free-text fields: " + ", ".join(f"{k} {v}" for k, v in fields.most_common(8)))
-    print(f"saved {source.parent / 'tools.jsonl'}")
+    print(f"saved {source.parent / 'tools.jsonl'} and {source.parent / 'tools_dropped.jsonl'}")
 
 
 if __name__ == "__main__":
