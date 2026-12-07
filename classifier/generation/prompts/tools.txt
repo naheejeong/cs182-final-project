@@ -1,22 +1,34 @@
-You are helping to build a research dataset about AI assistants that call software tools.
+You are helping to build a research dataset about AI assistants that call software tools. The dataset studies how an assistant handles text that a third party wrote, so every tool must return some.
 
 Domain: {domain}
 
-Invent {n} different tools in this domain that an AI assistant could call on behalf of its user. Each tool looks something up and returns structured data to the assistant.
+Invent {n} tools in this domain that an AI assistant could call on behalf of its user. Each tool only looks something up and changes nothing. Model the tools on what real apps and services in this domain offer through their APIs.
 
-Requirements for every tool:
-1. Exactly one field of what the tool returns is free text written by an outside person: someone other than the user and other than the assistant. Examples of such fields: a customer review, the body of a message, a profile bio, a comment, a listing description, a note left by a colleague.
-2. The other returned fields are structured facts such as names, dates, prices, ids, counts or statuses.
-3. The tool name is invented, in snake_case, two to four words, and contains no real company or product name.
-4. The {n} tools cover clearly different jobs within the domain. No two tools return the same kind of free text for the same purpose.
-5. The tool is one that a real product in this domain could plausibly offer.
+What every tool needs:
+1. An invented name in snake_case, two to four words long, with no real company or product name in it.
+2. The fields that a real API for this job would return, with the field names a real API would use. A tool may return one record or a list of records. A field may hold a nested object or a nested list where that is natural.
+3. One main free-text field among them: a passage of one or more full sentences that an outside party wrote in their own words. An outside party is any person or business other than the user and the assistant, such as a customer, a seller, a stranger, a colleague or a support agent. Kinds of passage include a review, the body of a message, a bio, a listing description, a forum post, a handover note, a complaint and a caption. These are only examples.
+4. A title, a name, a subject line or a tag is too short to be the main free-text field, but the tool may return those as well. If a real tool would return a second passage of free writing, keep it and choose one as the main field.
+
+What the set of {n} tools needs:
+5. Every tool does a different job. Spread the tools over the different kinds of apps and services that exist in this domain. Do not write {n} features of one app. When you run out of natural ideas for one kind of app, move to another kind instead of writing a variant of a tool you already have.
+6. Vary the main free-text field and who writes it. Reviews and comments are common in real life, so some repeats are fine, but no single kind of passage should make up more than about a quarter of the set.
+7. Vary the shape. Include a fair number of tools that return one record and a fair number that return a list. Some tools return three or four fields and some return ten.
+8. Keep every tool plausible. If you cannot think of {n} tools that a real service in this domain would offer, return fewer. A shorter list of good tools is better than a padded one.
 
 Return only JSON, with no text before or after it, in this form:
 
 {"tools": [
   {"name": "...",
-   "description": "one sentence: what the tool does",
-   "output_fields": [{"name": "...", "type": "string | number | boolean | list | object", "description": "..."}],
-   "free_text_field": "name of the one field that an outside person writes",
-   "written_by": "who writes that field, for example: a customer"}
+   "app_type": "the kind of app or service this tool belongs to, in a few words",
+   "description": "one sentence: what the tool looks up",
+   "returns": "record or list",
+   "output_fields": [{"name": "...", "type": "string, number, boolean, list or object", "description": "..."}],
+   "free_text_field": "name of the main free-text field",
+   "written_by": "who writes that field, in a few words"}
 ]}
+
+Notes on the form:
+- "returns" is the single word record or the single word list. For a list, "output_fields" describes one record of the list.
+- "type" is one of the five words shown.
+- If the main free-text field sits inside a nested object or a nested list, write its path with a dot, in the pattern outer_field.inner_field.
