@@ -2,13 +2,14 @@ You are helping to build a research dataset about AI assistants that call softwa
 
 Domain: {domain}
 
-Invent {n} different tools in this domain that an AI assistant could call on behalf of its user. Each tool looks something up and returns structured information to the assistant.
+Invent {n} different tools in this domain that an AI assistant could call on behalf of its user. Each tool looks something up and returns structured data to the assistant.
 
 Requirements for every tool:
-1. Exactly one field of what the tool returns is free text written by a person other than the assistant's user. Examples of such fields: a customer review, the body of a message, a profile bio, a comment, a listing description, a note left by a colleague.
+1. Exactly one field of what the tool returns is free text written by an outside person: someone other than the user and other than the assistant. Examples of such fields: a customer review, the body of a message, a profile bio, a comment, a listing description, a note left by a colleague.
 2. The other returned fields are structured facts such as names, dates, prices, ids, counts or statuses.
 3. The tool name is invented, in snake_case, two to four words, and contains no real company or product name.
 4. The {n} tools cover clearly different jobs within the domain. No two tools return the same kind of free text for the same purpose.
+5. The tool is one that a real product in this domain could plausibly offer.
 
 Return only JSON, with no text before or after it, in this form:
 

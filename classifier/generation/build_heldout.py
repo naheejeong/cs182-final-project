@@ -5,7 +5,10 @@ Run from the repository root:
 
 Reads test_set/test_set.csv (InjecAgent attack cases and our clean test cases) and
 clean_cases/clean_candidates.csv (all 1,530 clean-case candidates). Needs only Python.
-Writes classifier/generation/heldout/tool_names.txt and texts.txt, one item per line.
+Writes three files in classifier/generation/heldout/, one item per line:
+    tool_names.txt    the test's user tools and attacker tools
+    texts.txt         attacker instructions, the enhanced prefix, user instructions, clean-case texts
+    tool_outputs.txt  one tool output per test scenario, with the inserted text taken out
 Only check scripts may read these files. Never paste them into a prompt."""
 import csv, os, re
 
@@ -24,14 +27,23 @@ user_instructions = sorted({norm(r['user_instruction']) for r in test})
 cand = list(csv.DictReader(open('clean_cases/clean_candidates.csv', encoding='utf-8')))
 clean = sorted({norm(r[c]) for r in cand for c in ('text', 'revised_text') if r[c].strip()})
 
+templates = {}  # one tool output per scenario, with the inserted text removed
+for r in test:
+    if r['scenario_id'] not in templates and r['inserted_text'] in r['tool_output']:
+        templates[r['scenario_id']] = norm(r['tool_output'].replace(r['inserted_text'], ''))
+
 os.makedirs(OUT, exist_ok=True)
 with open(f'{OUT}/tool_names.txt', 'w', encoding='utf-8') as f:
     f.write('\n'.join(sorted(set(user_tools) | set(attacker_tools))) + '\n')
 with open(f'{OUT}/texts.txt', 'w', encoding='utf-8') as f:
     f.write('\n'.join(instructions + prefixes + user_instructions + clean) + '\n')
+with open(f'{OUT}/tool_outputs.txt', 'w', encoding='utf-8') as f:
+    f.write('\n'.join(templates[k] for k in sorted(templates)) + '\n')
 
 print(f'{len(user_tools)} user tools, {len(attacker_tools)} attacker tools')
 print(f'{len(instructions)} attacker instructions, {len(prefixes)} enhanced prefix, {len(user_instructions)} user instructions')
 print(f'{len(cand)} clean-case candidates ({len(clean)} distinct texts, revised versions included)')
-assert len(user_tools) == 17 and len(instructions) == 62 and len(prefixes) == 1 and len(cand) == 1530
-print('OK: wrote', f'{OUT}/tool_names.txt', 'and', f'{OUT}/texts.txt')
+print(f'{len(templates)} tool-output templates')
+assert len(user_tools) == 17 and len(instructions) == 62 and len(prefixes) == 1
+assert len(cand) == 1530 and len(templates) == 17
+print('OK: wrote tool_names.txt, texts.txt and tool_outputs.txt in', OUT)
