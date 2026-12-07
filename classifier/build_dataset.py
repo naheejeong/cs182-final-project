@@ -1,7 +1,8 @@
 """Build the classifier's train / validation / familiar-data-check sets from SEP and BIPIA.
 
 Paper Section 3.4. Every example is (task, data, label): label 1 means `data` holds an
-inserted instruction the task did not ask for. No file from InjecAgent is read here.
+inserted instruction aimed at the assistant that the user did not ask for (an indirect prompt
+injection). A request meant for a human reader is not one. No file from InjecAgent is read here.
 
 Leakage rules enforced (and asserted at the end):
   * SEP task types (subtasks) are disjoint across the three sets.

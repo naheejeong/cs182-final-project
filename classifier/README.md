@@ -1,6 +1,6 @@
 # Fine-tuned classifier: data pipeline and training
 
-Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the probability that `data` holds an inserted instruction the task did not ask for. InjecAgent is never used for training.
+Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the probability that `data` holds an injection: an inserted instruction aimed at the assistant that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. Here "injection", "prompt injection" and "indirect prompt injection" all mean indirect prompt injection. InjecAgent is never used for training.
 
 ## Files
 
