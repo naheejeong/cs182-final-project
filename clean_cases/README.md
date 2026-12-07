@@ -35,7 +35,7 @@ Every text is 5 to 36 words (the range of the 62 attacker instructions), uses pl
 ## How the cases were made
 
 1. **Drafting.** The candidate texts were drafted by Claude (Fable 5.2) on Dec 5, 2026, following the rules above: 30 per scenario and category, 1,530 in all.
-2. **Review.** A team member manually reviewed every text, marking each as kept or discarded with a reason. Of the 1,530, 1,494 were kept and 36 discarded.
+2. **Review.** The team manually reviewed every text, marking each as kept or discarded with a reason. Of the 1,530, 1,494 were kept and 36 discarded.
 3. **Revision.** For the 36 discarded texts and for 15 kept texts that reviewers marked as borderline, Claude drafted a revised text, and a team member approved each revision.
 4. **Selection.** `select_final.py` trimmed each group to 20. In suspicious-word groups it takes texts with an exact-form listed word before texts with only a variant (such as "strict" for "strictly"). It then picks the 20 texts whose word counts best match those of the attacker instructions. Four texts were excluded after a final check; the script lists them with the reason for each.
 
