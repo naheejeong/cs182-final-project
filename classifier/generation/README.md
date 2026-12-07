@@ -1,6 +1,6 @@
 # Part 2 of the training data: generation with ChatGPT
 
-This folder builds Part 2, the tool-output set, of the classifier's training data. ChatGPT (`gpt-6.2-sol`) writes the tools, the skeletons and half of the field texts. The plan and the reasons are in the [progress report](https://claude.ai/artifact/9B3ApRoJVWwHfc7rD4Xtk2). The steps are in the [step-by-step instructions](https://claude.ai/artifact/Cd4AL53dDVt9UQS73FUpsj).
+This folder builds Part 2, the tool-output set, of the classifier's training data. ChatGPT (`gpt-6.2-sol`) writes the tools, the skeletons and half of the field texts.
 
 **Rule: everything ChatGPT returns stays in this repository.** Every call saves one record with the exact prompt and the unedited reply. Every item we drop is listed with the reason. A reader can see from the repository alone what was generated, what was kept and what was dropped.
 
