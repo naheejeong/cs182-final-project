@@ -23,4 +23,6 @@ variety of the field texts:
   hold an emoji: 0 of 132
 capitalised words that come back in more than a third of the 12 tools (names that repeat):
   Quay (8), Oren (6), Nessa (6), Brindle (6), Vennick (5), Jori (5)
+words that come back in more than half of the 12 tools (topics that repeat):
+  whole (7), missed (7)
 read them in classifier/generation/trial/skeletons_v1/skeletons_readable.md

@@ -2,7 +2,7 @@
 
     python classifier/generation/gen_names.py --out classifier/generation/out/names
 
-Writes <out>/names.json with "first_names", "last_names" and "places". gen_skeletons.py
+Writes <out>/names.json with "people" (full names) and "places". gen_skeletons.py
 gives each tool its own small sample from this pool, so that the same few names do not
 come back in every tool. The reply is saved under <out>/raw/, and a second run reads it
 from there and makes no new call.
@@ -25,7 +25,7 @@ def main():
     if reply is None:
         raise SystemExit("The call failed. Run the same command again.")
     pool = {}
-    for key in ("first_names", "last_names", "places"):
+    for key in ("people", "places"):
         seen, kept = set(), []
         for name in reply.get(key, []):
             name = " ".join(str(name).split())

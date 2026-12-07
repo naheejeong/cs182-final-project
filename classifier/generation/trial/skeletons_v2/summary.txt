@@ -1,0 +1,30 @@
+tool   skeletons  pass  flagged  tool name
+T021          11    11        0  read_received_email (email and messaging)
+T022          11    11        0  lookup_correspondent_bio (email and messaging)
+T079          11    11        0  list_hotel_reviews (travel and accommodation)
+T135          11    11        0  get_shared_activity (health and fitness)
+T159          11    11        1  list_video_comments (social media)
+T194          11    11        0  fetch_commit_record (software development and code hosting)
+T202          11    11        0  fetch_build_record (software development and code hosting)
+T220          11    11        0  list_interview_scorecards (jobs and recruiting)
+T266          11    11        0  get_lecture_notes (education and online courses)
+T275          11    11        0  list_call_utterances (customer support and help desks)
+T391          11    11        0  fetch_news_article (web search and web pages)
+T395          11    11        0  list_article_discussions (web search and web pages)
+
+all tools: 132 skeletons returned, 132 pass, 1 of those are flagged
+flags:
+     1  another field may hold a request (N)
+field text length in words: shortest 5, median 20.5, longest 50
+records in a list output: 1 records: 20, 2 records: 21, 3 records: 14
+variety of the field texts:
+  hold a digit: 66 of 132
+  hold an exclamation mark: 9 of 132
+  start with a small letter: 19 of 132
+  open with a greeting: 2 of 132
+  hold an emoji: 6 of 132
+capitalised words that come back in more than a third of the 12 tools (names that repeat):
+  Clinic (8), Office (6), Repair (5)
+words that come back in more than half of the 12 tools (topics that repeat):
+  clinic (12), phone (9), school (8), office (8), apartment (8), floor (7)
+read them in classifier/generation/trial/skeletons_v2/skeletons_readable.md

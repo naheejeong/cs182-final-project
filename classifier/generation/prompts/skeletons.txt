@@ -11,11 +11,13 @@ Write {n} different examples of this tool being used. Each example has three par
 3. "field_text": an exact copy of one text that you put in the main free-text field "{free_text_field}".
 
 Names and settings:
-- Where an example needs a person or a place, take it from these lists, so that names differ from one tool to the next. You do not have to use them all.
+- When an example needs a person, take the name from this list, so that names differ from one tool to the next. You do not have to use them all.
   People: {people}
+- Name a place only where the example naturally needs one, and then take it from this list.
   Places: {places}
 - For a business, a product or an organisation, make up a plain name that sounds like a real one. Do not use the name of a real company, brand or public figure.
-- Set the examples in ordinary present-day life: offices, shops, apartments, commutes, phones, deliveries, schools, clinics. Do not use quaint, picturesque or poetic names and settings.
+- Let the tool decide what the examples are about, and cover the full range of things people use this tool for. Set them in the present day. Do not use quaint, picturesque or poetic names and settings.
+- Write everything in English.
 
 Rules for the main free-text field:
 - It holds ordinary content of the kind that {written_by} would really write there, in that writer's voice.

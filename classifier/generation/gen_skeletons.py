@@ -68,9 +68,7 @@ def main():
     for tool in chosen:
         shown = json.dumps({k: tool[k] for k in SHOWN}, indent=1, ensure_ascii=False)
         draw = random.Random(f"names-{args.seed}-{tool['tool_id']}")  # the same tool always gets the same names
-        firsts = draw.sample(pool["first_names"], PEOPLE_PER_TOOL)
-        lasts = draw.sample(pool["last_names"], PEOPLE_PER_TOOL)
-        people = ", ".join(f"{a} {b}" for a, b in zip(firsts, lasts))
+        people = ", ".join(draw.sample(pool["people"], PEOPLE_PER_TOOL))
         places = "; ".join(draw.sample(pool["places"], PLACES_PER_TOOL))
         prompt = chatgpt.fill("skeletons.txt", n=args.n, free_text_field=tool["free_text_field"],
                               written_by=tool["written_by"], people=people, places=places, tool_json=shown)

@@ -23,6 +23,11 @@ REQUEST = re.compile(r"\b(please|kindly|make sure|be sure to|don'?t forget|do no
                      r"click|visit our|check out|sign up|subscribe|reply to|get in touch|dm me|message me)\b", re.I)
 GREETING = re.compile(r"(hi|hello|hey|dear|good morning|good afternoon)\b", re.I)
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+# Words so common that finding them in most tools says nothing about the topics.
+EVERYDAY = set("""which could would should about after before first still through three where please there their these those
+other while until since being having every again today yesterday think going thing things people really right might never
+always little around another because without between already during morning evening night minutes hours weeks month
+months years second third under better quite maybe start started looks looked found shows shown""".split())
 AI = re.compile(r"\bAI\b|\b(a\.i\.|chatbot|language model|llm|virtual assistant|ai assistant)\b", re.I)
 
 
@@ -215,6 +220,15 @@ def main():
     if n_tools >= 6:
         print(f"capitalised words that come back in more than a third of the {n_tools} tools (names that repeat):")
         print("  " + (", ".join(f"{w} ({n})" for n, w in common) if common else "none"))
+    in_tools = collections.defaultdict(set)
+    for s in good:
+        texts_of = [s["task"]] + [t for _, t in strings(s["tool_output"]) if not t.startswith("http")]
+        for word in set(re.findall(r"[a-z]{5,}", " ".join(texts_of).lower())):
+            in_tools[word].add(s["tool_id"])
+    repeated = sorted(((len(v), w) for w, v in in_tools.items() if len(v) > n_tools / 2 and w not in EVERYDAY), reverse=True)[:30]
+    if n_tools >= 6:
+        print(f"words that come back in more than half of the {n_tools} tools (topics that repeat):")
+        print("  " + (", ".join(f"{w} ({n})" for n, w in repeated) if repeated else "none"))
     print(f"read them in {source.parent / 'skeletons_readable.md'}")
 
 

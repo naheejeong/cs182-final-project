@@ -22,7 +22,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | Step | Status | Returned | Kept | Dropped | Where |
 | --- | --- | --- | --- | --- | --- |
 | 7. Tools | Done, Dec 7 | 504 | 400 | 104 (11 failed a check, 93 beyond the first 19 of their domain) | `out/tools/` |
-| 8. Skeletons | First trial done Dec 7 (12 tools, 132 skeletons). The prompt was revised; the second trial is next. | | | | `trial/skeletons_v1/` |
+| 8. Skeletons | Two trials done Dec 7 (12 tools, 132 skeletons each). The prompt was revised after each; the third trial is next. | | | | `trial/skeletons_v1/`, `trial/skeletons_v2/` |
 
 ## Trials kept in `trial/`
 
@@ -31,7 +31,9 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | `tools_v1/` | First trial of the tool prompt, two domains, 48 tools. Holds the list of tools and the check summary, copied from the notebook's output. The per-call records of this one trial were on Colab's temporary disk and were not saved. |
 | `tools_v2/` | Second trial of the tool prompt, after it was revised. Two domains, 48 tools, with the per-call records. |
 | `skeletons_v1/` | First trial of the skeleton prompt, 12 tools, 132 skeletons, with the per-call records and the check summary. |
-| `skeletons_v2/` | Second trial of the skeleton prompt, after it was revised. Not run yet, so this folder does not exist yet. |
+| `skeletons_v2/` | Second trial of the skeleton prompt, after it was revised. Same 12 tools, 132 skeletons, with the per-call records and the check summary. |
+| `names_v1/` | The name pool the second trial used: separate first names and last names, paired at random. Replaced by a pool of full names. |
+| `skeletons_v3/` | Third trial of the skeleton prompt. Not run yet, so this folder does not exist yet. |
 | `raw/connection_test.json` | The one-line call that tested the API key. |
 
 ## Notebooks
@@ -42,4 +44,4 @@ The notebooks are in `../../notebooks/`. There is one notebook per step. After a
 | --- | --- |
 | `chatgpt_00_tools_trial.ipynb` | Trial of the tool prompt on two domains. Saved with the output of the second trial; it also states the result of both trials. |
 | `chatgpt_01_tools.ipynb` | The tool prompt on all 21 domains. Saved with its output and the result. |
-| `chatgpt_02_skeletons_trial.ipynb` | Trial of the skeleton prompt on 12 tools. It is set up for the second trial and states the result of the first. |
+| `chatgpt_02_skeletons_trial.ipynb` | Trial of the skeleton prompt on 12 tools. It is set up for the third trial and states the result of the first two. |
