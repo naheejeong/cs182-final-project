@@ -12,6 +12,7 @@ ChatGPT's list. Run check_tools.py on that file next.
 import argparse
 import json
 import re
+import time
 from pathlib import Path
 
 import chatgpt
@@ -40,11 +41,19 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    for domain in domains:
+    start = time.time()
+    print(f"{len(domains)} calls to make, one per domain. Each call takes about a minute.", flush=True)
+    for done, domain in enumerate(domains):
+        print(f"[{done + 1}/{len(domains)}] {domain}: waiting for ChatGPT ...", flush=True)
+        call_start = time.time()
         prompt = chatgpt.fill("tools.txt", domain=domain, n=args.n)
         reply = chatgpt.ask(prompt, tag=f"tools_{slug(domain)}", out_dir=out, prompt_file="tools.txt")
         tools = reply.get("tools", [])
-        print(f"{domain}: asked for up to {args.n}, got {len(tools)}")
+        elapsed = time.time() - start
+        left = elapsed / (done + 1) * (len(domains) - done - 1)
+        print(f"[{done + 1}/{len(domains)}] {domain}: got {len(tools)} tools (asked for up to {args.n}) "
+              f"in {time.time() - call_start:.0f} s. Elapsed {elapsed / 60:.1f} min, about {left / 60:.1f} min left.",
+              flush=True)
         for place, tool in enumerate(tools, start=1):
             rows.append({"domain": domain, "place": place, **tool})
     with open(out / "tools_raw.jsonl", "w") as f:

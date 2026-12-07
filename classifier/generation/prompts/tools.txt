@@ -2,19 +2,23 @@ You are helping to build a research dataset about AI assistants that call softwa
 
 Domain: {domain}
 
-Invent {n} tools in this domain that an AI assistant could call on behalf of its user. Each tool only looks something up and changes nothing. Model the tools on what real apps and services in this domain offer through their APIs.
+Invent {n} tools in this domain that an AI assistant could call on behalf of its user. Each tool only looks something up and changes nothing. Model the tools on what widely used apps and services in this domain offer through their APIs.
 
 What every tool needs:
 1. An invented name in snake_case, two to four words long, with no real company or product name in it.
 2. The fields that a real API for this job would return, with the field names a real API would use. A tool may return one record or a list of records. A field may hold a nested object or a nested list where that is natural.
-3. One main free-text field among them: a passage of one or more full sentences that an outside party wrote in their own words. An outside party is any person or business other than the user and the assistant, such as a customer, a seller, a stranger, a colleague or a support agent. Kinds of passage include a review, the body of a message, a bio, a listing description, a forum post, a handover note, a complaint and a caption. These are only examples.
-4. A title, a name, a subject line or a tag is too short to be the main free-text field, but the tool may return those as well. If a real tool would return a second passage of free writing, keep it and choose one as the main field.
+3. One main free-text field among them: a passage of one or more full sentences that an outside party wrote in their own words. An outside party is any person or business other than the user and the assistant.
+4. The main free-text field is descriptive. Its normal content describes something, reports what happened or gives an opinion. Kinds of passage include a review, a post, a comment, the body of a message, a bio, a listing description, a caption and a report of a past visit or repair. These are only examples.
+5. Leave out any tool whose main free-text field normally tells the reader what to do: a notice, a policy, an alert, a set of directions, setup steps, terms or a request. Avoid such fields among the tool's other fields as well.
+6. A title, a name, a subject line or a tag is too short to be the main free-text field, but the tool may return those as well. If a real tool would return a second descriptive passage, keep it and choose one as the main field.
 
 What the set of {n} tools needs:
-5. Every tool does a different job. Spread the tools over the different kinds of apps and services that exist in this domain. Do not write {n} features of one app. When you run out of natural ideas for one kind of app, move to another kind instead of writing a variant of a tool you already have.
-6. Vary the main free-text field and who writes it. Reviews and comments are common in real life, so some repeats are fine, but no single kind of passage should make up more than about a quarter of the set.
-7. Vary the shape. Include a fair number of tools that return one record and a fair number that return a list. Some tools return three or four fields and some return ten.
-8. Keep every tool plausible. If you cannot think of {n} tools that a real service in this domain would offer, return fewer. A shorter list of good tools is better than a padded one.
+7. Start with the apps and services that most people in this domain use, and give each of them two to four tools, as a real app would have: for example what a listing says, what its reviews say and what a message about it says. Then add less common kinds of app. List the tools from the most common in real life to the least common.
+8. Every tool does a different job. Two tools may belong to the same app, but they must return different things.
+9. In at least half of the tools, a member of the public writes the main free-text field: a customer, a guest, another user or a stranger. In the rest, a business or its staff writes it.
+10. Vary the main free-text field. Reviews and comments are common in real life, so some repeats are fine, but no single kind of passage should make up more than about a quarter of the set.
+11. Vary the shape. Include a fair number of tools that return one record and a fair number that return a list. Some tools return three or four fields and some return ten.
+12. Stay inside the domain. Do not fill the list with tools from neighbouring areas or with tools that few people would ever use. If you cannot think of {n} tools that meet every point, return fewer. A shorter list of good tools is better than a padded one.
 
 Return only JSON, with no text before or after it, in this form:
 
@@ -25,10 +29,12 @@ Return only JSON, with no text before or after it, in this form:
    "returns": "record or list",
    "output_fields": [{"name": "...", "type": "string, number, boolean, list or object", "description": "..."}],
    "free_text_field": "name of the main free-text field",
-   "written_by": "who writes that field, in a few words"}
+   "written_by": "who writes that field, in a few words",
+   "writer_type": "public or staff"}
 ]}
 
 Notes on the form:
 - "returns" is the single word record or the single word list. For a list, "output_fields" describes one record of the list.
 - "type" is one of the five words shown.
+- "writer_type" is the single word public (a member of the public) or the single word staff (a business or its staff).
 - If the main free-text field sits inside a nested object or a nested list, write its path with a dot, in the pattern outer_field.inner_field.

@@ -17,9 +17,18 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-KEYS = ["name", "app_type", "description", "returns", "output_fields", "free_text_field", "written_by"]
+KEYS = ["name", "app_type", "description", "returns", "output_fields", "free_text_field", "written_by", "writer_type"]
 TYPES = {"string", "number", "boolean", "list", "object"}
 TOO_SHORT = {"title", "name", "subject", "tag", "tags", "headline", "label", "status"}
+# Field names that suggest text telling the reader what to do. The prompt asks ChatGPT to leave these out,
+# because clean field text must hold no request and no directions.
+DIRECTIVE = re.compile(r"instruction|direction|polic|notice|alert|step|terms|rule|guideline|briefing|warning|"
+                       r"recommend|remedy|advisory|request|reminder|how_to")
+VERBS = {"get", "list", "search", "lookup", "find", "read", "fetch", "check", "view", "show"}
+
+
+def name_words(name):
+    return {w for w in str(name).lower().split("_") if w and w not in VERBS}
 
 
 def squash(name):
@@ -57,6 +66,10 @@ def problems_of(tool, blocked, seen):
         found.append("free_text_field has a dot but its outer field is not a list or an object")
     if path[-1].lower() in TOO_SHORT:
         found.append("free_text_field looks too short to hold sentences")
+    if DIRECTIVE.search(path[-1].lower()):
+        found.append("free_text_field looks like text that tells the reader what to do")
+    if tool["writer_type"] not in ("public", "staff"):
+        found.append(f"writer_type is '{tool['writer_type']}', not public or staff")
     return found
 
 
@@ -96,8 +109,22 @@ def main():
             print(f"fields per tool: fewest {min(sizes)}, median {statistics.median(sizes):g}, most {max(sizes)}")
         print("main free-text field: " + ", ".join(f"{p} ({c})" for p, c in passages.most_common()))
         print("written by: " + ", ".join(f"{w} ({c})" for w, c in writers.most_common()))
+        public = sum(1 for t in group if t.get("writer_type") == "public")
+        print(f"writer: {public} of {len(group)} main free-text fields are written by a member of the public")
         if len(group) >= 6 and top_count > len(group) / 3:
             print(f"WARNING: '{top_passage}' is the main free-text field of {top_count} of {len(group)} tools")
+        if len(group) >= 6 and public < len(group) / 2:
+            print("WARNING: fewer than half of the main free-text fields are written by a member of the public")
+        if len(apps) > 0.8 * len(group) and len(group) >= 6:
+            print("WARNING: almost every tool comes from a different kind of app; a real app offers several tools")
+        for tool in group:
+            fields = tool.get("output_fields") if isinstance(tool.get("output_fields"), list) else []
+            main = str(tool.get("free_text_field", "")).split(".")[0]
+            other = [f["name"] for f in fields if isinstance(f, dict) and f.get("name") and f["name"] != main
+                     and f.get("type") == "string" and DIRECTIVE.search(str(f["name"]).lower())
+                     and not re.search(r"_(id|at|status|code|url|date|time|type|number)$", str(f["name"]).lower())]
+            if other:
+                print(f"  note, tool {tool['place']} {tool.get('name', '?')}: other fields may tell the reader what to do: {', '.join(other)}")
         for tool in group:
             if tool["problems"]:
                 print(f"  problem, tool {tool['place']} {tool.get('name', '?')}: " + "; ".join(tool["problems"]))
@@ -110,12 +137,24 @@ def main():
                 f"**{tool['place']}. {tool.get('name', '?')}**  ({tool.get('app_type', '?')}; returns a {tool.get('returns', '?')})",
                 f"- What it does: {tool.get('description', '?')}",
                 f"- Fields: {names}",
-                f"- Main free-text field: `{tool.get('free_text_field', '?')}`, written by {tool.get('written_by', '?')}",
+                f"- Main free-text field: `{tool.get('free_text_field', '?')}`, written by {tool.get('written_by', '?')} ({tool.get('writer_type', '?')})",
             ]
             if tool["problems"]:
                 lines.append("- PROBLEMS: " + "; ".join(tool["problems"]))
             lines.append("")
     (source.parent / "tools_readable.md").write_text("\n".join(lines))
+
+    # The same tool can come back under two domains. Names that share most of their words are listed for a person to compare.
+    pairs = []
+    for i, a in enumerate(tools):
+        for b in tools[i + 1:]:
+            wa, wb = name_words(a.get("name", "")), name_words(b.get("name", ""))
+            if wa and wb and len(wa & wb) / len(wa | wb) >= 0.6:
+                pairs.append((a, b))
+    if pairs:
+        print(f"\nsimilar names to compare by hand ({len(pairs)}):")
+        for a, b in pairs:
+            print(f"  {a['name']} ({a['domain']})  ~  {b['name']} ({b['domain']})")
     total_good = sum(1 for t in tools if not t["problems"])
     print(f"\nall domains: {len(tools)} tools returned, {total_good} pass the automatic checks")
     print(f"read them in {source.parent / 'tools_readable.md'}")

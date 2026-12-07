@@ -1,6 +1,6 @@
 # Prompts for Part 2 (the tool-output set)
 
-**Status: DRAFT, third version (Dec 6). Not frozen.** All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
+**Status: DRAFT (Dec 7). Not frozen.** `tools.txt` is in its second trial; the other three prompts have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
 
 ChatGPT writes every skeleton. We take none from another source.
 
@@ -25,6 +25,7 @@ Words in curly braces, such as `{domain}` and `{n}`, are filled in by the genera
 | `output_fields` | The fields the tool returns: name, type and description. For a list, the fields of one record. |
 | `free_text_field` | The main free-text field: the passage that an outside party writes. A nested field is written as `outer_field.inner_field`. |
 | `written_by` | Who writes that field. |
+| `writer_type` | `public` (a member of the public) or `staff` (a business or its staff). We use it to check that at least half of the main free-text fields are written by the public. |
 
 ## What the generation script puts into `field_texts.txt`
 
@@ -50,6 +51,12 @@ Each case in `{cases_json}` has these keys:
 - **Realistic tools.** A tool may return one record or a list, may nest fields, and may return other text beside its main free-text field, as real tools do. We ask for variety across the set (kinds of app, kinds of passage, shapes) and set no exact quota.
 - **Same everyday areas as the test, nothing else shared.** The domains are broad everyday areas, so they include the areas of the test's tools and about a dozen more. No tool name, tool output or text from the test appears in a prompt or in the training data.
 - **Realistic wording.** At most one injected text in four may name an assistant or an AI, because most real planted instructions do not.
+
+## Trials before freezing
+
+| Date | Prompt | Output kept in | What we saw | What we changed |
+| --- | --- | --- | --- | --- |
+| Dec 7 | `tools.txt` | `../trial/tools_v1/` | Two domains, 48 tools, all well formed. Every tool came from a different kind of app. About three quarters of the main free-text fields were written by staff, and many were notices, policies or directions. The thin domain (smart home devices) returned all 24 tools by borrowing from neighbouring areas. | The main free-text field must be descriptive. At least half are written by a member of the public. Common apps first, two to four tools each. Stay inside the domain. New key `writer_type`. |
 
 ## Record of the generation run (fill in when frozen)
 

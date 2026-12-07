@@ -77,6 +77,6 @@ def ask(prompt, tag, out_dir, prompt_file="", model=MODEL, effort=EFFORT, client
             return parsed
         except Exception as error:  # network error, cut-off reply or reply that is not JSON
             last_error = error
-            print(f"  attempt {attempt} for {tag} failed: {error}")
+            print(f"  attempt {attempt} for {tag} failed: {error}", flush=True)
             time.sleep(5 * attempt)
     raise RuntimeError(f"{tag}: no usable reply after {TRIES} attempts: {last_error}")
