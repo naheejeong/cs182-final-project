@@ -1,4 +1,4 @@
-online shopping and product reviews
+online shopping
 email and messaging
 calendars and scheduling
 banking and payments
@@ -13,3 +13,9 @@ jobs and recruiting
 real estate and rentals
 education and online courses
 customer support and help desks
+maps and local business listings
+events and ticketing
+online forums and communities
+project management and team notes
+classifieds and second-hand marketplaces
+web search and web pages
