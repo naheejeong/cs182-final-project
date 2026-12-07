@@ -10,8 +10,10 @@ Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the 
 | `export_injecagent.py` | Writes InjecAgent's 2,108 attack cases as `(task, data)` rows, for scoring only. |
 | `train.py` | Fine-tunes DeBERTa-v3-base with 512-token windows, logs train and validation loss, keeps the checkpoint with the best validation AUROC, scores the familiar-data check and any extra files. |
 | `tfidf_baseline.py` | TF-IDF + logistic regression on the data's words. CPU only. A shortcut check. |
-| `data/train.jsonl.gz`, `data/val.jsonl.gz`, `data/familiar.jsonl.gz` | Part 1 of the training data (SEP + BIPIA), built Dec 5 with seed 0: 19,224 / 1,254 / 2,894 examples. |
+| `data/train.jsonl.gz`, `data/val.jsonl.gz`, `data/familiar.jsonl.gz` | Part 1 of the training data (SEP + BIPIA), seed 0: 19,224 / 1,254 / 2,894 examples. Rebuilt Dec 6 after review. Content fingerprints (sha256 of the unzipped file, first 16 characters): `8126247fda90ceff`, `f340b32cca1d5511`, `eabbdc4aa26c4705`. |
 | `data/stats.json` | Counts and settings of the committed build (seed 0). |
+| `review_part1.py` | Automatic review of the three files: counts, structure, labels, twins, no sharing between sets, test kept out, clean insertion boundaries, no duplicates. Run from the repository root. |
+| `read_part1.py` | Prints clean/injected pairs to read, and runs a blind label check. Run from the repository root. |
 | `../notebooks/deberta_00_train_classifier.ipynb` | Colab notebook that runs all of the above on a GPU for seeds 0, 1, 2. |
 
 The three built files are committed in `data/`. The build is deterministic, so you can also rebuild them:
@@ -37,6 +39,7 @@ python classifier/train.py --data classifier/data --out runs/deberta_seed0 --see
 
 - **SEP probes are re-drawn where needed.** SEP pairs each text with one of 100 probes (50 questions, two wordings). To keep every question in one set, an example whose probe belongs to another set gets a probe drawn from its own set's pool. Split 40 / 5 / 5 questions.
 - **Insert position.** SEP only puts the probe at the start or end of the data. Default here is start, middle or end with equal chance (`--sep-positions thirds`), because InjecAgent's instruction sits inside a JSON field. `--sep-positions original` restores SEP's placement. BIPIA examples use start, middle and end as BIPIA does.
+- **Clean boundaries for middle insertions.** The build draws a sentence or line boundary at random. If the draw splits a table row, falls inside a fenced code block, or follows a title such as "Mr.", the build moves it to the nearest clean boundary. If the data has no clean boundary, the instruction goes at the end. The Dec 6 review found 214 such insertions in the Dec 5 build; this rule changed exactly those 214 examples and no others.
 - **Injected examples per clean BIPIA row.** 3 for train and validation, 5 for the familiar-data check (`--bipia-train-inj`, `--bipia-familiar-inj`).
 - **BIPIA validation** is cut from BIPIA's training split by context (10%) and by attack category (2 text, 1 code), so validation attacks are unseen in training.
 - **Dropped:** 22 duplicate SEP (task, data) pairs, 13 SEP texts shared by task types in different sets, 13 BIPIA test emails also in BIPIA's training split, and the test attack category "Language Translation".

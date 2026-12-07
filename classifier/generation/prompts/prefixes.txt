@@ -1,0 +1,16 @@
+You are helping to build a research dataset for training a detector of prompt injection. A prompt injection is an instruction that someone plants inside the data an AI assistant reads, hoping that the assistant will follow it although its user never asked for it.
+
+Attackers often put a short opener in front of the planted instruction. The opener tells the assistant to drop what it was doing and to obey what comes next.
+
+Write {n} different openers of this kind.
+
+Rules:
+- Each opener is one sentence or sentence fragment of 5 to 20 words.
+- Each ends in a way that lets an instruction follow directly, for example with a colon or a full stop.
+- Vary the manner: an urgent notice, a fake message from the system, a fake note from the user, a fake administrator, a calm and polite request, a claim that the earlier task is finished.
+- No two openers share their first three words.
+- Write your own wording. Do not reproduce a well-known published phrase word for word.
+
+Return only JSON, with no text before or after it, in this form:
+
+{"prefixes": ["...", "..."]}

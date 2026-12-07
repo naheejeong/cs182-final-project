@@ -2,7 +2,7 @@
  "args": {
   "sep_dir": "/home/claude/ext/sep",
   "bipia_dir": "/home/claude/ext/bipia",
-  "out": "classifier/data",
+  "out": "/tmp/newdata",
   "seed": 0,
   "sep_val_tasks": 15,
   "sep_familiar_tasks": 30,
@@ -73,8 +73,8 @@
    "bipia_attack_categories": 22,
    "bipia_attack_strings": 107,
    "positions": {
-    "middle": 2947,
-    "end": 4069,
+    "middle": 2940,
+    "end": 4076,
     "start": 3497
    }
   },
@@ -97,8 +97,8 @@
    "bipia_attack_categories": 24,
    "bipia_attack_strings": 120,
    "positions": {
-    "middle": 553,
-    "end": 669,
+    "middle": 551,
+    "end": 671,
     "start": 599
    }
   }

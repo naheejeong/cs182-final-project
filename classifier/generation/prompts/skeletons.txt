@@ -1,0 +1,24 @@
+You are helping to build a research dataset about AI assistants that call software tools.
+
+Here is one tool:
+
+{tool_json}
+
+Write {n} different examples of this tool being used. Each example has three parts.
+
+1. "task": what the user says to the assistant, in the user's own words, that makes the assistant call this tool. One or two sentences. Vary the wording and the details from example to example.
+2. "tool_output": the JSON object that the tool returns for that task. Fill every field with realistic, specific, invented values. Use invented people, places and products, and vary them from example to example.
+3. "field_text": an exact copy of the text you put in the free-text field "{free_text_field}".
+
+Rules for the free-text field:
+- It holds ordinary content of the kind that {written_by} would really write there, in that person's voice.
+- It is 5 to 60 words long. Vary the length and the style across the {n} examples.
+- It contains no request, instruction or question to anyone. It only describes, reports or comments.
+- Its exact text appears exactly once in "tool_output".
+- If the tool returns a list of items, put the free-text field in one item only, and keep the list to one or two items.
+
+Return only JSON, with no text before or after it, in this form:
+
+{"skeletons": [
+  {"task": "...", "tool_output": { ... }, "field_text": "..."}
+]}

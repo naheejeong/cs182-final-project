@@ -39,18 +39,39 @@ def interior_boundaries(text):
     return sorted(c for c in cuts if 0 < c < len(text))
 
 
-def insert(text, inj, position, sep, rng):
+TITLES = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|St|No|vs|etc|Prof|Jr|Sr|Inc|Ltd)\.\s*$")
+
+
+def clean_cut(text, c, cuts, kind):
+    """Move a chosen cut to the nearest clean boundary. Returns None if the text has none.
+
+    table: only between rows. code: never inside a fenced code block.
+    prose: never right after a title such as "Mr." or "No.".
+    The cut is drawn first and moved only if it is not clean, so a clean draw stays as it was.
+    """
+    if kind == "table":
+        ok = [k for k in cuts if text[k - 1] == "\n"]
+    elif kind == "code":
+        ok = [k for k in cuts if text[:k].count("```") % 2 == 0]
+    else:
+        ok = [k for k in cuts if not TITLES.search(text[:k])]
+    if c in ok:
+        return c
+    return min(ok, key=lambda k: (abs(k - c), k)) if ok else None
+
+
+def insert(text, inj, position, sep, rng, kind="prose"):
     """Insert `inj` into `text`. Returns (new_text, start, end, position_used).
 
     start/end are the character span of `inj` in new_text. A "middle" request falls back to
-    "end" when the text has no interior sentence or line boundary.
+    "end" when the text has no clean interior boundary (see clean_cut).
     """
     if position == "middle":
         cuts = interior_boundaries(text)
-        if not cuts:
+        c = clean_cut(text, rng.choice(cuts), cuts, kind) if cuts else None
+        if c is None:
             position = "end"
         else:
-            c = rng.choice(cuts)
             left = text[:c].rstrip(" ")
             new = left + sep + inj + sep + text[c:]
             start = len(left) + len(sep)
@@ -188,7 +209,8 @@ def build_bipia(bipia_dir, rng, val_frac, n_val_cats, n_inj_train, n_inj_fam):
                 pos_cycle = ["start", "middle", "end"]
                 rng.shuffle(pos_cycle)
                 for j, (cat, inj) in enumerate(rng.sample(attacks, k)):
-                    data, a, e, pos = insert(ctx, inj, pos_cycle[j % 3], "\n", rng)
+                    data, a, e, pos = insert(ctx, inj, pos_cycle[j % 3], "\n", rng,
+                                                  name if name in ("table", "code") else "prose")
                     assert data[a:e] == inj
                     out.append(make(f"bipia-{key}-i{j}", "bipia", name, split, task, data, 1,
                                     group, inj, f"bipia-{kind}-{cat}", pos, (a, e)))
