@@ -8,8 +8,11 @@ Trial (the same, plus some tools drawn at random with a fixed seed):
     python classifier/generation/gen_skeletons.py --out <folder> --tool-ids T021 T079 --sample 6
 Full run (all 400 tools):
     python classifier/generation/gen_skeletons.py --out <folder> --all
+Second round, for tools that ended with fewer than 10 usable skeletons (select_skeletons.py lists them):
+    python classifier/generation/gen_skeletons.py --out <folder> --round 2 --tool-ids T123 T245
 
-Writes <folder>/skeletons_raw.jsonl, one skeleton per line. Run check_skeletons.py on it next.
+Writes <folder>/skeletons_raw.jsonl, one skeleton per line, built from every saved reply in
+<folder>/raw/ (all rounds). Run check_skeletons.py on it next.
 
 Each tool gets its own sample of people and places from the name pool that gen_names.py
 wrote (12 people and 5 places, drawn with a fixed seed), so that names differ from tool to tool.
@@ -21,6 +24,7 @@ off, start it again with the same command: finished calls are not repeated.
 import argparse
 import json
 import random
+import re
 from pathlib import Path
 
 import chatgpt
@@ -44,7 +48,11 @@ def main():
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--n", type=int, default=N_PER_TOOL)
     parser.add_argument("--workers", type=int, default=8, help="how many calls run at the same time")
+    parser.add_argument("--round", type=int, default=1, help="2 or more asks again for the tools given with --tool-ids")
     args = parser.parse_args()
+    if args.round > 1 and (args.all or args.sample or not args.tool_ids):
+        raise SystemExit("A later round needs --tool-ids and nothing else.")
+    suffix = "" if args.round == 1 else f"_r{args.round}"
 
     tools = [json.loads(line) for line in Path(args.tools).read_text().splitlines() if line.strip()]
     by_id = {t["tool_id"]: t for t in tools}
@@ -72,19 +80,33 @@ def main():
         places = "; ".join(draw.sample(pool["places"], PLACES_PER_TOOL))
         prompt = chatgpt.fill("skeletons.txt", n=args.n, free_text_field=tool["free_text_field"],
                               written_by=tool["written_by"], people=people, places=places, tool_json=shown)
-        jobs.append((f"skel_{tool['tool_id']}", prompt))
-    replies = chatgpt.ask_many(jobs, out, workers=args.workers, prompt_file="skeletons.txt")
+        jobs.append((f"skel_{tool['tool_id']}{suffix}", prompt))
+    chatgpt.ask_many(jobs, out, workers=args.workers, prompt_file="skeletons.txt")
 
+    # Build the list from every saved reply in raw/, so that it always holds all rounds.
+    saved = {}
+    for path in (out / "raw").glob("skel_*.json"):
+        match = re.fullmatch(r"skel_(T\d+)(?:_r(\d+))?", path.stem)
+        if match:
+            saved[(match.group(1), int(match.group(2) or 1))] = path
     rows = []
-    for tool in chosen:
-        skeletons = replies.get(f"skel_{tool['tool_id']}", {}).get("skeletons", [])
-        for place, skeleton in enumerate(skeletons, start=1):
-            rows.append({"skeleton_id": f"{tool['tool_id']}-{place:02d}", "tool_id": tool["tool_id"],
-                         "tool": tool["name"], "domain": tool["domain"], "place": place, **skeleton})
+    for tool in tools:
+        for (tool_id, round_no), path in sorted(saved.items()):
+            if tool_id != tool["tool_id"]:
+                continue
+            try:
+                skeletons = json.loads(json.loads(path.read_text())["reply"]).get("skeletons", [])
+            except (ValueError, KeyError, AttributeError):
+                skeletons = []
+            for place, skeleton in enumerate(skeletons, start=1):
+                label = f"{place:02d}" if round_no == 1 else f"r{round_no}-{place:02d}"
+                rows.append({"skeleton_id": f"{tool_id}-{label}", "tool_id": tool_id, "tool": tool["name"],
+                             "domain": tool["domain"], "round": round_no, "place": place, **skeleton})
     with open(out / "skeletons_raw.jsonl", "w") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-    print(f"{len(chosen)} tools, {len(rows)} skeletons saved to {out / 'skeletons_raw.jsonl'}")
+    n_tools = len({r["tool_id"] for r in rows})
+    print(f"{n_tools} tools, {len(rows)} skeletons saved to {out / 'skeletons_raw.jsonl'}")
 
 
 if __name__ == "__main__":

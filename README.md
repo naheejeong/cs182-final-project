@@ -70,5 +70,6 @@ All notebooks are in `notebooks/` and are written for Google Colab.
 | `chatgpt_00_tools_trial.ipynb` | Trial of the ChatGPT prompt that writes tools, on two domains. Saved with the output of the second trial. | CPU, OpenAI API key |
 | `chatgpt_01_tools.ipynb` | Runs the tool prompt on all 21 domains. This produced `classifier/generation/out/tools/`. Saved with its output. | CPU, OpenAI API key |
 | `chatgpt_02_skeletons_trial.ipynb` | Trial of the ChatGPT prompt that writes skeletons, on 12 tools. | CPU, Drive, OpenAI API key |
+| `chatgpt_03_skeletons.ipynb` | Runs the skeleton prompt on all 400 tools. Not run yet. | CPU, Drive, OpenAI API key |
 
 The notebooks that need Drive save their working output to `My Drive/cs182/` in the account of whoever runs them. Those paths are separate from this repository's layout. The two analysis notebooks read only from this repository.

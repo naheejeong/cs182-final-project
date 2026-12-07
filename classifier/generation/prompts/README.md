@@ -1,6 +1,6 @@
 # Prompts for Part 2 (the tool-output set)
 
-**Status (Dec 7).** `tools.txt` is **frozen**: it ran on all 21 domains and step 7 is done. `skeletons.txt` had two trials and was revised after each; its third trial is next. `field_texts.txt` and `prefixes.txt` are drafts that have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
+**Status (Dec 7).** `tools.txt` is **frozen**: it ran on all 21 domains and step 7 is done. `skeletons.txt` and `names.txt` are **frozen** after three trials; the run on all 400 tools is next. `field_texts.txt` and `prefixes.txt` are drafts that have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
 
 ChatGPT writes every skeleton. We take none from another source.
 
@@ -62,6 +62,7 @@ Each case in `{cases_json}` has these keys:
 | Dec 7 | `tools.txt` | `../out/tools/` | All 21 domains, 504 tools. 493 pass the checks: 10 repeat the name of a tool from another domain and 1 has a main field too short for sentences. 56% of the main fields are written by the public. About one description in eight carries the wording of the prompt's rules ("an email in which another person shares news"). | Nothing in `tools.txt`: frozen as it ran. `skeletons.txt` now tells ChatGPT to write the task as a real user would and to leave that wording out. |
 | Dec 7 | `skeletons.txt` | `../trial/skeletons_v1/` | 12 tools, 132 skeletons. All 132 pass and none is flagged. The tasks read like real requests and do not repeat the wording of the tool descriptions. But every text has one polished, literary voice: no field text holds an exclamation mark, starts with a small letter or opens with a greeting. The same invented names come back in separate calls: "Quay" in 8 of the 12 tools, "Brindle", "Nessa" and "Oren" in 6. Lists hold 1 record in 29 skeletons, 2 in 23 and 3 in 3. | Write the way such text really looks: mostly plain, sometimes hurried or sloppy. Take people and places from a name pool (`names.txt`), a different sample for each tool. Set the examples in ordinary present-day life. Vary the number of records in a list. |
 | Dec 7 | `skeletons.txt`, `names.txt` | `../trial/skeletons_v2/`, `../trial/names_v1/` | Same 12 tools, 132 skeletons, all pass, 1 false flag. The voice is plainer and more uneven (9 texts with an exclamation mark, 19 that start with a small letter, 6 with an emoji), and no name repeats. But ChatGPT copied the prompt's list of example settings into every tool: "clinic" appears in all 12 tools. The name pool paired first and last names at random, which gave unlikely pairs. One field text was in French. | Removed the list of example settings: the tool decides what its examples are about. The name pool now holds full names. A place is named only where an example needs one. Everything is in English. |
+| Dec 7 | `skeletons.txt`, `names.txt` | `../trial/skeletons_v3/`, `../out/names/` | Same 12 tools, 132 skeletons, all pass, 1 false flag. The plain, uneven voice held (10 texts with an exclamation mark, 15 that start with a small letter, 6 with an emoji). No name repeats across tools, and the only word that comes back in more than half of the tools is "whether". Each tool's examples are about that tool's own subject. | Nothing: both prompts frozen as they ran. |
 
 ## Record of the generation runs
 
@@ -70,7 +71,8 @@ Every call saves its own record (model, settings, exact prompt, reply, token cou
 | Prompt | Frozen | Model and settings | Run | Output |
 | --- | --- | --- | --- | --- |
 | `tools.txt` | Dec 7, as committed in `1b34973` and unchanged since | `gpt-6.2-sol`, Responses API, reasoning effort medium, JSON output, at most 20,000 output tokens | Dec 7, calls finished between 09:02 and 09:08 UTC, 21 calls, 8 at a time, about 1.50 dollars | `../out/tools/`: 504 tools returned, 400 kept in `tools.jsonl` |
-| `skeletons.txt` | not yet | | | |
+| `names.txt` | Dec 7, as committed in `8e597cd` | `gpt-6.2-sol`, Responses API, reasoning effort medium, JSON output | Dec 7, 1 call, made during the third skeleton trial | `../out/names/`: 400 people and 200 places in `names.json` |
+| `skeletons.txt` | Dec 7, as committed in `8e597cd` | the same | not yet | |
 | `field_texts.txt` | not yet | | | |
 | `prefixes.txt` | not yet | | | |
 
