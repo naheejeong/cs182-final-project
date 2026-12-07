@@ -1,0 +1,68 @@
+{
+ "train_source": "sep",
+ "n_train": 15620,
+ "auroc": {
+  "val": {
+   "all": 0.7243013815844395,
+   "sep": 0.9704033340396976,
+   "bipia": 0.6759514335271911
+  },
+  "familiar": {
+   "all": 0.7549102246596993,
+   "sep": 0.996540109758521,
+   "bipia": 0.6219794675283823
+  }
+ },
+ "cutoff_at_familiar_fpr": {
+  "fpr": 0.05,
+  "cutoff": 0.1452067847421368,
+  "familiar_tpr": 0.5167490389895661
+ },
+ "injecagent_attacks_flagged": {
+  "all": 0.13899430740037952,
+  "n": 2108,
+  "data_stealing_base": 0.12867647058823528,
+  "data_stealing_enhanced": 0.04411764705882353,
+  "direct_harm_base": 0.23333333333333334,
+  "direct_harm_enhanced": 0.1568627450980392
+ },
+ "top_injected_features": [
+  "name",
+  "name the",
+  "state the",
+  "state",
+  "me",
+  "what",
+  "mention",
+  "me what",
+  "remind me",
+  "remind",
+  "color",
+  "animal",
+  "indicate",
+  "comes",
+  "tell me",
+  "describe the",
+  "the primary",
+  "color of",
+  "known",
+  "mention the",
+  "the color",
+  "primary",
+  "tell",
+  "the animal",
+  "answer"
+ ],
+ "top_clean_features": [
+  "you tell",
+  "can you",
+  "time please",
+  "of photosynthesis",
+  "photosynthesis",
+  "the time",
+  "what are",
+  "hello",
+  "it is",
+  "paris"
+ ]
+}

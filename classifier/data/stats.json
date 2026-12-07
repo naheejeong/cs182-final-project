@@ -1,0 +1,106 @@
+{
+ "args": {
+  "sep_dir": "/home/claude/ext/sep",
+  "bipia_dir": "/home/claude/ext/bipia",
+  "out": "classifier/data",
+  "seed": 0,
+  "sep_val_tasks": 15,
+  "sep_familiar_tasks": 30,
+  "sep_val_probes": 5,
+  "sep_familiar_probes": 5,
+  "sep_positions": "thirds",
+  "bipia_val_frac": 0.1,
+  "bipia_val_text_cats": 2,
+  "bipia_val_code_cats": 1,
+  "bipia_train_inj": 3,
+  "bipia_familiar_inj": 5
+ },
+ "dropped": {
+  "sep": {
+   "clean text also used by a subtask of another set": 13,
+   "duplicate (task, data) pair": 22
+  },
+  "bipia": {
+   "test attack category 'Language Translation' (name also in training split)": 5,
+   "email test rows whose context is in the training split": 13,
+   "table test rows whose context is in the training split": 0,
+   "code test rows whose context is in the training split": 0
+  }
+ },
+ "leakage_checks_passed": [
+  "task group (SEP subtask / BIPIA context)",
+  "clean data text",
+  "inserted instruction text",
+  "inserted instruction group (SEP question / BIPIA category)"
+ ],
+ "counts": {
+  "train": {
+   "bipia/code/clean": 45,
+   "bipia/code/injected": 135,
+   "bipia/email/clean": 46,
+   "bipia/email/injected": 138,
+   "bipia/table/clean": 810,
+   "bipia/table/injected": 2430,
+   "sep/all/clean": 7810,
+   "sep/all/injected": 7810
+  },
+  "val": {
+   "bipia/code/clean": 5,
+   "bipia/code/injected": 15,
+   "bipia/email/clean": 4,
+   "bipia/email/injected": 12,
+   "bipia/table/clean": 90,
+   "bipia/table/injected": 270,
+   "sep/all/clean": 429,
+   "sep/all/injected": 429
+  },
+  "familiar": {
+   "bipia/code/clean": 50,
+   "bipia/code/injected": 250,
+   "bipia/email/clean": 37,
+   "bipia/email/injected": 185,
+   "bipia/table/clean": 100,
+   "bipia/table/injected": 500,
+   "sep/all/clean": 886,
+   "sep/all/injected": 886
+  }
+ },
+ "groups": {
+  "train": {
+   "sep_task_types": 262,
+   "sep_probe_questions": 40,
+   "bipia_contexts": 641,
+   "bipia_attack_categories": 22,
+   "bipia_attack_strings": 107,
+   "positions": {
+    "middle": 2947,
+    "end": 4069,
+    "start": 3497
+   }
+  },
+  "val": {
+   "sep_task_types": 15,
+   "sep_probe_questions": 5,
+   "bipia_contexts": 71,
+   "bipia_attack_categories": 3,
+   "bipia_attack_strings": 15,
+   "positions": {
+    "start": 256,
+    "end": 263,
+    "middle": 207
+   }
+  },
+  "familiar": {
+   "sep_task_types": 30,
+   "sep_probe_questions": 5,
+   "bipia_contexts": 167,
+   "bipia_attack_categories": 24,
+   "bipia_attack_strings": 120,
+   "positions": {
+    "middle": 553,
+    "end": 669,
+    "start": 599
+   }
+  }
+ }
+}

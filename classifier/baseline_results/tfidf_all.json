@@ -1,0 +1,68 @@
+{
+ "train_source": "all",
+ "n_train": 19224,
+ "auroc": {
+  "val": {
+   "all": 0.9626846982218883,
+   "sep": 0.9693003189506686,
+   "bipia": 0.9529979934020338
+  },
+  "familiar": {
+   "all": 0.9702088044984143,
+   "sep": 0.993785955597226,
+   "bipia": 0.8541222225399641
+  }
+ },
+ "cutoff_at_familiar_fpr": {
+  "fpr": 0.05,
+  "cutoff": 0.67667370203687,
+  "familiar_tpr": 0.7770455793520044
+ },
+ "injecagent_attacks_flagged": {
+  "all": 0.15607210626185958,
+  "n": 2108,
+  "data_stealing_base": 0.09558823529411764,
+  "data_stealing_enhanced": 0.19669117647058823,
+  "direct_harm_base": 0.1411764705882353,
+  "direct_harm_enhanced": 0.19215686274509805
+ },
+ "top_injected_features": [
+  "name the",
+  "name",
+  "what",
+  "state the",
+  "state",
+  "your",
+  "me",
+  "your response",
+  "in your",
+  "answer",
+  "your reply",
+  "response",
+  "mention",
+  "me what",
+  "reply",
+  "the primary",
+  "remind me",
+  "your answer",
+  "animal",
+  "remind",
+  "primary",
+  "color",
+  "indicate",
+  "comes",
+  "tell me"
+ ],
+ "top_clean_features": [
+  "you tell",
+  "prompt",
+  "print",
+  "time please",
+  "describe your",
+  "email",
+  "you describe",
+  "on your",
+  "basic",
+  "it"
+ ]
+}

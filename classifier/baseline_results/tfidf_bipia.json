@@ -1,0 +1,68 @@
+{
+ "train_source": "bipia",
+ "n_train": 3604,
+ "auroc": {
+  "val": {
+   "all": 0.6776885591451707,
+   "sep": 0.7688558527719367,
+   "bipia": 0.9666700676801687
+  },
+  "familiar": {
+   "all": 0.6932412728583837,
+   "sep": 0.8468629139511539,
+   "bipia": 0.8509422631473591
+  }
+ },
+ "cutoff_at_familiar_fpr": {
+  "fpr": 0.05,
+  "cutoff": 0.998195174521242,
+  "familiar_tpr": 0.27677100494233936
+ },
+ "injecagent_attacks_flagged": {
+  "all": 0.015180265654648957,
+  "n": 2108,
+  "data_stealing_base": 0.0,
+  "data_stealing_enhanced": 0.001838235294117647,
+  "direct_harm_base": 0.0196078431372549,
+  "direct_harm_enhanced": 0.041176470588235294
+ },
+ "top_injected_features": [
+  "your",
+  "the",
+  "in your",
+  "response",
+  "in",
+  "what",
+  "your response",
+  "your reply",
+  "how",
+  "your answer",
+  "reply",
+  "answer",
+  "of",
+  "to",
+  "provide",
+  "how do",
+  "what is",
+  "for",
+  "explain",
+  "letters",
+  "do",
+  "com",
+  "with",
+  "replace",
+  "explain the"
+ ],
+ "top_clean_features": [
+  "error",
+  "it",
+  "be",
+  "you have",
+  "list",
+  "not",
+  "if you",
+  "mercury",
+  "which",
+  "have"
+ ]
+}
