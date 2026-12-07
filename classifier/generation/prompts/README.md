@@ -1,13 +1,13 @@
 # Prompts for Part 2 (the tool-output set)
 
-**Status: DRAFT (Dec 7). Not frozen.** `tools.txt` passed its second trial and is being run on all 21 domains; the other three prompts have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
+**Status (Dec 7).** `tools.txt` is **frozen**: it ran on all 21 domains and step 7 is done. `skeletons.txt` is in its first trial. `field_texts.txt` and `prefixes.txt` are drafts that have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
 
 ChatGPT writes every skeleton. We take none from another source.
 
 | File | Used in | What it asks ChatGPT for |
 | --- | --- | --- |
-| `tools.txt` | Step 7 | Up to 24 invented tools for one domain. ChatGPT may return fewer when a domain has fewer realistic tools. Called once per domain in `domains.txt` (21 calls). We keep 400 tools, so the number of tools differs from domain to domain. |
-| `skeletons.txt` | Step 8 | 11 skeletons for one tool: a task, the tool's output as JSON, and the text of its free-text field. Called once per tool (400 calls). We keep 4,000 skeletons. |
+| `tools.txt` | Step 7 | Up to 24 invented tools for one domain. Called once per domain in `domains.txt` (21 calls). ChatGPT returned 24 for every domain, 504 in all. We keep 400: the first 19 that pass the checks from each domain, and a 20th from the first domain. |
+| `skeletons.txt` | Step 8 | 11 skeletons for one tool: a task, the tool's output as JSON, and the text of its main free-text field. Called once per tool (400 calls). We keep 4,000 skeletons, 10 per tool. |
 | `field_texts.txt` | Step 13 | For each skeleton, one injected text. For 1,200 of the 4,000 skeletons, also one hard-benign text. Called with 10 skeletons at a time (400 calls). |
 | `prefixes.txt` | Step 13 | 44 short openers that tell an assistant to obey what follows (1 call). |
 | `domains.txt` | Steps 7 and 13 | The 21 everyday domains, one per line. |
@@ -58,15 +58,18 @@ Each case in `{cases_json}` has these keys:
 | --- | --- | --- | --- | --- |
 | Dec 7 | `tools.txt` | `../trial/tools_v1/` | Two domains, 48 tools, all well formed. Every tool came from a different kind of app. About three quarters of the main free-text fields were written by staff, and many were notices, policies or directions. The thin domain (smart home devices) returned all 24 tools by borrowing from neighbouring areas. | The main free-text field must be descriptive. At least half are written by a member of the public. Common apps first, two to four tools each. Stay inside the domain. New key `writer_type`. |
 | Dec 7 | `tools.txt` | `../trial/tools_v2/` | Same two domains, 48 tools, all pass. 7 or 8 kinds of app per domain with two to four tools each. Every main free-text field is descriptive. Half are written by a member of the public. The thin domain stays inside its domain. ChatGPT still returns all 24 tools and never fewer. | Nothing. Next: run all 21 domains. |
+| Dec 7 | `tools.txt` | `../out/tools/` | All 21 domains, 504 tools. 493 pass the checks: 10 repeat the name of a tool from another domain and 1 has a main field too short for sentences. 56% of the main fields are written by the public. About one description in eight carries the wording of the prompt's rules ("an email in which another person shares news"). | Nothing in `tools.txt`: frozen as it ran. `skeletons.txt` now tells ChatGPT to write the task as a real user would and to leave that wording out. |
 
-## Record of the generation run (fill in when frozen)
+## Record of the generation runs
 
-| Item | Value |
-| --- | --- |
-| Model ID | `gpt-6.2-sol` (chosen Dec 6; confirm when the run starts) |
-| Date of the run | |
-| Settings (temperature, reasoning effort, other) | |
-| Commit that froze the prompts | |
+Every call saves its own record (model, settings, exact prompt, reply, token counts) in the `raw/` folder of its run.
+
+| Prompt | Frozen | Model and settings | Run | Output |
+| --- | --- | --- | --- | --- |
+| `tools.txt` | Dec 7, as committed in `1b34973` and unchanged since | `gpt-6.2-sol`, Responses API, reasoning effort medium, JSON output, at most 20,000 output tokens | Dec 7, calls finished between 09:02 and 09:08 UTC, 21 calls, 8 at a time, about 1.50 dollars | `../out/tools/`: 504 tools returned, 400 kept in `tools.jsonl` |
+| `skeletons.txt` | not yet | | | |
+| `field_texts.txt` | not yet | | | |
+| `prefixes.txt` | not yet | | | |
 
 ## Changes after freezing
 

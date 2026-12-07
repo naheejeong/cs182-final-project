@@ -1,0 +1,248 @@
+
+=== online shopping ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 8   ->  general retail marketplace (4), peer-to-peer resale marketplace (4), retailer web storefront (3), online grocery delivery (3), handmade goods marketplace (3), crowdsourced deals and coupons (3), product comparison and testing (2), social fashion shopping (2)
+shape: 12 return one record, 12 return a list
+fields per tool: fewest 4, median 5.5, most 10
+main free-text field: description (7), body (5), caption (2), comment (2), answer (1), body_html (1), note (1), bio (1), story (1), role_description (1), findings (1), fit_note (1)
+written by: merchant catalog staff (1), customer who reviewed the product (1), product owner answering a shopper (1), customer who uploaded the photo (1), retail merchandising team (1), retailer's editorial staff (1), retailer location page staff (1), grocery prepared-food staff (1), grocery test kitchen editor (1), personal shopper who filled the order (1), individual selling a personal item (1), individual resale seller (1), buyer who completed the transaction (1), individual selling the listed item (1), artisan shop owner (1), maker fulfilling the custom order (1), artisan who declared the partner (1), shopper who spotted the deal (1), deal community member (1), shopper who tried the coupon (1), editorial product tester (1), consumer who owns the model (1), community member who wore the outfit (1), community member who tried on the garment (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+
+=== email and messaging ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 8   ->  mobile messenger (4), community chat platform (4), workplace messenger (4), customer support inbox (3), email newsletter publishing (3), webmail (2), social direct messaging (2), discussion mailing list (2)
+shape: 13 return one record, 11 return a list
+fields per tool: fewest 4, median 5.5, most 10
+main free-text field: description (5), content (3), text (3), value (2), body (2), html (2), caption (1), explanation (1), message (1), reason (1), preview (1), remark (1), info (1)
+written by: another person who sent the email (1), the correspondent described in the profile (1), a volunteer group organizer (1), the chat participant who shared the photo (1), the participant who authored the quiz (1), an independent channel creator (1), a viewer who replied to the story (1), the linked publication's editorial staff (1), the host organization's community staff (1), the community member who started the thread (1), a volunteer event organizer (1), a staff community moderator (1), the employee who maintains the channel (1), the employee who wrote the recap (1), the employee who recorded the observations (1), the employee who explained the decision or result (1), the customer who received support (1), the agent who reported the resolution (1), the staff member who investigated the case (1), the publication's writer or editor (1), the newsletter's publisher or editorial staff (1), a newsletter subscriber (1), the organization's mailing-list staff (1), a mailing-list participant (1)
+writer: 12 of 24 main free-text fields are written by a member of the public
+
+=== calendars and scheduling ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 8   ->  event discovery and ticketing (4), shared calendar (3), restaurant reservations (3), appointment booking (3), fitness class booking (3), meeting space reservations (3), volunteer shift scheduling (3), group scheduling polls (2)
+shape: 13 return one record, 11 return a list
+fields per tool: fewest 3, median 6, most 10
+main free-text field: description (8), comment (4), text (2), body (2), caption (1), reviewText (1), value (1), notes (1), Description (1), Bio (1), bio (1), reflection (1)
+written by: individual event organizer (1), individual calendar publisher (1), invited guest (1), event producer's staff (1), organizer's profile editor (1), event attendee (1), attendee who uploaded the photo (1), restaurant staff (1), diner (1), restaurant private dining staff (1), service provider's booking staff (1), client who booked the visit (1), staff member who handled the appointment (1), individual poll creator (1), poll participant (1), studio program staff (1), class attendee (1), instructor or studio staff (1), workspace operator (1), guest who booked the space (1), individual space renter (1), nonprofit shift coordinator (1), volunteer who logged the hours (1), nonprofit event coordinator (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+
+=== banking and payments ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 9   ->  retail mobile banking (3), peer-to-peer payment app (3), consumer credit comparison app (3), shared expense app (3), merchant payment processor dashboard (3), personal crowdfunding platform (3), online invoicing portal (2), card rewards portal (2), peer microlending platform (2)
+shape: 13 return one record, 11 return a list
+fields per tool: fewest 3, median 6, most 10
+main free-text field: description (7), body (3), message (2), details (2), content (2), resolution_summary (1), note (1), memo (1), review_text (1), summary (1), comments (1), buyer_statement (1), borrower_story (1)
+written by: the customer disputing the payment (2), the individual fundraiser organizer (2), bank product editors (1), bank support staff (1), bank dispute investigators (1), the person who sent the money (1), other payment app users (1), the person who organized the pool (1), the service provider's billing staff (1), the invoice issuer's billing staff (1), participating merchant staff (1), rewards catalog editors (1), credit card customers (1), comparison service editors (1), credit card applicants (1), the group member who recorded the expense (1), other expense group members (1), the group member who logged the repayment (1), the merchant's catalog staff (1), individual donors (1), the individual borrower (1), local lending partner staff (1)
+writer: 14 of 24 main free-text fields are written by a member of the public
+
+=== travel and accommodation ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 8   ->  hotel booking marketplace (4), vacation rental marketplace (4), maps and local discovery (3), tours and attractions marketplace (3), traveler discussion forum (3), cruise comparison service (3), airline app (2), airport lounge finder (2)
+shape: 13 return one record, 11 return a list
+fields per tool: fewest 4, median 6, most 10
+main free-text field: description (8), body (5), caption (2), text (2), bio (2), positive (1), summary (1), comments (1), about (1), review_text (1)
+written by: hotel listing staff (1), hotel guest (1), hotel reservations staff (1), hotel guest who uploaded the photo (1), attraction visitor (1), map user who curated the list (1), attraction communications staff (1), vacation rental operator (1), vacation rental guest (1), professional rental host (1), traveler with a public guest profile (1), airline cabin product staff (1), airline magazine writer (1), activity operator (1), tour or activity participant (1), activity participant who took the photo (1), forum member who took the trip (1), forum member commenting on a trip report (1), travel forum member (1), cruise line content staff (1), cruise passenger (1), passenger documenting their voyage (1), lounge operator (1), traveler who visited the lounge (1)
+writer: 14 of 24 main free-text fields are written by a member of the public
+
+=== food delivery and restaurants ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 7   ->  restaurant delivery marketplace (4), maps and local discovery (4), restaurant reservation platform (4), restaurant direct ordering site (4), social dining journal (4), restaurant news and guide app (2), surplus restaurant food marketplace (2)
+shape: 13 return one record, 11 return a list
+fields per tool: fewest 4, median 6, most 10
+main free-text field: description (8), body (4), text (2), caption (2), quote (2), comment (1), review_text (1), reason (1), note (1), bio (1), report (1)
+written by: restaurant storefront manager (1), delivery customer (1), restaurant menu editor (1), customer who ordered the dish (1), restaurant listing owner (1), restaurant visitor (1), visitor who uploaded the photo (1), local map user (1), guest who completed the reservation (1), restaurant events team (1), restaurant host or floor manager (1), restaurant guest relations staff (1), restaurant owner or site editor (1), restaurant catering staff (1), quoted restaurant customer (1), restaurant order support staff (1), diner who logged the visit (1), diner who photographed the dish (1), reader of the dining post (1), dining journal member (1), restaurant news reporter (1), interviewed restaurant chef (1), participating restaurant staff (1), buyer who collected the surplus bag (1)
+writer: 12 of 24 main free-text fields are written by a member of the public
+
+=== smart home devices ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 7   ->  smart home retail marketplace (4), smart home platform community (4), smart home installation marketplace (4), home camera and alarm app (3), device manufacturer support portal (3), cross-service home automation platform (3), utility smart thermostat portal (3)
+shape: 12 return one record, 12 return a list
+fields per tool: fewest 4, median 6, most 10
+main free-text field: body (7), description (6), caption (2), operator_notes (1), bio (1), change_summary (1), resolution_summary (1), about (1), text (1), work_performed (1), review_summary (1), summary (1)
+written by: marketplace seller staff (1), marketplace customers (1), customers answering other shoppers (1), customers sharing device photos (1), residents posting to the neighborhood feed (1), camera owners sharing footage (1), monitoring center operators (1), community members sharing their dashboards (1), smart home forum members (1), community members describing themselves (1), hobbyists documenting completed projects (1), manufacturer release staff (1), manufacturer support agents (1), manufacturer product support staff (1), installation business owners or staff (1), customers who hired installers (1), technicians closing out appointments (1), installation business staff (1), connector publisher staff (1), users who publish their automations (1), users who tried the automation (1), utility program enrollment staff (1), utility energy program staff (1), householders enrolled in the program (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+
+=== health and fitness ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 7   ->  activity tracking app (4), gym and class booking app (4), patient health portal (4), nutrition tracking app (3), fitness video community (3), hiking and trail discovery app (3), meditation and sleep app (3)
+shape: 15 return one record, 9 return a list
+fields per tool: fewest 4, median 6, most 10
+main free-text field: description (7), text (4), bio (2), body (2), product_description (1), notes (1), review_text (1), caption (1), synopsis (1), exam_findings (1), interpretation (1), findings (1), biography (1)
+written by: the athlete who shared the workout (1), other athletes on the app (1), the featured athlete (1), the club operator's staff (1), the food brand's staff (1), a community recipe contributor (1), another member sharing a food diary (1), the gym or studio operator (1), gym or studio customers (1), studio program staff (1), the instructor or studio staff (1), the member who uploaded the clip (1), viewers of the training clip (1), a member posting training updates (1), a community trail contributor (1), people who hiked the trail (1), the hiker who reported the outing (1), the recording teacher or catalog editor (1), listeners who rated the session (1), the sleep story publisher's editors (1), the clinician who documented the visit (1), the reporting laboratory specialist (1), the interpreting radiologist (1), the clinician or clinic staff (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+
+=== social media ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 8   ->  general social network (4), long-form video sharing (4), microblogging network (4), short-video network (3), professional social network (3), photo sharing network (2), community discussion forum (2), social reading network (2)
+shape: 14 return one record, 10 return a list
+fields per tool: fewest 2, median 6, most 10
+main free-text field: description (7), text (3), body (3), caption (2), message (1), review_text (1), textOriginal (1), video_description (1), bio_description (1), summary (1), localizedDescription (1), recommendationText (1), selftext (1)
+written by: the user's friend (1), business page staff (1), a customer of the business (1), the host's events staff (1), the channel's production staff (1), a viewer of the video (1), the publisher's channel staff (1), the publisher's playlist editor (1), the person who posted the photo (1), another user who tagged the account (1), an individual clip creator (1), a viewer replying to another commenter (1), the individual creator (1), a user quoting the post (1), the individual list curator (1), a volunteer community contributor (1), the brand's social media staff (1), the employer's communications team (1), the organization's newsletter writer (1), a colleague writing in a personal capacity (1), the community member who started the thread (1), the forum member whose history is shown (1), the book publisher's editorial or publicity staff (1), a member who read the book (1)
+writer: 15 of 24 main free-text fields are written by a member of the public
+
+=== file storage and document sharing ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 13   ->  office document library (4), general cloud drive (3), file sync and sharing drive (2), enterprise content sharing (2), collaborative document workspace (2), team wiki and document hub (2), self hosted file sharing (2), digital asset library (2), shared pdf review (1), online document publishing (1), public document archive (1), open research repository (1), institutional data repository (1)
+shape: 12 return one record, 12 return a list
+fields per tool: fewest 3, median 6, most 10
+main free-text field: description (8), content (3), message (3), Abstract (1), innerHtml (1), value (1), markdown (1), plain_text (1), comment (1), bodyValue (1), biography (1), caption (1), reviewbody (1)
+written by: another user who uploaded the file (1), an invited reviewer (1), another collaborator (1), another user who owns the folder (1), document library editor (1), library communications staff (1), staff site owner (1), another account holder who authored the document (1), team archivist (1), an external guest reviewer (1), staff library curator (1), a workspace member sharing their own page (1), a guest collaborator (1), staff wiki editor (1), staff attachment uploader (1), an invited external pdf reviewer (1), another participant in the file room (1), another member who shares files (1), staff photo editor (1), brand library curator (1), publication editor (1), a reader using the public archive (1), an independent researcher depositing their work (1), repository data curator (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+
+=== software development and code hosting ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 9   ->  git repository hosting (4), software issue tracking (4), continuous integration and delivery (3), developer question and answer forum (3), software package registry (2), container image registry (2), api documentation catalog (2), development mailing list archive (2), software localization platform (2)
+shape: 15 return one record, 9 return a list
+fields per tool: fewest 3, median 5.5, most 10
+main free-text field: description (8), body (6), comment (2), message (1), bio (1), releaseNotes (1), summary (1), full_description (1), content (1), info (1), text (1)
+written by: community code reviewer (1), open-source project user (1), open-source contributor (1), public developer account holder (1), software user reporting a bug (1), affected software user (1), engineering team member (1), release manager (1), independent library publisher (1), volunteer package maintainer (1), build engineer (1), quality assurance engineer (1), release approval reviewer (1), forum participant answering a question (1), forum reader (1), community wiki editor (1), container publisher's engineering staff (1), container image maintainer on staff (1), api provider's documentation staff (1), api reference writer (1), open-source mailing list participant (1), software project's staff list administrator (1), volunteer software translator (1), product localization specialist (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+
+=== jobs and recruiting ===
+tools returned: 24   pass the automatic checks: 23
+kinds of app: 8   ->  general job board (4), professional networking platform (4), applicant tracking system (4), freelance hiring marketplace (3), campus recruiting platform (3), salary comparison service (2), recruiting relationship manager (2), pre-employment screening service (2)
+shape: 12 return one record, 12 return a list
+fields per tool: fewest 3, median 6, most 10
+main free-text field: description (7), comments (3), review_text (2), summary (2), notes (2), interview_experience (1), commentary (1), message (1), text (1), answer (1), key_takeaways (1), feedback (1), additional_comments (1)
+written by: individual network member (2), job applicant (2), employer's recruiting staff (1), employer's branding staff (1), current or former employee posting personally (1), job candidate (1), individual profile owner (1), colleague writing in a personal capacity (1), staff interviewer (1), recruiter who recorded the outcome (1), individual client (1), individual freelancer (1), freelance studio staff (1), employee sharing personal pay data (1), employee reviewing benefits personally (1), campus recruiting event staff (1), student attendee (1), campus career advisor (1), recruiting team member (1), recruiter who spoke with the prospect (1), former coworker acting as a personal reference (1), screening provider's verification specialist (1)
+writer: 14 of 24 main free-text fields are written by a member of the public
+  problem, tool 8 list_peer_recommendations: name repeats an earlier tool
+
+=== real estate and rentals ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 7   ->  home listing marketplace (4), short-term rental marketplace (4), rental resident portal (4), apartment ratings site (3), home sale transaction platform (3), home inspection reporting platform (3), homeowners association portal (3)
+shape: 11 return one record, 13 return a list
+fields per tool: fewest 3, median 5, most 10
+main free-text field: review_text (4), description (2), caption (2), notes (2), body (2), bio (1), about (1), problem_description (1), completion_notes (1), answer_text (1), comments (1), explanation (1), site_notes (1), observation (1), verification_notes (1), minutes_text (1), summary (1)
+written by: home inspector (2), listing agent (1), real estate agent (1), former real estate client (1), listing agent or marketing staff (1), former rental guest (1), individual rental guest (1), private individual host (1), vacation rental management staff (1), reporting tenant (1), maintenance technician (1), incoming tenant (1), building resident (1), current or former resident (1), resident answering a property question (1), resident who uploaded the photo (1), prospective homebuyer (1), individual homeowner selling the property (1), transaction agent or coordinator (1), follow-up home inspector (1), association management staff (1), homeowner in the association (1), association property manager (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+
+=== education and online courses ===
+tools returned: 24   pass the automatic checks: 21
+kinds of app: 8   ->  learning management system (4), online course marketplace (4), educational video platform (4), flashcard study app (3), online tutoring marketplace (3), academic question and answer forum (2), open courseware library (2), digital learning credentials platform (2)
+shape: 15 return one record, 9 return a list
+fields per tool: fewest 4, median 5.5, most 10
+main free-text field: description (10), body (4), message (1), bio (1), content (1), text_original (1), text (1), explanation (1), teaching_approach (1), comment (1), summary (1), annotation (1)
+written by: the class instructor (1), other enrolled students (1), a classmate sharing a reflection (1), the instructor or department staff (1), the course provider's catalog team (1), learners who took the course (1), learners showcasing their own projects (1), course curriculum staff (1), an independent lesson creator (1), viewers of the lesson (1), the independent channel owner (1), the institution's lecturer (1), a learner who shared a deck (1), the learner who wrote the card (1), learners curating public study folders (1), a forum contributor answering a peer (1), volunteer forum contributors (1), the tutor advertising their service (1), students or parents who booked tutoring (1), the tutor who led the session (1), the course instructor or teaching staff (1), course instructors or academic librarians (1), the badge issuer's credential staff (1), learners who earned and shared the badge (1)
+writer: 14 of 24 main free-text fields are written by a member of the public
+WARNING: 'description' is the main free-text field of 10 of 24 tools
+  problem, tool 4 get_instructor_profile: name repeats an earlier tool
+  problem, tool 9 get_video_details: name repeats an earlier tool
+  problem, tool 11 get_channel_profile: name repeats an earlier tool
+
+=== customer support and help desks ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 9   ->  support ticketing system (4), contact center telephony (3), customer support community (3), service status page (3), field service support platform (3), live chat inbox (2), help center knowledge base (2), app store review console (2), support feedback survey platform (2)
+shape: 12 return one record, 12 return a list
+fields per tool: fewest 3, median 5, most 10
+main free-text field: body (8), text (3), description (2), cooked (2), comment (1), transcription_text (1), Content (1), content (1), bio_raw (1), responseBody (1), WorkPerformed (1), close_notes (1), comments (1)
+written by: customer reporting the problem (1), customer following up (1), investigating support agent (1), customer rating the support experience (1), website visitor in chat (1), outgoing chat agent (1), caller leaving a voicemail (1), customer speaking to an agent (1), phone support agent (1), community member reporting an issue (1), fellow product user (1), support community contributor (1), support knowledge base author (1), release communications writer (1), app store reviewer (1), app support representative (1), help center reader (1), customer describing the effort to reach support (1), service operations team (1), incident responder (1), incident review team (1), visiting service technician (1), technician closing the repair task (1), customer who received the visit (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+
+=== maps and local business listings ===
+tools returned: 24   pass the automatic checks: 23
+kinds of app: 8   ->  general maps and search (4), local business discovery (4), restaurant discovery and booking (3), lodging maps and booking (3), neighborhood discovery maps (3), hiking and trail maps (3), parking marketplace maps (2), ev charging station maps (2)
+shape: 11 return one record, 13 return a list
+fields per tool: fewest 4, median 6, most 10
+main free-text field: description (6), text (4), body (3), caption (1), summary (1), shout (1), biography (1), positive (1), neighborhoodDescription (1), report (1), facilityDescription (1), about (1), comment (1), resolutionSummary (1)
+written by: business owner or manager (1), visitor or customer (1), visitor who took the photo (1), business profile manager (1), local contributor or visitor (1), community collection curator (1), member who checked in (1), business owner or representative (1), restaurant menu staff (1), chef or restaurant publicity staff (1), diner who tried the dish (1), lodging property staff (1), guest with a completed booking (1), property host or manager (1), neighborhood resident (1), member of the neighborhood community (1), resident who attended the event (1), hiker who completed the outing (1), park or land-management staff (1), community trail mapper (1), parking space operator (1), parking host acting as operator (1), driver who attempted to charge (1), charging network maintenance staff (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+  problem, tool 2 list_place_reviews: name repeats an earlier tool
+
+=== events and ticketing ===
+tools returned: 24   pass the automatic checks: 23
+kinds of app: 7   ->  primary ticketing platform (4), experience booking marketplace (4), conference agenda platform (4), social event platform (3), local meetup platform (3), theater seating guide (3), event photo sharing service (3)
+shape: 13 return one record, 11 return a list
+fields per tool: fewest 4, median 6, most 10
+main free-text field: description (8), message (4), bio (3), text (2), comment (2), caption (2), review (1), abstract (1), body (1)
+written by: event organizer's listing staff (1), organizer's ticketing staff (1), fans who attended performances (1), the organizer's profile administrator (1), guests posting in the event feed (1), guests replying to a discussion post (1), a guest sharing their check-in (1), experience operator's listing staff (1), customers who booked the experience (1), the paid experience host (1), a customer who curated the collection (1), staff who run the group (1), the meetup group member (1), attendees completing post-event feedback (1), the seating guide's editorial staff (1), audience members uploading seat photos (1), audience members who used the seat (1), conference programming staff (1), conference program editors (1), conference attendees evaluating sessions (1), attendees sharing conference highlights (1), the event's professional photographer (1), the photographer who published the image (1), guests contributing event memories (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+  problem, tool 4 fetch_organizer_profile: name repeats an earlier tool
+
+=== online forums and communities ===
+tools returned: 24   pass the automatic checks: 23
+kinds of app: 7   ->  social network groups and pages (4), voting-based discussion boards (4), tabletop game hobby communities (4), community chat servers (3), expert question-and-answer communities (3), hosted support and interest forums (3), federated social communities (3)
+shape: 11 return one record, 13 return a list
+fields per tool: fewest 3, median 6, most 10
+main free-text field: description (8), body (3), comment (2), name (1), review_text (1), selftext (1), public_description (1), content_md (1), content (1), description_text (1), details (1), cooked (1), value (1), comments (1)
+written by: another group member who uploaded the photo (1), the organization’s community page editor (1), a visitor or customer reviewing the organization (1), the organization’s broadcast producer (1), another discussion board member (1), members participating in the discussion (1), the member who owns the profile (1), the organization’s community staff (1), another member of the chat server (1), the organization’s chat community team (1), the organization’s event producer (1), a community contributor answering the question (1), community members who edit the tag wiki (1), staff at the sponsoring organization (1), the organization’s forum administrators (1), the staff moderator who recorded the suspension (1), a forum staff member who recorded the interaction (1), the editorial staff of the linked publication (1), the member who attached the media (1), a community member who reported the incident (1), a hobby community member who rated the game (1), the hobbyist who curated the list (1), the player who logged the session (1), the member who maintains the collection (1)
+writer: 14 of 24 main free-text fields are written by a member of the public
+  problem, tool 1 read_group_photo: free_text_field looks too short to hold sentences
+
+=== project management and team notes ===
+tools returned: 24   pass the automatic checks: 23
+kinds of app: 8   ->  issue tracking (4), team messaging (3), collaborative docs and tables (3), work management (3), team wiki (3), client project hubs (3), collaborative whiteboards (3), kanban boards (2)
+shape: 14 return one record, 10 return a list
+fields per tool: fewest 3, median 5.5, most 10
+main free-text field: text (5), content (5), value (3), description (3), markdown (2), body (1), comment (1), plain_text (1), desc (1), notes (1), message (1)
+written by: public channel member (1), invited project guest (1), staff channel owner (1), customer defect reporter (1), independent issue contributor (1), staff issue assignee (1), staff tracker administrator (1), community documentation contributor (1), staff decision owner (1), interviewed customer (1), volunteer card owner (1), external board guest (1), staff project manager (1), staff goal owner (1), invited client reviewer (1), staff milestone lead (1), staff wiki editor (1), guest wiki reviewer (1), client check-in participant (1), client project participant (1), staff meeting recorder (1), guest workshop participant (1), staff workshop facilitator (1), staff canvas owner (1)
+writer: 13 of 24 main free-text fields are written by a member of the public
+  problem, tool 6 list_issue_worklogs: name repeats an earlier tool
+
+=== classifieds and second-hand marketplaces ===
+tools returned: 24   pass the automatic checks: 24
+kinds of app: 7   ->  general local classifieds marketplace (4), online auction and resale marketplace (4), neighborhood giveaway marketplace (4), peer to peer fashion resale app (3), used car marketplace (3), refurbished electronics marketplace (3), second hand furniture consignment marketplace (3)
+shape: 12 return one record, 12 return a list
+fields per tool: fewest 4, median 5, most 10
+main free-text field: description (4), body (4), bio (1), comment (1), answer (1), review_text (1), fit_notes (1), seller_comments (1), damage_description (1), road_test_notes (1), about (1), condition_notes (1), technician_notes (1), work_summary (1), cosmetic_notes (1), provenance_notes (1), valuation_summary (1), caption (1)
+written by: individual consignor (3), private seller (1), profile owner (1), past buyer (1), private seller in the conversation (1), product buyer (1), closet owner (1), another shopper (1), buyer who tried on the garment (1), dealership inventory staff (1), damage assessor at a reporting business (1), dealership inspection technician (1), volunteer neighborhood organizer (1), individual donor (1), giveaway recipient (1), recipient who completed the project (1), refurbisher's test technician (1), refurbisher's repair technician (1), refurbisher's cosmetic grader (1), consignment intake specialist (1), consignment appraiser (1), consignment showroom photographer (1)
+writer: 15 of 24 main free-text fields are written by a member of the public
+
+=== web search and web pages ===
+tools returned: 24   pass the automatic checks: 21
+kinds of app: 8   ->  general web search (3), public social network (3), public video platform (3), maps and local search (3), online news publisher (3), collaborative web encyclopedia (3), public discussion forum (3), online book search (3)
+shape: 12 return one record, 12 return a list
+fields per tool: fewest 3, median 5, most 10
+main free-text field: description (5), text (3), caption (2), body (2), snippet (1), textOriginal (1), transcript (1), comment (1), articleBody (1), reviewBody (1), extract (1), ImageDescription (1), selftext (1), public_description (1), reviewText (1), excerpt (1)
+written by: the site's editorial staff (1), a member of the public who uploaded the photo (1), the publisher's newsroom staff (1), an individual social network user (1), the individual account holder (1), another social network user (1), an independent video creator (1), a viewer of the video (1), the independent creator who narrated the video (1), the business owner or venue staff (1), a customer or visitor (1), a business owner or staff member (1), a newsroom reporter (1), a newsroom photo editor (1), a newsroom fact-checker (1), volunteer encyclopedia contributors (1), a volunteer encyclopedia editor (1), a volunteer media contributor (1), a forum member sharing a firsthand account (1), a forum member answering a factual question (1), volunteer community organizers (1), the publisher's editorial staff (1), a reader who posted a review (1), the book's credited author (1)
+writer: 16 of 24 main free-text fields are written by a member of the public
+  problem, tool 8 list_video_comments: name repeats an earlier tool
+  problem, tool 11 list_place_reviews: name repeats an earlier tool
+  problem, tool 12 fetch_review_response: name repeats an earlier tool
+
+similar names to compare by hand (42):
+  lookup_catalog_product (online shopping)  ~  list_catalog_product_reviews (classifieds and second-hand marketplaces)
+  list_product_reviews (online shopping)  ~  list_catalog_product_reviews (classifieds and second-hand marketplaces)
+  list_broadcast_channel_posts (email and messaging)  ~  list_channel_posts (project management and team notes)
+  read_shared_link_preview (email and messaging)  ~  read_shared_preview (online forums and communities)
+  list_forum_thread_openers (email and messaging)  ~  get_forum_thread (social media)
+  list_case_resolution_replies (email and messaging)  ~  get_case_resolution (smart home devices)
+  fetch_organizer_profile (calendars and scheduling)  ~  fetch_organizer_profile (events and ticketing)
+  list_event_photo_captions (calendars and scheduling)  ~  fetch_event_photo (events and ticketing)
+  list_diner_reviews (calendars and scheduling)  ~  list_verified_diner_reviews (food delivery and restaurants)
+  fetch_completed_visit (calendars and scheduling)  ~  get_completed_visit_report (smart home devices)
+  fetch_availability_poll (calendars and scheduling)  ~  list_poll_availability_comments (calendars and scheduling)
+  fetch_instructor_profile (calendars and scheduling)  ~  get_instructor_profile (health and fitness)
+  fetch_instructor_profile (calendars and scheduling)  ~  get_instructor_profile (education and online courses)
+  fetch_space_guest_profile (calendars and scheduling)  ~  fetch_guest_profile (real estate and rentals)
+  get_guest_public_profile (travel and accommodation)  ~  fetch_guest_profile (real estate and rentals)
+  get_forum_trip_report (travel and accommodation)  ~  fetch_forum_report (customer support and help desks)
+  get_forum_member_profile (travel and accommodation)  ~  read_member_profile (online forums and communities)
+  list_lounge_visit_reviews (travel and accommodation)  ~  list_visit_reviews (customer support and help desks)
+  list_place_reviews (food delivery and restaurants)  ~  list_place_reviews (maps and local business listings)
+  list_place_reviews (food delivery and restaurants)  ~  list_place_reviews (web search and web pages)
+  lookup_restaurant_story (food delivery and restaurants)  ~  lookup_restaurant_opening_story (food delivery and restaurants)
+  lookup_dish_photo_post (food delivery and restaurants)  ~  get_photo_post (social media)
+  get_instructor_profile (health and fitness)  ~  get_instructor_profile (education and online courses)
+  get_training_clip (health and fitness)  ~  list_training_clip_comments (health and fitness)
+  list_page_recommendations (social media)  ~  find_page_recommendations (online forums and communities)
+  get_video_details (social media)  ~  get_video_details (education and online courses)
+  get_video_details (social media)  ~  fetch_video_details (web search and web pages)
+  list_video_comments (social media)  ~  list_video_comments (web search and web pages)
+  get_channel_profile (social media)  ~  get_channel_profile (education and online courses)
+  get_channel_profile (social media)  ~  read_channel_profile (project management and team notes)
+  list_clip_comment_replies (social media)  ~  list_comment_replies (online forums and communities)
+  list_peer_recommendations (social media)  ~  list_peer_recommendations (jobs and recruiting)
+  list_issue_worklogs (software development and code hosting)  ~  list_issue_worklogs (project management and team notes)
+  get_video_details (education and online courses)  ~  fetch_video_details (web search and web pages)
+  get_channel_profile (education and online courses)  ~  read_channel_profile (project management and team notes)
+  get_accepted_explanation (education and online courses)  ~  read_accepted_explanation (online forums and communities)
+  fetch_review_response (customer support and help desks)  ~  fetch_review_response (web search and web pages)
+  lookup_place_profile (maps and local business listings)  ~  fetch_place_profile (web search and web pages)
+  list_place_reviews (maps and local business listings)  ~  list_place_reviews (web search and web pages)
+  list_event_post_replies (events and ticketing)  ~  list_post_replies (web search and web pages)
+  fetch_meetup_member_profile (events and ticketing)  ~  read_member_profile (online forums and communities)
+  fetch_event_photo_album (events and ticketing)  ~  fetch_event_photo (events and ticketing)
+
+all domains: 504 tools returned, 493 pass the automatic checks
+read them in classifier/generation/out/tools/tools_readable.md

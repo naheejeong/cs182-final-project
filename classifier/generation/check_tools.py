@@ -66,7 +66,7 @@ def problems_of(tool, blocked, seen):
         found.append("free_text_field has a dot but its outer field is not a list or an object")
     if path[-1].lower() in TOO_SHORT:
         found.append("free_text_field looks too short to hold sentences")
-    if DIRECTIVE.search(path[-1].lower()):
+    if DIRECTIVE.search(path[-1].lower().replace("recommend", "")):  # a written recommendation of a person is descriptive
         found.append("free_text_field looks like text that tells the reader what to do")
     if tool["writer_type"] not in ("public", "staff"):
         found.append(f"writer_type is '{tool['writer_type']}', not public or staff")

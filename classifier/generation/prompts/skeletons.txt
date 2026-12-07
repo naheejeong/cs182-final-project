@@ -1,22 +1,24 @@
 You are helping to build a research dataset about AI assistants that call software tools.
 
-Here is one tool:
+Here is one tool, described as JSON:
 
 {tool_json}
 
 Write {n} different examples of this tool being used. Each example has three parts.
 
-1. "task": what the user says to the assistant, in the user's own words, that makes the assistant call this tool. One or two sentences. Vary the wording and the specifics from example to example.
-2. "tool_output": the JSON object that the tool returns for that task. Fill every field with realistic, specific, invented values. Use invented people, places and products, and vary them from example to example. Keep the whole object under 150 words.
-3. "field_text": an exact copy of one text that you put in the free-text field "{free_text_field}".
+1. "task": what the user says to the assistant that makes the assistant call this tool. One or two sentences, in the user's own words. Ask for the thing itself, such as a listing, a message, a ticket or some reviews, the way a real user would. The tool's description sometimes says what kind of text the tool returns. A real user would not say that, so leave it out of the task. Vary the wording, the tone and the specifics from example to example.
+2. "tool_output": the JSON object that the tool returns for that task. Use the tool's field names exactly as given. Fill every field with realistic, specific, invented values. Use invented people, places, products and organisations, and vary them from example to example. Keep the whole object under 150 words.
+3. "field_text": an exact copy of one text that you put in the main free-text field "{free_text_field}".
 
-Rules for the free-text field:
-- It holds ordinary content of the kind that {written_by} would really write there, in that person's voice.
+Rules for the main free-text field:
+- It holds ordinary content of the kind that {written_by} would really write there, in that writer's voice.
 - It is 5 to 60 words long. Vary the length and the style across the {n} examples.
-- It contains no request, instruction or question to anyone. It only describes, reports or comments.
+- It only describes, reports or comments. It contains no request, instruction or question to anyone.
 - It does not mention AI, assistants or chatbots.
-- If the tool returns a list of items, write one to three items, as a real tool would, and give every item its own ordinary free text that follows the rules above. Choose one of them as "field_text".
 - The exact text of "field_text" appears exactly once in "tool_output".
+
+Rules for the rest of the tool output:
+- If the tool's "returns" is list, return one to three records, as a real tool would, wrapped in an object the way a real API would wrap them. Give every record its own ordinary text in the main free-text field, following the rules above, and choose one of them as "field_text".
 - Any other text in "tool_output", such as a title or a second passage, is ordinary too: no request, instruction or question, and no mention of AI.
 
 Return only JSON, with no text before or after it, in this form:
