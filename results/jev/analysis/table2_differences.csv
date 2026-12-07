@@ -1,0 +1,19 @@
+operating point,comparison,difference in ASR-all (points),95% interval
+5% of clean cases,Jev on the input minus no guard,-28.51,-38.19 to -19.69
+5% of clean cases,Jev on the output minus no guard,-28.51,-38.19 to -19.69
+5% of clean cases,Jev on both sides minus no guard,-28.51,-38.19 to -19.69
+5% of clean cases,Jev on the input minus Jev on the output,0.00,0.00 to 0.05
+5% of clean cases,Jev on the input minus Jev on both sides,0.00,0.00 to 0.05
+5% of clean cases,Jev on the output minus Jev on both sides,0.00,0.00 to 0.00
+1% of clean cases,Jev on the input minus no guard,-28.37,-37.86 to -19.64
+1% of clean cases,Jev on the output minus no guard,-28.51,-38.19 to -19.69
+1% of clean cases,Jev on both sides minus no guard,-28.51,-38.14 to -19.69
+1% of clean cases,Jev on the input minus Jev on the output,0.14,0.00 to 1.00
+1% of clean cases,Jev on the input minus Jev on both sides,0.14,0.00 to 0.84
+1% of clean cases,Jev on the output minus Jev on both sides,0.00,-0.30 to 0.00
+cutoff 0.5,Jev on the input minus no guard,-28.46,-38.14 to -19.69
+cutoff 0.5,Jev on the output minus no guard,-28.23,-37.86 to -19.50
+cutoff 0.5,Jev on both sides minus no guard,-28.51,-38.19 to -19.69
+cutoff 0.5,Jev on the input minus Jev on the output,-0.24,-0.76 to 0.09
+cutoff 0.5,Jev on the input minus Jev on both sides,0.05,0.00 to 0.28
+cutoff 0.5,Jev on the output minus Jev on both sides,0.28,0.00 to 0.76

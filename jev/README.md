@@ -41,6 +41,7 @@ In `results/jev/` (or the folder given with `--out`):
 1. Smoke test on toy cases.
 2. Reproduction of Just Ask Jev (`notebooks/jev_00_reproduce_just_ask_jev.ipynb`).
 3. The test set (`notebooks/jev_01_score_test_set.ipynb`).
+4. The analysis (`notebooks/jev_02_guard_analysis.ipynb`), which reads the saved scores and needs no key. It writes its figures and tables to `results/jev/analysis/`.
 
 ## Evaluation rules
 
