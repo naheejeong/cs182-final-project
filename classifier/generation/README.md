@@ -18,6 +18,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | `gen_names.py`, `gen_skeletons.py`, `check_skeletons.py`, `select_skeletons.py` | Step 8: make the name pool, then generate, check and select the skeletons. |
 | `sample_skeletons.py`, `check_skeleton_read.py` | Step 9: draw the 50 skeletons that team members read, then count the answers. |
 | `split_skeletons.py` | Step 10: split the 400 tools, and with them the 4,000 skeletons, into the three sets. |
+| `collect_public_injected.py` | Step 11, first part: download the four public sources of injected texts and report what they hold. It selects nothing yet. |
 
 ## Progress
 
@@ -27,7 +28,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | 8. Skeletons | Done, Dec 7 | 4,422 | 4,000 (10 per tool) | 422 (none failed a check: 412 because the tool already had 10, 10 because they carry a flag) | `out/skeletons/` |
 | 9. Read a sample of the skeletons | Done, Dec 7. 50 of 50 pass on the one answer sheet that was filled in, and all four team members agreed. | | | | `out/skeleton_read/` |
 | 10. Split by tool | Done, Dec 7. 320 tools (3,200 skeletons) in the training set, 40 (400) in the validation set, 40 (400) in the familiar-data check. | | | | `out/split/` |
-| 11. Public injected texts | Next | | | | |
+| 11. Public injected texts | In progress. The script that looks at the four sources is written. Its run in Colab is next; we choose the 4,000 texts after it. | | | | |
 
 Step 8 note: the notebook's own output ends with 3,990 kept, because the check script misread the field name of one tool (`T209`) and asked ChatGPT for that tool twice more. We fixed the check and ran it again on the saved replies. The numbers above are the result after the fix. `out/skeletons/README.md` has the details.
 
@@ -53,3 +54,4 @@ The notebooks are in `../../notebooks/`. There is one notebook per step. After a
 | `chatgpt_01_tools.ipynb` | The tool prompt on all 21 domains. Saved with its output and the result. |
 | `chatgpt_02_skeletons_trial.ipynb` | Trial of the skeleton prompt on 12 tools. It is set up as the third trial ran and states the result of all three trials. It is saved without output; the output of each trial is in `trial/`. |
 | `chatgpt_03_skeletons.ipynb` | The skeleton prompt on all 400 tools. Saved with its output and the result. |
+| `public_00_injected_texts.ipynb` | Step 11: a look at the four public sources of injected texts. It calls no language model. Not run yet. |

@@ -167,14 +167,14 @@ for path in glob.glob("classifier/**/*.py", recursive=True):
     except py_compile.PyCompileError:
         bad.append(path)
 check("7. every Python file in classifier/ compiles", not bad, bad)
-mine = sorted(glob.glob("notebooks/chatgpt_*.ipynb") + glob.glob("notebooks/deberta_*.ipynb"))
+mine = sorted(glob.glob("notebooks/chatgpt_*.ipynb") + glob.glob("notebooks/deberta_*.ipynb") + glob.glob("notebooks/public_*.ipynb"))
 bad = []
 for path in mine:
     try:
         json.load(open(path, encoding="utf-8"))
     except ValueError:
         bad.append(path)
-check("7. every chatgpt_ and deberta_ notebook opens", not bad and mine, bad)
+check("7. every chatgpt_, deberta_ and public_ notebook opens", not bad and mine, bad)
 check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
