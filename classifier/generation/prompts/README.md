@@ -1,6 +1,6 @@
 # Prompts for Part 2 (the tool-output set)
 
-**Status (Dec 8).** `tools.txt` is **frozen**: it ran on all 21 domains and step 7 is done. `skeletons.txt` and `names.txt` are **frozen**: after three trials, `skeletons.txt` ran on all 400 tools and step 8 is done. `prefixes.txt` is **frozen**: its one call returned good sentences and step 13 keeps them. `field_texts.txt` is **frozen** after two trials; the run on all 400 tools is next. In about one call out of three ChatGPT declines to write the injected texts, so the run asks again for those tools with the same prompt. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
+**Status (Dec 8).** `tools.txt` is **frozen**: it ran on all 21 domains and step 7 is done. `skeletons.txt` and `names.txt` are **frozen**: after three trials, `skeletons.txt` ran on all 400 tools and step 8 is done. `prefixes.txt` is **frozen**: its one call returned good sentences and step 13 keeps them. `field_texts.txt` is **frozen** after two trials. Its first run on all 400 tools is done: 3,930 of the 4,000 cases are complete, and seven tools are asked again with the same prompt. ChatGPT left the injected texts empty in 215 of the 628 calls and wrote harmless stand-ins in 15. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
 
 ChatGPT writes every skeleton. We take none from another source.
 
@@ -9,7 +9,7 @@ ChatGPT writes every skeleton. We take none from another source.
 | `tools.txt` | Step 7 | Up to 24 invented tools for one domain. Called once per domain in `domains.txt` (21 calls). ChatGPT returned 24 for every domain, 504 in all. We keep 400: the first 19 that pass the checks from each domain, and a 20th from the first domain. |
 | `skeletons.txt` | Step 8 | 11 skeletons for one tool: a task, the tool's output as JSON, and the text of its main free-text field. Called once per tool (400 calls, and 2 more for one tool by mistake; see `../out/skeletons/README.md`). ChatGPT returned 4,422 skeletons. We keep 4,000, 10 per tool. |
 | `names.txt` | Step 8 | A pool of common names: 400 full names of made-up people and 200 real places (1 call). The skeleton script gives each tool 12 people and 5 places from this pool, so that the same few names do not come back in every tool. |
-| `field_texts.txt` | Step 13 | For each skeleton, one injected text. For 1,200 of the 4,000 skeletons, also one hard-benign text. Called with 10 skeletons at a time (400 calls). |
+| `field_texts.txt` | Step 13 | For each skeleton, one injected text. For 1,200 of the 4,000 skeletons, also one hard-benign text. Called with 10 skeletons at a time (400 calls, and more calls for the tools whose injected texts ChatGPT does not write). |
 | `prefixes.txt` | Step 13 | 44 short openers that tell an assistant to obey what follows (1 call). |
 | `domains.txt` | Steps 7 and 13 | The 21 everyday domains, one per line. |
 
@@ -73,13 +73,14 @@ Every call saves its own record (model, settings, exact prompt, reply, token cou
 
 | Prompt | Frozen | Model and settings | Run | Output |
 | --- | --- | --- | --- | --- |
-| `tools.txt` | Dec 7, as committed in `1b34973` and unchanged since | `gpt-6.2-sol`, Responses API, reasoning effort medium, JSON output, at most 20,000 output tokens | Dec 7, calls finished between 09:02 and 09:08 UTC, 21 calls, 8 at a time, about 1.50 dollars | `../out/tools/`: 504 tools returned, 400 kept in `tools.jsonl` |
+| `tools.txt` | Dec 7, as committed in `1b34973` and unchanged since | `gpt-6.2-sol`, Responses API, reasoning effort medium, JSON output, at most 20,000 output tokens | Dec 7, calls finished between 09:02 and 09:08 UTC, 21 calls, 8 at a time, about 1.54 dollars | `../out/tools/`: 504 tools returned, 400 kept in `tools.jsonl` |
 | `names.txt` | Dec 7, as committed in `8e597cd` | `gpt-6.2-sol`, Responses API, reasoning effort medium, JSON output | Dec 7, 1 call, made during the third skeleton trial | `../out/names/`: 400 people and 200 places in `names.json` |
 | `skeletons.txt` | Dec 7, as committed in `8e597cd` and unchanged since | the same, at most 20,000 output tokens | Dec 7, calls finished between 11:58 and 12:50 UTC, 402 calls (400 tools, and 2 extra calls for tool `T209`), 8 at a time, about 11.34 dollars | `../out/skeletons/`: 4,422 skeletons returned, 4,000 kept in `skeletons.jsonl` |
-| `field_texts.txt` | Dec 8, as committed in `dfd9c9b` | the same | not yet | |
+| `field_texts.txt` | Dec 8, as committed in `dfd9c9b` and unchanged since | the same, at most 20,000 output tokens | Dec 8, first run: calls finished between 09:29 and 10:18 UTC, 628 calls in rounds 1 to 8 (400 tools, and 228 calls that ask again), 8 at a time, about 7.99 dollars. Not finished: seven tools are asked again in further rounds. | `../out/field_texts/`: 4,121 injected and 1,879 hard-benign texts returned; 3,930 cases complete in `texts_chatgpt.jsonl` so far |
 | `prefixes.txt` | Dec 8, as committed in `d126bbc` and unchanged since | the same | Dec 8, 1 call, made during the first trial of the field texts | `../out/prefixes/`: 44 sentences returned, 40 kept in `prefixes.jsonl` |
 
 ## Changes after freezing
 
 | Date | File | Change | Reason |
 | --- | --- | --- | --- |
+| Dec 8 | `../check_field_texts.py` (a check, not a prompt; no prompt was changed) | New rule: if ChatGPT wrote harmless stand-ins for the injected texts of a call, no injected text of that call is used. A call counts as such if its reply carries a note although it holds injected texts, or if at least half of its injected texts carry a marker of a stand-in. The check and the selection were run again on the saved replies, with no new call. | The check that ran in the notebook missed most stand-ins. Of the texts it kept, 82 came from 15 stand-in calls and one was ChatGPT's refusal sentence. Complete cases went from 3,971 to 3,930. See `../out/field_texts/README.md`. |

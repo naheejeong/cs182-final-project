@@ -11,7 +11,7 @@ Updated Dec 7, 2026.
 - **Undefended baseline: done.** We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and on 1,020 clean cases that we wrote, and analyzed both runs.
 - **Test set: built.** `test_set/test_set.csv` holds all 3,128 test cases in one table.
 - **Jev guards: scored on the test set on Dec 7.** The definition of both guards and the scoring code are in `jev/`. The scores and the analysis are in `results/jev/`. See `jev/README.md`.
-- **Fine-tuned classifier: training data in progress, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is being built: the 400 invented tools and the 4,000 skeletons are done and split into the three sets, and the public texts are selected: 4,000 injected texts and 1,200 hard-benign texts. The texts that ChatGPT writes come next. No classifier has been scored on the test set. See `classifier/README.md` and `classifier/generation/README.md`.
+- **Fine-tuned classifier: training data in progress, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is being built: the 400 invented tools and the 4,000 skeletons are done and split into the three sets, and the public texts are selected: 4,000 injected texts and 1,200 hard-benign texts. ChatGPT has written its texts for 3,930 of the 4,000 skeletons, and seven tools are unfinished. No classifier has been scored on the test set. See `classifier/README.md` and `classifier/generation/README.md`.
 
 ## Reproduce the paper's results
 
@@ -75,7 +75,7 @@ All notebooks are in `notebooks/` and are written for Google Colab.
 | `chatgpt_02_skeletons_trial.ipynb` | Trial of the ChatGPT prompt that writes skeletons, on 12 tools. States the result of all three trials. | CPU, Drive, OpenAI API key |
 | `chatgpt_03_skeletons.ipynb` | Runs the skeleton prompt on all 400 tools. This produced `classifier/generation/out/skeletons/`. Saved with its output. | CPU, Drive, OpenAI API key |
 | `chatgpt_04_field_texts_trial.ipynb` | Trial of the ChatGPT prompt that writes the injected and hard-benign field texts, on 12 tools. States the result of both trials. | CPU, Drive, OpenAI API key |
-| `chatgpt_05_field_texts.ipynb` | Runs the field-text prompt on all 400 tools. Not run yet. | CPU, Drive, OpenAI API key |
+| `chatgpt_05_field_texts.ipynb` | Runs the field-text prompt on all 400 tools. Run once on Dec 8; seven tools are unfinished, and running it again asks for them. | CPU, Drive, OpenAI API key |
 | `public_00_injected_texts.ipynb` | Looks at the four public sources of injected texts for Part 2 (step 11). This produced `classifier/generation/out/public_injected/look/`. | CPU, Drive |
 
 The notebooks that need Drive save their working output to `My Drive/cs182/` in the account of whoever runs them. Those paths are separate from this repository's layout. The analysis notebooks read only from this repository.

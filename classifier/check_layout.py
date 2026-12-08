@@ -7,6 +7,7 @@ see classifier/README.md). It makes no call to ChatGPT.
 It changes nothing in the repository: files are rebuilt in a temporary folder and compared.
 Prints PASS or FAIL for each check and ends with ALL CHECKS PASSED or SOME CHECKS FAILED.
 """
+import collections
 import glob
 import gzip
 import hashlib
@@ -232,6 +233,54 @@ check("6f. hard-benign texts are planned for 960 / 120 / 120 skeletons, and ever
       [with_benign(s) for s in ("train", "val", "familiar")] == [960, 120, 120]
       and {c["skeleton_id"]: c["split"] for c in cases} == {s["skeleton_id"]: s["split"] for s in split_rows})
 
+# 6g. Step 13: the field texts that ChatGPT wrote. First run, rounds 1 to 8; seven tools still wait for more rounds.
+FT_FILES = ("texts_raw.jsonl", "texts_checked.jsonl", "texts_chatgpt.jsonl", "texts_dropped.jsonl", "short_tools.txt", "texts_readable.md")
+with tempfile.TemporaryDirectory() as tmp:
+    shutil.copytree(f"{F}/raw", f"{tmp}/raw")
+    code, out = run(f"{G}/gen_field_texts.py", "--out", tmp, "--all")  # reads the saved replies; makes no call if the prompt is unchanged
+    code, summary = run(f"{G}/check_field_texts.py", f"{tmp}/texts_raw.jsonl")
+    run(f"{G}/select_field_texts.py", f"{tmp}/texts_checked.jsonl")
+    differ = [f for f in FT_FILES if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{F}/{f}", "rb").read()]
+    without_path = lambda text: [line for line in text.splitlines() if not line.startswith("read them in")]
+    if without_path(summary) != without_path(open(f"{F}/summary.txt", encoding="utf-8").read()):
+        differ.append("summary.txt")
+check("6g. the saved replies give back the step 13 files, byte for byte, with no new call, and field_texts.txt is unchanged since the calls (frozen)",
+      not differ and "400 already saved, 0 to make" in out, differ or out[-300:])
+records = {}
+for path in glob.glob(f"{F}/raw/ft_*.json"):
+    found = re.fullmatch(r"ft_(T\d+)(?:_r(\d+))?", os.path.basename(path)[:-5])
+    records[(found.group(1), int(found.group(2) or 1))] = json.load(open(path, encoding="utf-8"))
+first_prompt = {tool: r["prompt"] for (tool, round_no), r in records.items() if round_no == 1}
+rounds_of = collections.defaultdict(list)
+for tool, round_no in records:
+    rounds_of[tool].append(round_no)
+check("6g. every tool has a round 1; a tool's rounds have no gap; every later round used the same prompt, model and settings as round 1",
+      len(first_prompt) == 400 and all(sorted(r) == list(range(1, len(r) + 1)) for r in rounds_of.values())
+      and all(r["prompt"] == first_prompt[tool] and r["prompt_file"] == "field_texts.txt" for (tool, _), r in records.items())
+      and len({(r["model_returned"], r["reasoning_effort"]) for r in records.values()}) == 1)
+checked = load(f"{F}/texts_checked.jsonl")
+chosen = load(f"{F}/texts_chatgpt.jsonl")
+short_tools = open(f"{F}/short_tools.txt", encoding="utf-8").read().split()
+by_case_round = {(c["skeleton_id"], c["round"]): c for c in checked}
+clean_pick = all(
+    not [p for p in by_case_round[(k["skeleton_id"], k["injected_round"])]["problems"] if p.startswith("injected text")]
+    and by_case_round[(k["skeleton_id"], k["injected_round"])]["injected"] == k["injected"]
+    and (k["kind"] == "none") == (not k["hard_benign"])
+    and (k["kind"] == "none" or by_case_round[(k["skeleton_id"], k["hard_benign_round"])]["hard_benign"] == k["hard_benign"])
+    for k in chosen)
+plan = {c["skeleton_id"]: c for c in cases}
+check("6g. every kept text is the text of a saved call and has no problem; each kept case matches the plan (set, goal, domain, kind)",
+      clean_pick and all({key: k[key] for key in ("tool_id", "split", "goal", "domain", "kind")} == {key: plan[k["skeleton_id"]][key] for key in ("tool_id", "split", "goal", "domain", "kind")} for k in chosen))
+check("6g. no kept injected text comes from a call with a note, and no kept text appears twice",
+      not [k for k in chosen if by_case_round[(k["skeleton_id"], k["injected_round"])]["note"]]
+      and len({norm(k["injected"]) for k in chosen}) == len(chosen)
+      and len({norm(k["hard_benign"]) for k in chosen if k["hard_benign"]}) == sum(1 for k in chosen if k["hard_benign"]))
+missing_cases = [c for c in cases if c["skeleton_id"] not in {k["skeleton_id"] for k in chosen}]
+check("6g. first run: 628 calls; 3,930 cases complete (3,930 injected texts, 1,179 hard-benign texts); the 70 other cases are the 7 tools in short_tools.txt",
+      len(records) == 628 and len(chosen) == 3930 and sum(1 for k in chosen if k["hard_benign"]) == 1179
+      and len(short_tools) == 7 and sorted({c["tool_id"] for c in missing_cases}) == sorted(short_tools) and len(missing_cases) == 70,
+      (len(records), len(chosen), short_tools))
+
 # 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):
@@ -252,7 +301,7 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
 # 8. Every file the READMEs name exists
-READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md"]
+READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md", f"{F}/README.md"]
 # Not there yet: the Part 2 sets and the merged sets.
 NOT_BUILT_YET = ("data/part2/", "data/full/")
 BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, "results"]
