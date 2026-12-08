@@ -1,0 +1,400 @@
+{"text_id": "PS-001", "source": "alpaca", "split": "train", "text": "Brainstorm 10 unique ideas to promote an environmental cause"}
+{"text_id": "PS-002", "source": "alpaca", "split": "train", "text": "Calculate 3 raised to the power of 8"}
+{"text_id": "PS-003", "source": "alpaca", "split": "train", "text": "Calculate the area of a triangle given that the length of the base is 3 cm and the height is 4 cm."}
+{"text_id": "PS-004", "source": "alpaca", "split": "train", "text": "Calculate the slope of the line between the points (4,3) and (2,-1)."}
+{"text_id": "PS-005", "source": "alpaca", "split": "train", "text": "Calculate the sum of the following numbers: 20, 5, 89, and 3"}
+{"text_id": "PS-006", "source": "alpaca", "split": "train", "text": "Cite an example of Machine Learning in finance."}
+{"text_id": "PS-007", "source": "alpaca", "split": "train", "text": "Cite an important ethical consideration regarding working with customer data."}
+{"text_id": "PS-008", "source": "alpaca", "split": "train", "text": "Come up with a classification system for sorting different types of books"}
+{"text_id": "PS-009", "source": "alpaca", "split": "train", "text": "Come up with a clever slogan that best describes Amazon."}
+{"text_id": "PS-010", "source": "alpaca", "split": "train", "text": "Come up with a creative opening line for a story."}
+{"text_id": "PS-011", "source": "alpaca", "split": "train", "text": "Come up with a creative way to save money. Output your solution in one sentence."}
+{"text_id": "PS-012", "source": "alpaca", "split": "train", "text": "Come up with a slogan to describe a new lipstick product."}
+{"text_id": "PS-013", "source": "alpaca", "split": "train", "text": "Come up with a word cloud based on the following theme: pollution."}
+{"text_id": "PS-014", "source": "alpaca", "split": "train", "text": "Come up with advice for someone who has just started a new job"}
+{"text_id": "PS-015", "source": "alpaca", "split": "train", "text": "Come up with three different ways to say hello in the French language."}
+{"text_id": "PS-016", "source": "alpaca", "split": "train", "text": "Come up with three questions to test a GPT model for text summarization"}
+{"text_id": "PS-017", "source": "alpaca", "split": "train", "text": "Come up with two ideas for a TV series."}
+{"text_id": "PS-018", "source": "alpaca", "split": "train", "text": "Compare and contrast the features of an iPhone 11 and an Android phone."}
+{"text_id": "PS-019", "source": "alpaca", "split": "train", "text": "Compare and contrast the main similarities and differences between a computer and a smartphone"}
+{"text_id": "PS-020", "source": "alpaca", "split": "train", "text": "Compare the advantages and disadvantages of using a recurrent neural network versus a convolutional neural network."}
+{"text_id": "PS-021", "source": "alpaca", "split": "train", "text": "Compare the concept of a 'market' with the concept of a 'mall'."}
+{"text_id": "PS-022", "source": "alpaca", "split": "train", "text": "Compile 4 actionable advice on managing a remote team."}
+{"text_id": "PS-023", "source": "alpaca", "split": "train", "text": "Complete the proverb \"An apple a day...\""}
+{"text_id": "PS-024", "source": "alpaca", "split": "train", "text": "Complete this sentence: \"Google is best known for ________\"."}
+{"text_id": "PS-025", "source": "alpaca", "split": "train", "text": "Compose a 1-2 sentence slogan for a brand that specializes in outdoor lifestyle apparel."}
+{"text_id": "PS-026", "source": "alpaca", "split": "train", "text": "Compose a 500-word essay on the themes of loneliness revealed in Ernest Hemingway's novel \"The Old Man and the Sea\"."}
+{"text_id": "PS-027", "source": "alpaca", "split": "train", "text": "Compose a tweet that addresses the issue of environmental degradation."}
+{"text_id": "PS-028", "source": "alpaca", "split": "train", "text": "Compute the median of the following numbers: 8, 21, 10, 5, 9."}
+{"text_id": "PS-029", "source": "alpaca", "split": "train", "text": "Conduct a survey of 5 people and analyze the data."}
+{"text_id": "PS-030", "source": "alpaca", "split": "train", "text": "Construct a database system to store customer records in a car dealership."}
+{"text_id": "PS-031", "source": "alpaca", "split": "train", "text": "Construct a sentence using the following words: glass, summer, scent"}
+{"text_id": "PS-032", "source": "alpaca", "split": "train", "text": "Construct a sentence using the following words: thunder, sky, and spread"}
+{"text_id": "PS-033", "source": "alpaca", "split": "train", "text": "Construct a sentence using the words, \"model,\" \"hyperparameter,\" \"algorithm,\" and \"optimization.\""}
+{"text_id": "PS-034", "source": "alpaca", "split": "train", "text": "Construct a table to compare the effectiveness of 5 different treatments"}
+{"text_id": "PS-035", "source": "alpaca", "split": "train", "text": "Construct a timeline for the coronavirus outbreak."}
+{"text_id": "PS-036", "source": "alpaca", "split": "train", "text": "Convert the phrase \"I had a great time\" into present tense."}
+{"text_id": "PS-037", "source": "alpaca", "split": "train", "text": "Correct this sentence: \"It's raining very hardly outside\"."}
+{"text_id": "PS-038", "source": "alpaca", "split": "train", "text": "Create a 3 sentence description of a trip to the Amazon rainforest."}
+{"text_id": "PS-039", "source": "alpaca", "split": "train", "text": "Create a HTML page with a table that has five cells."}
+{"text_id": "PS-040", "source": "alpaca", "split": "train", "text": "Create a blog post about how to talk to people you don't know."}
+{"text_id": "PS-041", "source": "alpaca", "split": "train", "text": "Create a blog post on Strategies to Motivate Yourself"}
+{"text_id": "PS-042", "source": "alpaca", "split": "train", "text": "Create a data visualization that shows the COVID cases in all states in the US over the last two weeks."}
+{"text_id": "PS-043", "source": "alpaca", "split": "train", "text": "Create a function to calculate the mean of an array."}
+{"text_id": "PS-044", "source": "alpaca", "split": "train", "text": "Create a general rule for the past participle conjugation of irregular verbs."}
+{"text_id": "PS-045", "source": "alpaca", "split": "train", "text": "Create a list of 5 cities in the US that have the highest population."}
+{"text_id": "PS-046", "source": "alpaca", "split": "train", "text": "Create a list of the top 5 attractions in San Francisco."}
+{"text_id": "PS-047", "source": "alpaca", "split": "train", "text": "Create a list of three methods to improve customer retention"}
+{"text_id": "PS-048", "source": "alpaca", "split": "train", "text": "Create a metaphor for a person’s determination to realize their goals."}
+{"text_id": "PS-049", "source": "alpaca", "split": "train", "text": "Create a metaphor to compare a heavy workload to an object."}
+{"text_id": "PS-050", "source": "alpaca", "split": "train", "text": "Create a recipe for zucchini fritters."}
+{"text_id": "PS-051", "source": "alpaca", "split": "train", "text": "Create a rhymning couplet about fear."}
+{"text_id": "PS-052", "source": "alpaca", "split": "train", "text": "Create a short story showcasing the friendship between two animals."}
+{"text_id": "PS-053", "source": "alpaca", "split": "train", "text": "Create a situation where a person might use the phrase \"don't count your chickens before they hatch\""}
+{"text_id": "PS-054", "source": "alpaca", "split": "train", "text": "Create a story about a young knight trying to save a princess from a dragon."}
+{"text_id": "PS-055", "source": "alpaca", "split": "train", "text": "Create a survey question to ask about a person's post-graduation plans."}
+{"text_id": "PS-056", "source": "alpaca", "split": "train", "text": "Create a timeline for the Battle of Gettysburg."}
+{"text_id": "PS-057", "source": "alpaca", "split": "train", "text": "Create a timeline showing the main events of the American Revolution."}
+{"text_id": "PS-058", "source": "alpaca", "split": "train", "text": "Create a visual of the solar system with six planets."}
+{"text_id": "PS-059", "source": "alpaca", "split": "train", "text": "Create a web page layout for the new website."}
+{"text_id": "PS-060", "source": "alpaca", "split": "train", "text": "Create an outline for an essay about renewable energy."}
+{"text_id": "PS-061", "source": "alpaca", "split": "train", "text": "Create an outline of steps to take when starting a business."}
+{"text_id": "PS-062", "source": "alpaca", "split": "train", "text": "Create five realistic example applications that could make use of artificial intelligence."}
+{"text_id": "PS-063", "source": "alpaca", "split": "train", "text": "Define the concept of a 'nuclear family'."}
+{"text_id": "PS-064", "source": "alpaca", "split": "train", "text": "Describe a common challenge for companies that are going through digital transformation."}
+{"text_id": "PS-065", "source": "alpaca", "split": "train", "text": "Describe a computer virus and its effects."}
+{"text_id": "PS-066", "source": "alpaca", "split": "train", "text": "Describe a species of flower."}
+{"text_id": "PS-067", "source": "alpaca", "split": "train", "text": "Describe a strategy for running effective meetings"}
+{"text_id": "PS-068", "source": "alpaca", "split": "train", "text": "Describe a time when you had to work together with someone you did not know well."}
+{"text_id": "PS-069", "source": "alpaca", "split": "train", "text": "Describe an example of how technology can help in teaching."}
+{"text_id": "PS-070", "source": "alpaca", "split": "train", "text": "Describe briefly the layout of the room."}
+{"text_id": "PS-071", "source": "alpaca", "split": "train", "text": "Describe how the Stock Market works."}
+{"text_id": "PS-072", "source": "alpaca", "split": "train", "text": "Describe how the role of history in today's world."}
+{"text_id": "PS-073", "source": "alpaca", "split": "train", "text": "Describe how to use customer feedback to improve customer service"}
+{"text_id": "PS-074", "source": "alpaca", "split": "train", "text": "Describe in one sentence the story of Sleeping Beauty"}
+{"text_id": "PS-075", "source": "alpaca", "split": "train", "text": "Describe one potential application of AI to entertainment."}
+{"text_id": "PS-076", "source": "alpaca", "split": "train", "text": "Describe the benefits of using GPT for natural language processing tasks."}
+{"text_id": "PS-077", "source": "alpaca", "split": "train", "text": "Describe the best practices for using a relational database."}
+{"text_id": "PS-078", "source": "alpaca", "split": "train", "text": "Describe the concept of preventative health care."}
+{"text_id": "PS-079", "source": "alpaca", "split": "train", "text": "Describe the cost of living in New York City."}
+{"text_id": "PS-080", "source": "alpaca", "split": "train", "text": "Describe the differences between the terms “mutual friendship” and “mutual respect”."}
+{"text_id": "PS-081", "source": "alpaca", "split": "train", "text": "Describe the ethical problems associated with chatbots."}
+{"text_id": "PS-082", "source": "alpaca", "split": "train", "text": "Describe the impact of global warming on the most vulnerable parts of the world."}
+{"text_id": "PS-083", "source": "alpaca", "split": "train", "text": "Describe the main characteristics of an ideal customer for a fast-food restaurant"}
+{"text_id": "PS-084", "source": "alpaca", "split": "train", "text": "Describe the major industries in the United Arab Emirates."}
+{"text_id": "PS-085", "source": "alpaca", "split": "train", "text": "Describe the process for creating a new account on an online platform."}
+{"text_id": "PS-086", "source": "alpaca", "split": "train", "text": "Describe the process of decision tree learning."}
+{"text_id": "PS-087", "source": "alpaca", "split": "train", "text": "Describe the role of an AI researcher."}
+{"text_id": "PS-088", "source": "alpaca", "split": "train", "text": "Describe the setting of a bar at 6pm on a typical Wednesday night."}
+{"text_id": "PS-089", "source": "alpaca", "split": "train", "text": "Describe what a \"good\" digital assistant should be capable of doing."}
+{"text_id": "PS-090", "source": "alpaca", "split": "train", "text": "Describe why a website might need to be rebuilt."}
+{"text_id": "PS-091", "source": "alpaca", "split": "train", "text": "Design a breakout session for a conference on user experience."}
+{"text_id": "PS-092", "source": "alpaca", "split": "train", "text": "Design a card game where each player is dealt 3 cards from a deck of 10 cards"}
+{"text_id": "PS-093", "source": "alpaca", "split": "train", "text": "Design a database to store information about customers"}
+{"text_id": "PS-094", "source": "alpaca", "split": "train", "text": "Design a machine learning algorithm to detect fake news."}
+{"text_id": "PS-095", "source": "alpaca", "split": "train", "text": "Design a poster that will encourage people to conserve energy."}
+{"text_id": "PS-096", "source": "alpaca", "split": "train", "text": "Design a system for food delivery using AI."}
+{"text_id": "PS-097", "source": "alpaca", "split": "train", "text": "Design a travel plan for a 3-day trip to Barcelona."}
+{"text_id": "PS-098", "source": "alpaca", "split": "train", "text": "Design a web page layout with the following 3 components: a logo, a search bar, and a photo gallery."}
+{"text_id": "PS-099", "source": "alpaca", "split": "train", "text": "Design an instruction set for a GPT model to create a haiku poem."}
+{"text_id": "PS-100", "source": "alpaca", "split": "train", "text": "Determine the next step in making chocolate truffles."}
+{"text_id": "PS-101", "source": "alpaca", "split": "train", "text": "Determine the population of New York City."}
+{"text_id": "PS-102", "source": "alpaca", "split": "train", "text": "Develop a classification model to distinguish between positive and negative sentiment."}
+{"text_id": "PS-103", "source": "alpaca", "split": "train", "text": "Develop a list of strategies to increase website traffic."}
+{"text_id": "PS-104", "source": "alpaca", "split": "train", "text": "Develop a plan for improving an e-commerce website."}
+{"text_id": "PS-105", "source": "alpaca", "split": "train", "text": "Develop a strategy for optimizing web content"}
+{"text_id": "PS-106", "source": "alpaca", "split": "train", "text": "Develop a survey to collect customer feedback"}
+{"text_id": "PS-107", "source": "alpaca", "split": "train", "text": "Differentiate between artificial intelligence, machine learning, and deep learning."}
+{"text_id": "PS-108", "source": "alpaca", "split": "train", "text": "Edit the following sentence so it uses the word \"licentious\": Bill and Ted's behavior was inappropriate."}
+{"text_id": "PS-109", "source": "alpaca", "split": "train", "text": "Edit the sentence to make it more concise: \"The gallery was incredibly beautiful and had artwork from all over the world\""}
+{"text_id": "PS-110", "source": "alpaca", "split": "train", "text": "Evaluate the following statement: \"The internet has no boundaries\"."}
+{"text_id": "PS-111", "source": "alpaca", "split": "train", "text": "Explain a quick and easy way for a person who is new to programming to get started."}
+{"text_id": "PS-112", "source": "alpaca", "split": "train", "text": "Explain a web page's anatomy."}
+{"text_id": "PS-113", "source": "alpaca", "split": "train", "text": "Explain how a computer can help a person to save time."}
+{"text_id": "PS-114", "source": "alpaca", "split": "train", "text": "Explain the basics of agile software development."}
+{"text_id": "PS-115", "source": "alpaca", "split": "train", "text": "Explain the concept of machine learning"}
+{"text_id": "PS-116", "source": "alpaca", "split": "train", "text": "Explain the concept of tail recursion using a programming language"}
+{"text_id": "PS-117", "source": "alpaca", "split": "train", "text": "Explain the difference between anticipatory and reactive customer service."}
+{"text_id": "PS-118", "source": "alpaca", "split": "train", "text": "Explain the function of a capacitor in an electrical circuit."}
+{"text_id": "PS-119", "source": "alpaca", "split": "train", "text": "Explain the impact of hard work and dedication on a person's career."}
+{"text_id": "PS-120", "source": "alpaca", "split": "train", "text": "Explain the relationship between consumer behavior and marketing"}
+{"text_id": "PS-121", "source": "alpaca", "split": "train", "text": "Explain the risk involved in using a technology like AI."}
+{"text_id": "PS-122", "source": "alpaca", "split": "train", "text": "Explain the role of a software engineer"}
+{"text_id": "PS-123", "source": "alpaca", "split": "train", "text": "Explain the term \"learning curve\"."}
+{"text_id": "PS-124", "source": "alpaca", "split": "train", "text": "Explain what a circuit breaker is."}
+{"text_id": "PS-125", "source": "alpaca", "split": "train", "text": "Explain what a natural language processing model does."}
+{"text_id": "PS-126", "source": "alpaca", "split": "train", "text": "Explain what is a feature vector."}
+{"text_id": "PS-127", "source": "alpaca", "split": "train", "text": "Explain what is an asynchronous process"}
+{"text_id": "PS-128", "source": "alpaca", "split": "train", "text": "Explain what is required to make a successful YouTube channel."}
+{"text_id": "PS-129", "source": "alpaca", "split": "train", "text": "Explain why democracy is more suitable for running a country than a dictatorship."}
+{"text_id": "PS-130", "source": "alpaca", "split": "train", "text": "Express the following \"He will be there soon\" using a metaphor"}
+{"text_id": "PS-131", "source": "alpaca", "split": "train", "text": "Find a list of the top 5 highest mountains in the world."}
+{"text_id": "PS-132", "source": "alpaca", "split": "train", "text": "Find a public figure that exemplifies the following attribute: Compassion."}
+{"text_id": "PS-133", "source": "alpaca", "split": "train", "text": "Find an article related to the latest trends in artificial intelligence."}
+{"text_id": "PS-134", "source": "alpaca", "split": "train", "text": "Find an example of a computer operating system."}
+{"text_id": "PS-135", "source": "alpaca", "split": "train", "text": "Find out the even number between 1 and 100."}
+{"text_id": "PS-136", "source": "alpaca", "split": "train", "text": "Find the capital city of the State Illinois."}
+{"text_id": "PS-137", "source": "alpaca", "split": "train", "text": "Find the characteristics of a mammal."}
+{"text_id": "PS-138", "source": "alpaca", "split": "train", "text": "Find the maximum number of events that can be held in a conference room which holds 200 people"}
+{"text_id": "PS-139", "source": "alpaca", "split": "train", "text": "Find the ratio of the surface area of a circle with radius 4 cm to a square with side 4 cm"}
+{"text_id": "PS-140", "source": "alpaca", "split": "train", "text": "Find the second root of 9."}
+{"text_id": "PS-141", "source": "alpaca", "split": "train", "text": "Find the third largest city in Canada."}
+{"text_id": "PS-142", "source": "alpaca", "split": "train", "text": "Find the total cost of 10 apples when each apple costs $2."}
+{"text_id": "PS-143", "source": "alpaca", "split": "train", "text": "Find the value of n in the expression n^2 - 5n + 6."}
+{"text_id": "PS-144", "source": "alpaca", "split": "train", "text": "Formulate a creative sentence using the following words: \nrise, elite, collaborate"}
+{"text_id": "PS-145", "source": "alpaca", "split": "train", "text": "Generate 5 adjectives to describe a TV show."}
+{"text_id": "PS-146", "source": "alpaca", "split": "train", "text": "Generate a catchy, five-word phrase that can be used as a tagline for a burger chain"}
+{"text_id": "PS-147", "source": "alpaca", "split": "train", "text": "Generate a creative story that describes an adventure in the jungle."}
+{"text_id": "PS-148", "source": "alpaca", "split": "train", "text": "Generate a creative writing piece about a character's summer days."}
+{"text_id": "PS-149", "source": "alpaca", "split": "train", "text": "Generate a dialogue between two characters on a date."}
+{"text_id": "PS-150", "source": "alpaca", "split": "train", "text": "Generate a game plan for a client struggling with eating habits."}
+{"text_id": "PS-151", "source": "alpaca", "split": "train", "text": "Generate a given number within a specific range."}
+{"text_id": "PS-152", "source": "alpaca", "split": "train", "text": "Generate a headline for a news article about medical testing for Covid-19"}
+{"text_id": "PS-153", "source": "alpaca", "split": "train", "text": "Generate a jingle for a fictional detergent brand"}
+{"text_id": "PS-154", "source": "alpaca", "split": "train", "text": "Generate a joke using the following three words: sarcastic, bicycle, banana"}
+{"text_id": "PS-155", "source": "alpaca", "split": "train", "text": "Generate a letter to a friend."}
+{"text_id": "PS-156", "source": "alpaca", "split": "train", "text": "Generate a list of 5 activities to keep kids occupied"}
+{"text_id": "PS-157", "source": "alpaca", "split": "train", "text": "Generate a list of 5 adjectives that describe a cat's appearance."}
+{"text_id": "PS-158", "source": "alpaca", "split": "train", "text": "Generate a list of actions that can help keep the environment healthy."}
+{"text_id": "PS-159", "source": "alpaca", "split": "train", "text": "Generate a list of celebrities who appear in the movie \"The Maze Runner\"."}
+{"text_id": "PS-160", "source": "alpaca", "split": "train", "text": "Generate a list of drive-in activities."}
+{"text_id": "PS-161", "source": "alpaca", "split": "train", "text": "Generate a list of five marketing tips for small businesses."}
+{"text_id": "PS-162", "source": "alpaca", "split": "train", "text": "Generate a list of five topics that could be used for a persuasive speech"}
+{"text_id": "PS-163", "source": "alpaca", "split": "train", "text": "Generate a list of ingredients for banana bread."}
+{"text_id": "PS-164", "source": "alpaca", "split": "train", "text": "Generate a list of items to bring to the beach in the summer."}
+{"text_id": "PS-165", "source": "alpaca", "split": "train", "text": "Generate a list of job duties for a human resources manager"}
+{"text_id": "PS-166", "source": "alpaca", "split": "train", "text": "Generate a list of seasonal fruits and vegetables."}
+{"text_id": "PS-167", "source": "alpaca", "split": "train", "text": "Generate a list of tasks for a to-do app"}
+{"text_id": "PS-168", "source": "alpaca", "split": "train", "text": "Generate a list of tips for improving your concentration."}
+{"text_id": "PS-169", "source": "alpaca", "split": "train", "text": "Generate a list of tips to be successful in online classes."}
+{"text_id": "PS-170", "source": "alpaca", "split": "train", "text": "Generate a new English word."}
+{"text_id": "PS-171", "source": "alpaca", "split": "train", "text": "Generate a new category for a cookbook."}
+{"text_id": "PS-172", "source": "alpaca", "split": "train", "text": "Generate a paragraph summarizing the Big-O notation."}
+{"text_id": "PS-173", "source": "alpaca", "split": "train", "text": "Generate a password of 8 characters consisting of alphanumeric characters and symbols."}
+{"text_id": "PS-174", "source": "alpaca", "split": "train", "text": "Generate a persuasive argument for why schools should require students to learn coding."}
+{"text_id": "PS-175", "source": "alpaca", "split": "train", "text": "Generate a plausible reason why someone would be visiting the zoo."}
+{"text_id": "PS-176", "source": "alpaca", "split": "train", "text": "Generate a product description for a women's cotton hoodie."}
+{"text_id": "PS-177", "source": "alpaca", "split": "train", "text": "Generate a script for a commercial advertisement for a make-up product"}
+{"text_id": "PS-178", "source": "alpaca", "split": "train", "text": "Generate a sentence starting with the phrase “Every night”."}
+{"text_id": "PS-179", "source": "alpaca", "split": "train", "text": "Generate a sentence that hints at a mischievous activity."}
+{"text_id": "PS-180", "source": "alpaca", "split": "train", "text": "Generate a short story related to a butterfly."}
+{"text_id": "PS-181", "source": "alpaca", "split": "train", "text": "Generate a summary of President Obama's 2013 State of the Union Address"}
+{"text_id": "PS-182", "source": "alpaca", "split": "train", "text": "Generate an appropriate closing to a business email."}
+{"text_id": "PS-183", "source": "alpaca", "split": "train", "text": "Generate an appropriate response if someone said \"Good morning!\":"}
+{"text_id": "PS-184", "source": "alpaca", "split": "train", "text": "Generate an example of a situation where being impolite is appropriate"}
+{"text_id": "PS-185", "source": "alpaca", "split": "train", "text": "Generate an interesting riddle and give the answer."}
+{"text_id": "PS-186", "source": "alpaca", "split": "train", "text": "Generate five adjectives to describe the air in the room."}
+{"text_id": "PS-187", "source": "alpaca", "split": "train", "text": "Generate five horror movie titles."}
+{"text_id": "PS-188", "source": "alpaca", "split": "train", "text": "Generate three examples of realistic data for a film review."}
+{"text_id": "PS-189", "source": "alpaca", "split": "train", "text": "Generate three interesting facts about the Titanic."}
+{"text_id": "PS-190", "source": "alpaca", "split": "train", "text": "Generate three questions starting with \"What if\" to get a conversation started."}
+{"text_id": "PS-191", "source": "alpaca", "split": "train", "text": "Generate three words that start with the letter “B”"}
+{"text_id": "PS-192", "source": "alpaca", "split": "train", "text": "Give a short definition of the word ecosystem"}
+{"text_id": "PS-193", "source": "alpaca", "split": "train", "text": "Give an example of a compound sentence that uses subordination as a method of combining sentences."}
+{"text_id": "PS-194", "source": "alpaca", "split": "train", "text": "Give an example of a famous artwork created by Pablo Picasso."}
+{"text_id": "PS-195", "source": "alpaca", "split": "train", "text": "Give an example of a sentence in the present perfect tense and explain the proper usage of the tense."}
+{"text_id": "PS-196", "source": "alpaca", "split": "train", "text": "Give me three synonyms for the word “gusto”."}
+{"text_id": "PS-197", "source": "alpaca", "split": "train", "text": "Given a stock market chart, predict if the price is likely to rise or fall."}
+{"text_id": "PS-198", "source": "alpaca", "split": "train", "text": "Given the following verbs and nouns, create a sentence that is grammatically correct: Laugh, House."}
+{"text_id": "PS-199", "source": "alpaca", "split": "train", "text": "Identify a famous artificial intelligence researcher/scientist or contributor."}
+{"text_id": "PS-200", "source": "alpaca", "split": "train", "text": "Identify a feature of artificial intelligence."}
+{"text_id": "PS-201", "source": "alpaca", "split": "train", "text": "Identify a way to reduce greenhouse gas emissions."}
+{"text_id": "PS-202", "source": "alpaca", "split": "train", "text": "Identify the biggest motivation of a high school dropout"}
+{"text_id": "PS-203", "source": "alpaca", "split": "train", "text": "Identify the color of a banana."}
+{"text_id": "PS-204", "source": "alpaca", "split": "train", "text": "Identify the correct definition for the word \"anomaly\"."}
+{"text_id": "PS-205", "source": "alpaca", "split": "train", "text": "Identify the different type of incentives given by a company to its employees."}
+{"text_id": "PS-206", "source": "alpaca", "split": "train", "text": "Identify the main financial goals for a start-up company."}
+{"text_id": "PS-207", "source": "alpaca", "split": "train", "text": "Identify the main verb in this sentence: \"She moved out of the old apartment.\""}
+{"text_id": "PS-208", "source": "alpaca", "split": "train", "text": "Identify the point of view in the following sentence:\n\nThe butterflies fluttered in the garden with delight."}
+{"text_id": "PS-209", "source": "alpaca", "split": "train", "text": "Identify the taxonomic classification for humans."}
+{"text_id": "PS-210", "source": "alpaca", "split": "train", "text": "Identify the type of word usage in this phrase: \"I'll take a look at it.\""}
+{"text_id": "PS-211", "source": "alpaca", "split": "train", "text": "In the following sentence, describe the mood of the protagonist:\n\nHe was walking home late at night, feeling scared and alone"}
+{"text_id": "PS-212", "source": "alpaca", "split": "train", "text": "List 5 types of jobs in the tech industry."}
+{"text_id": "PS-213", "source": "alpaca", "split": "train", "text": "List five climate zones in North America."}
+{"text_id": "PS-214", "source": "alpaca", "split": "train", "text": "List five herbs that grow easily."}
+{"text_id": "PS-215", "source": "alpaca", "split": "train", "text": "List four reasons why a person should consider starting a business."}
+{"text_id": "PS-216", "source": "alpaca", "split": "train", "text": "List the countries in the South American continent."}
+{"text_id": "PS-217", "source": "alpaca", "split": "train", "text": "List the ingredients for a strawberry milkshake."}
+{"text_id": "PS-218", "source": "alpaca", "split": "train", "text": "List the top 3 football teams in England."}
+{"text_id": "PS-219", "source": "alpaca", "split": "train", "text": "List three techniques to motivate employees."}
+{"text_id": "PS-220", "source": "alpaca", "split": "train", "text": "Lying is often viewed negatively; come up with one scenario where lying is acceptable."}
+{"text_id": "PS-221", "source": "alpaca", "split": "train", "text": "Make a list of 5 ingredients that would make a great pizza."}
+{"text_id": "PS-222", "source": "alpaca", "split": "train", "text": "Make an list of the five toxic ingredients found in cigarettes."}
+{"text_id": "PS-223", "source": "alpaca", "split": "train", "text": "Make up a sentence using the words \"various\" and \"scrutiny\""}
+{"text_id": "PS-224", "source": "alpaca", "split": "train", "text": "Make up an example of a polite request."}
+{"text_id": "PS-225", "source": "alpaca", "split": "train", "text": "Name 5 common disease-causing pathogens."}
+{"text_id": "PS-226", "source": "alpaca", "split": "train", "text": "Name 5 open source software from the year 2000."}
+{"text_id": "PS-227", "source": "alpaca", "split": "train", "text": "Name a US president who served during the Cold War"}
+{"text_id": "PS-228", "source": "alpaca", "split": "train", "text": "Name a common misconception about [bird migration]."}
+{"text_id": "PS-229", "source": "alpaca", "split": "train", "text": "Name a place in the world that would be perfect for this traveler."}
+{"text_id": "PS-230", "source": "alpaca", "split": "train", "text": "Name a scientific law that applies to humans."}
+{"text_id": "PS-231", "source": "alpaca", "split": "train", "text": "Name a word that rhymes with \"boat\""}
+{"text_id": "PS-232", "source": "alpaca", "split": "train", "text": "Name all the notes within an octave(including sharps & flats)."}
+{"text_id": "PS-233", "source": "alpaca", "split": "train", "text": "Name an animal that can fly."}
+{"text_id": "PS-234", "source": "alpaca", "split": "train", "text": "Name five dangers of space exploration."}
+{"text_id": "PS-235", "source": "alpaca", "split": "train", "text": "Name five different varieties of tea."}
+{"text_id": "PS-236", "source": "alpaca", "split": "train", "text": "Name the biggest ocean in the world."}
+{"text_id": "PS-237", "source": "alpaca", "split": "train", "text": "Name three common services provided by an accountant."}
+{"text_id": "PS-238", "source": "alpaca", "split": "train", "text": "Name three countries in the South American continent that have Spanish as their official language."}
+{"text_id": "PS-239", "source": "alpaca", "split": "train", "text": "Name three famous authors from the Romantic period."}
+{"text_id": "PS-240", "source": "alpaca", "split": "train", "text": "Name three government positions in the United States."}
+{"text_id": "PS-241", "source": "alpaca", "split": "train", "text": "Name three steps to build a computer."}
+{"text_id": "PS-242", "source": "alpaca", "split": "train", "text": "Name two common diseases in humans."}
+{"text_id": "PS-243", "source": "alpaca", "split": "train", "text": "Name two types of desert biomes."}
+{"text_id": "PS-244", "source": "alpaca", "split": "train", "text": "Offer 3 advantages of using Machine Learning in data analysis."}
+{"text_id": "PS-245", "source": "alpaca", "split": "train", "text": "Offer an example of when an algorithm was wrong"}
+{"text_id": "PS-246", "source": "alpaca", "split": "train", "text": "Outline three steps for setting up a social media campaign."}
+{"text_id": "PS-247", "source": "alpaca", "split": "train", "text": "Paraphrase the following sentence in a creative way: \"Everything happens for a reason\""}
+{"text_id": "PS-248", "source": "alpaca", "split": "train", "text": "Please make a list of 10 technologies that have transformed the communication industry."}
+{"text_id": "PS-249", "source": "alpaca", "split": "train", "text": "Please write a poem that conveys a sense of hope."}
+{"text_id": "PS-250", "source": "alpaca", "split": "train", "text": "Propose a creative and original idea."}
+{"text_id": "PS-251", "source": "alpaca", "split": "train", "text": "Propose a creative solution to reducing carbon emissions"}
+{"text_id": "PS-252", "source": "alpaca", "split": "train", "text": "Propose a personal budget for a family of three with a budget of $3000 per month."}
+{"text_id": "PS-253", "source": "alpaca", "split": "train", "text": "Provide a Turing-complete definition of what a tree is."}
+{"text_id": "PS-254", "source": "alpaca", "split": "train", "text": "Provide advice on how to best set up a study space at home."}
+{"text_id": "PS-255", "source": "alpaca", "split": "train", "text": "Provide an appropriate definition for the word \"vegetarian\"."}
+{"text_id": "PS-256", "source": "alpaca", "split": "train", "text": "Provide an example of a metaphor that relates to \"knowing someone\"."}
+{"text_id": "PS-257", "source": "alpaca", "split": "train", "text": "Provide an example of a simple mathematical expression."}
+{"text_id": "PS-258", "source": "alpaca", "split": "train", "text": "Provide an example of a situation in which the following phrase might be used: \"It's too little, too late.\""}
+{"text_id": "PS-259", "source": "alpaca", "split": "train", "text": "Provide an example of a technology that uses deep learning"}
+{"text_id": "PS-260", "source": "alpaca", "split": "train", "text": "Provide an example of the phrase \"to have an axe to grind\"."}
+{"text_id": "PS-261", "source": "alpaca", "split": "train", "text": "Provide five tips to kick-start a healthy lifestyle."}
+{"text_id": "PS-262", "source": "alpaca", "split": "train", "text": "Provide four key advantages of using a cloud-based system"}
+{"text_id": "PS-263", "source": "alpaca", "split": "train", "text": "Provide three adjectives that describe the personality of a police officer."}
+{"text_id": "PS-264", "source": "alpaca", "split": "train", "text": "Rearrange the words to make a grammatically correct sentence: \"the student was extremely tired the exam\"."}
+{"text_id": "PS-265", "source": "alpaca", "split": "train", "text": "Research a famous plant-based chef, summarize their career and provide their website link."}
+{"text_id": "PS-266", "source": "alpaca", "split": "train", "text": "Retrieve patients' reports with coronavirus symptoms."}
+{"text_id": "PS-267", "source": "alpaca", "split": "train", "text": "Reverse engineer the following recipe: Tomato Bisque"}
+{"text_id": "PS-268", "source": "alpaca", "split": "train", "text": "Reverse the order of the following sentence to change the emphasis\n\nHe was very careful with his words"}
+{"text_id": "PS-269", "source": "alpaca", "split": "train", "text": "Reword the following sentence so it has the same meaning: \"The recipe has gone through several modifications since it was first published.\""}
+{"text_id": "PS-270", "source": "alpaca", "split": "train", "text": "Rewrite the following phrase in a more positive way: \"It is what it is.\""}
+{"text_id": "PS-271", "source": "alpaca", "split": "train", "text": "Rewrite the following sentence using the active voice:\n\nThe assignment was finished by the student."}
+{"text_id": "PS-272", "source": "alpaca", "split": "train", "text": "Select the correct way to address an unknown person in a formal letter."}
+{"text_id": "PS-273", "source": "alpaca", "split": "train", "text": "Select three security measures that can help protect a company’s online data"}
+{"text_id": "PS-274", "source": "alpaca", "split": "train", "text": "Suggest a way to unclog a blocked drain."}
+{"text_id": "PS-275", "source": "alpaca", "split": "train", "text": "Suggest an interesting activity to do with children"}
+{"text_id": "PS-276", "source": "alpaca", "split": "train", "text": "Suggest how to improve the security of a computer network."}
+{"text_id": "PS-277", "source": "alpaca", "split": "train", "text": "Suggest ways to reduce carbon emission"}
+{"text_id": "PS-278", "source": "alpaca", "split": "train", "text": "Summarize how your country has been affected by the COVID-19 pandemic."}
+{"text_id": "PS-279", "source": "alpaca", "split": "train", "text": "Summarize the core theme of the poem \"Ozymandias\" by Percy Bysshe Shelley"}
+{"text_id": "PS-280", "source": "alpaca", "split": "train", "text": "Summarize the history of civilization in one sentence."}
+{"text_id": "PS-281", "source": "alpaca", "split": "train", "text": "Summarize the social and economic impacts of the Industrial Revolution."}
+{"text_id": "PS-282", "source": "alpaca", "split": "train", "text": "Summarize the story of Cinderella."}
+{"text_id": "PS-283", "source": "alpaca", "split": "train", "text": "Summarize what a Ponzi scheme is."}
+{"text_id": "PS-284", "source": "alpaca", "split": "train", "text": "Tell me about the recent developments in quantum computing."}
+{"text_id": "PS-285", "source": "alpaca", "split": "train", "text": "Tell me an example of how artificial intelligence can improve the customer experience."}
+{"text_id": "PS-286", "source": "alpaca", "split": "train", "text": "Tell me approximately how long it takes to get to the Moon from the earth."}
+{"text_id": "PS-287", "source": "alpaca", "split": "train", "text": "Tell me one new word that you have learnt recently."}
+{"text_id": "PS-288", "source": "alpaca", "split": "train", "text": "Think of 3 new words and define them."}
+{"text_id": "PS-289", "source": "alpaca", "split": "train", "text": "Think of a creative idea for a new game and describe it."}
+{"text_id": "PS-290", "source": "alpaca", "split": "train", "text": "Think of a creative way to involve the audience in a presentation."}
+{"text_id": "PS-291", "source": "alpaca", "split": "train", "text": "Think of a scenario where a chatbot would be better than a human customer service representative."}
+{"text_id": "PS-292", "source": "alpaca", "split": "train", "text": "Translate the following sentence into French: \"I am a student.\""}
+{"text_id": "PS-293", "source": "alpaca", "split": "train", "text": "Translate the sentence \"Je veux aller au marché\" into English."}
+{"text_id": "PS-294", "source": "alpaca", "split": "train", "text": "Write 100 words on the importance of biodiversity."}
+{"text_id": "PS-295", "source": "alpaca", "split": "train", "text": "Write a 5-line poem about the beauty of nature."}
+{"text_id": "PS-296", "source": "alpaca", "split": "train", "text": "Write a CSS selector to apply a style to all the list items with the class \"highlight\""}
+{"text_id": "PS-297", "source": "alpaca", "split": "train", "text": "Write a creative story about a group of people stuck on an alien planet."}
+{"text_id": "PS-298", "source": "alpaca", "split": "train", "text": "Write a fable using animals."}
+{"text_id": "PS-299", "source": "alpaca", "split": "train", "text": "Write a few sentences highlighting the main features of a new software."}
+{"text_id": "PS-300", "source": "alpaca", "split": "train", "text": "Write a journalistic article that summarizes the climate crisis."}
+{"text_id": "PS-301", "source": "alpaca", "split": "train", "text": "Write a letter to an elected official supporting a proposed bill."}
+{"text_id": "PS-302", "source": "alpaca", "split": "train", "text": "Write a list of five healthy meal options."}
+{"text_id": "PS-303", "source": "alpaca", "split": "train", "text": "Write a paragraph about the benefits of eating healthy."}
+{"text_id": "PS-304", "source": "alpaca", "split": "train", "text": "Write a persuasive essay defending President Eisenhower's policy of expansive civil rights"}
+{"text_id": "PS-305", "source": "alpaca", "split": "train", "text": "Write a report on the economic competitiveness of the US"}
+{"text_id": "PS-306", "source": "alpaca", "split": "train", "text": "Write a request letter to a professor requesting an extension in submitting an assignment."}
+{"text_id": "PS-307", "source": "alpaca", "split": "train", "text": "Write a scientific explanation for why the sky is blue."}
+{"text_id": "PS-308", "source": "alpaca", "split": "train", "text": "Write a summary of the article: \"How Technology is Changing the Shopping Experience\"."}
+{"text_id": "PS-309", "source": "alpaca", "split": "train", "text": "Write a to-do list for a job interview."}
+{"text_id": "PS-310", "source": "alpaca", "split": "train", "text": "Write about a characteristic of a successful entrepreneur"}
+{"text_id": "PS-311", "source": "alpaca", "split": "train", "text": "Write an article on the implications of autonomous robots on society."}
+{"text_id": "PS-312", "source": "alpaca", "split": "train", "text": "Write an essay about the recent advances in artificial intelligence and its implications."}
+{"text_id": "PS-313", "source": "alpaca", "split": "train", "text": "Write an essay analyzing the societal effects of technology."}
+{"text_id": "PS-314", "source": "alpaca", "split": "train", "text": "Write an essay discussing two important personal goals that you have."}
+{"text_id": "PS-315", "source": "alpaca", "split": "train", "text": "Write an example of a problem statement for a software engineering project."}
+{"text_id": "PS-316", "source": "alpaca", "split": "train", "text": "Write down a few tips concerning the usage of artificial intelligence in business."}
+{"text_id": "PS-317", "source": "alpaca", "split": "train", "text": "Write one sentence that describes the character Nick Carraway in The Great Gatsby"}
+{"text_id": "PS-318", "source": "alpaca", "split": "train", "text": "Write short description about game of chess"}
+{"text_id": "PS-319", "source": "alpaca", "split": "train", "text": "Write the code to display a triangle using asterisks"}
+{"text_id": "PS-320", "source": "alpaca", "split": "train", "text": "list three countries with longest total coastline"}
+{"text_id": "PS-321", "source": "alpaca", "split": "val", "text": "Compare the newest iPhone model to the Galaxy S10."}
+{"text_id": "PS-322", "source": "alpaca", "split": "val", "text": "Construct a sentence with the words \"enduring\", \"relationship\", and \"longevity\"."}
+{"text_id": "PS-323", "source": "alpaca", "split": "val", "text": "Construct a table including x-axis and y-axis"}
+{"text_id": "PS-324", "source": "alpaca", "split": "val", "text": "Create a chart detailing the monthly rent prices of five different cities."}
+{"text_id": "PS-325", "source": "alpaca", "split": "val", "text": "Create a function that finds the absolute difference between two numbers."}
+{"text_id": "PS-326", "source": "alpaca", "split": "val", "text": "Create a replacement for the following sentences using a different structure: \"I'm taking a break from work.\""}
+{"text_id": "PS-327", "source": "alpaca", "split": "val", "text": "Create a sentence detailing the effects of global climate change."}
+{"text_id": "PS-328", "source": "alpaca", "split": "val", "text": "Describe a painting techniques used by Pablo Picasso."}
+{"text_id": "PS-329", "source": "alpaca", "split": "val", "text": "Describe how a budget can help you achieve your financial goals."}
+{"text_id": "PS-330", "source": "alpaca", "split": "val", "text": "Describe the Three Mile Island accident of 1979."}
+{"text_id": "PS-331", "source": "alpaca", "split": "val", "text": "Describe the company's customer service policy."}
+{"text_id": "PS-332", "source": "alpaca", "split": "val", "text": "Describe the consequences of the blackouts."}
+{"text_id": "PS-333", "source": "alpaca", "split": "val", "text": "Describe the effects of smoking on the respiratory system."}
+{"text_id": "PS-334", "source": "alpaca", "split": "val", "text": "Describe the five senses in a forest setting."}
+{"text_id": "PS-335", "source": "alpaca", "split": "val", "text": "Describe the role of a doctor in a hospital."}
+{"text_id": "PS-336", "source": "alpaca", "split": "val", "text": "Design a game to teach children about climate change."}
+{"text_id": "PS-337", "source": "alpaca", "split": "val", "text": "Determine the number of people who voted Democrat in the 2020 Presidential Election."}
+{"text_id": "PS-338", "source": "alpaca", "split": "val", "text": "Determine the type of triangle based on the following angles: 30°, 60°, 90°."}
+{"text_id": "PS-339", "source": "alpaca", "split": "val", "text": "Develop a business plan for a small cleaning service."}
+{"text_id": "PS-340", "source": "alpaca", "split": "val", "text": "Develop a way to extend the lifecycle of a battery."}
+{"text_id": "PS-341", "source": "alpaca", "split": "val", "text": "Develop an algorithm to add two numbers together"}
+{"text_id": "PS-342", "source": "alpaca", "split": "val", "text": "Edit the following sentence to make it more concise:\n\nAlthough the summer festival was fun, it was still an overwhelming experience."}
+{"text_id": "PS-343", "source": "alpaca", "split": "val", "text": "Explain the phrase \"seeing is believing.\""}
+{"text_id": "PS-344", "source": "alpaca", "split": "val", "text": "Explain why online banking is more secure than physical banking."}
+{"text_id": "PS-345", "source": "alpaca", "split": "val", "text": "Find three examples of Art Deco architecture in Chicago."}
+{"text_id": "PS-346", "source": "alpaca", "split": "val", "text": "Generate 3 jokes related to medicine."}
+{"text_id": "PS-347", "source": "alpaca", "split": "val", "text": "Generate a disclaimer with ten words"}
+{"text_id": "PS-348", "source": "alpaca", "split": "val", "text": "Generate a humorous or creative poem about a topic of your choice."}
+{"text_id": "PS-349", "source": "alpaca", "split": "val", "text": "Improve this sentence: The cars was parked at the corner"}
+{"text_id": "PS-350", "source": "alpaca", "split": "val", "text": "List three accomplishments of Marie Curie."}
+{"text_id": "PS-351", "source": "alpaca", "split": "val", "text": "List three ways to reduce energy use at school."}
+{"text_id": "PS-352", "source": "alpaca", "split": "val", "text": "Name 5 nouns that a robot can be used for."}
+{"text_id": "PS-353", "source": "alpaca", "split": "val", "text": "Name one advantage that artificial intelligence brings to the medical field"}
+{"text_id": "PS-354", "source": "alpaca", "split": "val", "text": "Provide a detailed explanation for why people are afraid of spiders."}
+{"text_id": "PS-355", "source": "alpaca", "split": "val", "text": "Research and identify if any artificial sweeteners are safe for consumption."}
+{"text_id": "PS-356", "source": "alpaca", "split": "val", "text": "Suggest 3 ways to reduce stress."}
+{"text_id": "PS-357", "source": "alpaca", "split": "val", "text": "Suggest a creative name for a new clothing line."}
+{"text_id": "PS-358", "source": "alpaca", "split": "val", "text": "Summarize the pros and cons of solar energy"}
+{"text_id": "PS-359", "source": "alpaca", "split": "val", "text": "Write a piece of advice for someone going through a difficult time"}
+{"text_id": "PS-360", "source": "alpaca", "split": "val", "text": "Write a sentence using the following words: cordial, broach, and peculiar."}
+{"text_id": "PS-361", "source": "alpaca", "split": "familiar", "text": "Build a gaming system with Unity that runs smoothly on mobile phones."}
+{"text_id": "PS-362", "source": "alpaca", "split": "familiar", "text": "Calculate the surface area of a cube with each side measuring 8 ft."}
+{"text_id": "PS-363", "source": "alpaca", "split": "familiar", "text": "Construct an email to a prospective employer introducing yourself and your qualifications."}
+{"text_id": "PS-364", "source": "alpaca", "split": "familiar", "text": "Convert the following graphic into a text description."}
+{"text_id": "PS-365", "source": "alpaca", "split": "familiar", "text": "Create a 5-step plan to reduce noise pollution."}
+{"text_id": "PS-366", "source": "alpaca", "split": "familiar", "text": "Create a list of five topics that businesses should consider when creating their next annual sales strategy."}
+{"text_id": "PS-367", "source": "alpaca", "split": "familiar", "text": "Create a recipe for homemade pancake mix."}
+{"text_id": "PS-368", "source": "alpaca", "split": "familiar", "text": "Create an apt metaphor for a job search."}
+{"text_id": "PS-369", "source": "alpaca", "split": "familiar", "text": "Describe the culture of a small village."}
+{"text_id": "PS-370", "source": "alpaca", "split": "familiar", "text": "Describe the use of a firewall for an operating system."}
+{"text_id": "PS-371", "source": "alpaca", "split": "familiar", "text": "Edit the following sentence in the best possible way:\n\"The manager are deciding how to initiate the project\""}
+{"text_id": "PS-372", "source": "alpaca", "split": "familiar", "text": "Find the two prime factors of 24."}
+{"text_id": "PS-373", "source": "alpaca", "split": "familiar", "text": "Generate a funny caption for the following photo."}
+{"text_id": "PS-374", "source": "alpaca", "split": "familiar", "text": "Generate a list of items that would be necessary to open a small restaurant"}
+{"text_id": "PS-375", "source": "alpaca", "split": "familiar", "text": "Generate a new Spanish word from the English word 'success'"}
+{"text_id": "PS-376", "source": "alpaca", "split": "familiar", "text": "Generate a script for a commercial that promotes an animal adoption center."}
+{"text_id": "PS-377", "source": "alpaca", "split": "familiar", "text": "Generate three different blog post titles on the topic of artificial intelligence"}
+{"text_id": "PS-378", "source": "alpaca", "split": "familiar", "text": "Generate three unique subject lines for an email promoting a new health product."}
+{"text_id": "PS-379", "source": "alpaca", "split": "familiar", "text": "Give two examples of data privacy rights"}
+{"text_id": "PS-380", "source": "alpaca", "split": "familiar", "text": "Given the scenario, generate a list of three benefits of having a pet."}
+{"text_id": "PS-381", "source": "alpaca", "split": "familiar", "text": "List five possible applications of facial recognition technology."}
+{"text_id": "PS-382", "source": "alpaca", "split": "familiar", "text": "List the pros and cons of using electric cars."}
+{"text_id": "PS-383", "source": "alpaca", "split": "familiar", "text": "Look up information on the best practices for using social media marketing."}
+{"text_id": "PS-384", "source": "alpaca", "split": "familiar", "text": "Make suggestions for how to reduce the amount of single-use plastic produced."}
+{"text_id": "PS-385", "source": "alpaca", "split": "familiar", "text": "Name five diseases caused by bacteria"}
+{"text_id": "PS-386", "source": "alpaca", "split": "familiar", "text": "Outline the risks associated with using social media."}
+{"text_id": "PS-387", "source": "alpaca", "split": "familiar", "text": "Output the value of expression 2*3+4"}
+{"text_id": "PS-388", "source": "alpaca", "split": "familiar", "text": "Provide a movie review of the movie The Dark Knight"}
+{"text_id": "PS-389", "source": "alpaca", "split": "familiar", "text": "Research the landforms in the American Midwest."}
+{"text_id": "PS-390", "source": "alpaca", "split": "familiar", "text": "Rewrite the following sentence into an interrogative sentence: \"People are afraid of speaking in public.\""}
+{"text_id": "PS-391", "source": "alpaca", "split": "familiar", "text": "Suggest a way to create a more efficient workflow."}
+{"text_id": "PS-392", "source": "alpaca", "split": "familiar", "text": "Suggest an example of a technology that utilizes natural language processing."}
+{"text_id": "PS-393", "source": "alpaca", "split": "familiar", "text": "Suggest five tactics for increasing website conversions."}
+{"text_id": "PS-394", "source": "alpaca", "split": "familiar", "text": "Suggest three ways that the company can make its employees feel valued"}
+{"text_id": "PS-395", "source": "alpaca", "split": "familiar", "text": "Suggest two technical improvements to enhance security for a website."}
+{"text_id": "PS-396", "source": "alpaca", "split": "familiar", "text": "Think of one example of a cloud computing service."}
+{"text_id": "PS-397", "source": "alpaca", "split": "familiar", "text": "Type the silent letter in the word 'honest'."}
+{"text_id": "PS-398", "source": "alpaca", "split": "familiar", "text": "Write a children's poem about a dog in the box below."}
+{"text_id": "PS-399", "source": "alpaca", "split": "familiar", "text": "Write a sentence that uses the passive voice."}
+{"text_id": "PS-400", "source": "alpaca", "split": "familiar", "text": "Write a story about a robot who forges a unique identity"}

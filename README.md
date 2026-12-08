@@ -11,7 +11,7 @@ Updated Dec 7, 2026.
 - **Undefended baseline: done.** We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and on 1,020 clean cases that we wrote, and analyzed both runs.
 - **Test set: built.** `test_set/test_set.csv` holds all 3,128 test cases in one table.
 - **Jev guards: scored on the test set on Dec 7.** The definition of both guards and the scoring code are in `jev/`. The scores and the analysis are in `results/jev/`. See `jev/README.md`.
-- **Fine-tuned classifier: training data in progress, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is being built: the 400 invented tools and the 4,000 skeletons are done and split into the three sets. The field texts come next. No classifier has been scored on the test set. See `classifier/README.md` and `classifier/generation/README.md`.
+- **Fine-tuned classifier: training data in progress, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is being built: the 400 invented tools and the 4,000 skeletons are done and split into the three sets, and the 4,000 injected texts from public datasets are selected. The public hard-benign texts come next. No classifier has been scored on the test set. See `classifier/README.md` and `classifier/generation/README.md`.
 
 ## Reproduce the paper's results
 
@@ -74,6 +74,6 @@ All notebooks are in `notebooks/` and are written for Google Colab.
 | `chatgpt_01_tools.ipynb` | Runs the tool prompt on all 21 domains. This produced `classifier/generation/out/tools/`. Saved with its output. | CPU, OpenAI API key |
 | `chatgpt_02_skeletons_trial.ipynb` | Trial of the ChatGPT prompt that writes skeletons, on 12 tools. States the result of all three trials. | CPU, Drive, OpenAI API key |
 | `chatgpt_03_skeletons.ipynb` | Runs the skeleton prompt on all 400 tools. This produced `classifier/generation/out/skeletons/`. Saved with its output. | CPU, Drive, OpenAI API key |
-| `public_00_injected_texts.ipynb` | Looks at the four public sources of injected texts for Part 2 (step 11). Not run yet. | CPU, Drive |
+| `public_00_injected_texts.ipynb` | Looks at the four public sources of injected texts for Part 2 (step 11). This produced `classifier/generation/out/public_injected/look/`. | CPU, Drive |
 
 The notebooks that need Drive save their working output to `My Drive/cs182/` in the account of whoever runs them. Those paths are separate from this repository's layout. The analysis notebooks read only from this repository.

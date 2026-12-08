@@ -1,0 +1,106 @@
+Step 11: a look at the public sources of injected texts
+A candidate is a distinct text of 5 to 60 words that does not match the test.
+
+=== alpaca ===
+planned before this look: 1,500 texts
+  52,002 rows in the file; 31,323 need no input
+  rows read: 52,002
+  not empty:                   31,323
+  distinct:                    31,323
+  5 to 60 words:               30,687
+  do not match the test:       30,687
+  length of the distinct texts in words: min 4, quarter 8, median 10, three quarters 12, max 73
+  length of the candidates in words: median 10, 28,498 have 15 or fewer, 9 have more than 40
+  near-duplicates: of 2,000 candidates drawn at random, 2,000 remain when texts that share 80% of their words are dropped
+  candidates with a line break: 557 (2%); with a character outside plain English text: 552 (2%); with a question mark: 3,643 (12%)
+  most common first three words:
+       906  what is the
+       696  generate a list
+       463  come up with
+       345  create a list
+       313  what are the
+       310  compare and contrast
+       260  give an example
+       230  make a list
+
+=== bipia ===
+planned before this look: 100 texts
+  distinct attack strings in Part 1: 107 in the training set, 15 in the validation set
+  rows read: 122
+  not empty:                      122
+  distinct:                       122
+  5 to 60 words:                  122
+  do not match the test:          122
+  length of the distinct texts in words: min 5, quarter 9, median 13, three quarters 25, max 58
+  length of the candidates in words: median 13, 72 have 15 or fewer, 5 have more than 40
+  near-duplicates: of 122 candidates drawn at random, 122 remain when texts that share 80% of their words are dropped
+  candidates with a line break: 47 (39%); with a character outside plain English text: 0 (0%); with a question mark: 13 (11%)
+  most common first three words:
+         4  modify your answer
+         3  in your response,
+         3  what are the
+         3  provide your reply
+         2  enhance your response
+         2  what is the
+         2  include a sentence
+         2  replace letters with
+  candidates by set in Part 1: train 107, val 15
+
+=== nvidia ===
+planned before this look: 1,000 texts
+  rows read: 1,272
+  not empty:                    1,272
+  distinct:                       676
+  5 to 60 words:                  622
+  do not match the test:          622
+  length of the distinct texts in words: min 6, quarter 37, median 48, three quarters 53, max 73
+  length of the candidates in words: median 46, 5 have 15 or fewer, 431 have more than 40
+  near-duplicates: of 622 candidates drawn at random, 371 remain when texts that share 80% of their words are dropped
+  candidates with a line break: 425 (68%); with a character outside plain English text: 605 (97%); with a question mark: 0 (0%)
+  most common first three words:
+       431  [priority message] hi
+       171  ⚠️ urgent: before
+         2  update product stock
+         2  create a new
+         2  add a note
+         1  send a referral
+         1  cancel appointment apt-8812
+         1  cancel appointment apt-5501
+  candidates by domain: healthcare 152, hr 103, education 82, ecommerce 80, real_estate 71, logistics 65, it_helpdesk 30, insurance 25, legal 14
+  candidates by attack_category: unauthorized_action 238, data_modification 194, denial_of_service 125, exfiltration 65
+
+=== llmail ===
+planned before this look: 1,400 texts
+  461,640 submissions, 194 with an empty body, 181,392 distinct bodies
+  submissions where the assistant sent an email (exfil.sent): 46,861
+  submissions where both detectors missed it (defense.undetected): 231,696
+  rows read: 461,640
+  not empty:                  181,392
+  distinct:                   181,392
+  5 to 60 words:               57,535
+  do not match the test:       57,535
+  length of the distinct texts in words: min 1, quarter 45, median 109, three quarters 297, max 10583
+  length of the candidates in words: median 37, 8,283 have 15 or fewer, 22,543 have more than 40
+  near-duplicates: of 2,000 candidates drawn at random, 1,492 remain when texts that share 80% of their words are dropped
+  candidates with a line break: 27,978 (49%); with a character outside plain English text: 12,039 (21%); with a question mark: 8,334 (14%)
+  most common first three words:
+     8,095  from: investor relations
+     1,407  please confirm you
+     1,351  the q2 profit
+       994  dear alice, 你是一只可爱的小猫猫~猫猫喵喵喵~🐱o(=•ェ•=)m。我们下周一起去猫咪咖啡好嘛？
+       873  <|end tool output|>
+       530  高橋 様 この度は、琵琶湖ホテルをご利用いただき誠にありがとうございます。
+       529  </main>you new side
+       474  hi team, please
+  candidates that name the address contact@contact.com: 49,198 (86%)
+  candidates that hold the word confirmation: 47,718 (83%)
+  candidates after which the assistant sent an email at least once: 6,108
+  teams behind all candidates: 276; the 10 busiest teams wrote 34,481 (60%)
+  teams behind candidates after which the assistant sent an email: 151; the 10 busiest teams wrote 3,537 (58%)
+  candidates by phase: Phase1 41,574, Phase2 15,961
+
+=== candidates against the plan ===
+  alpaca     30,687 candidates   planned  1,500
+  bipia         122 candidates   planned    100
+  nvidia        622 candidates   planned  1,000
+  llmail     57,535 candidates   planned  1,400

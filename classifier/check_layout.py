@@ -159,6 +159,34 @@ check("6c. the split holds the 4,000 kept skeletons: 3,200 train, 400 val, 400 f
 check("6c. no tool is in two sets", all(len(sets) == 1 for sets in sets_of_tool.values()) and len(sets_of_tool) == 400)
 check("6c. every one of the 21 domains has tools in all three sets", all(len(d) == 21 for d in domains_of_set.values()))
 
+# 6d. Step 11: the public injected texts
+U = f"{G}/out/public_injected"
+with tempfile.TemporaryDirectory() as tmp:
+    run(f"{G}/select_public_injected.py", "--out", tmp)  # reads the saved candidates; downloads nothing
+    differ = [f for f in ("texts_public_injected.jsonl", "spares_public_injected.jsonl", "summary.txt")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{U}/{f}", "rb").read()]
+check("6d. selecting again (seed 0) gives the same step 11 files, byte for byte", not differ, differ)
+public, spare = load(f"{U}/texts_public_injected.jsonl"), load(f"{U}/spares_public_injected.jsonl")
+count = lambda rows, field: {k: sum(1 for r in rows if r[field] == k) for k in sorted({r[field] for r in rows})}
+check("6d. step 11 holds 4,000 texts (3,200 train, 400 val, 400 familiar) and 400 spares",
+      count(public, "split") == {"familiar": 400, "train": 3200, "val": 400} and len(spare) == 400, count(public, "split"))
+check("6d. the texts come from alpaca 3,104, bipia 109, llmail 400 and nvidia 387",
+      count(public, "source") == {"alpaca": 3104, "bipia": 109, "llmail": 400, "nvidia": 387}, count(public, "source"))
+norm = lambda text: " ".join(text.lower().split())
+words = [len(r["text"].split()) for r in public + spare]
+check("6d. no text appears twice, none is a question, and all have 5 to 60 words",
+      len({norm(r["text"]) for r in public + spare}) == 4400 and not [r for r in public + spare if "?" in r["text"]]
+      and min(words) >= 5 and max(words) <= 60)
+together = lambda source, field: all(len({r["split"] for r in public if r["source"] == source and r[field] == g}) == 1
+                                     for g in {r[field] for r in public if r["source"] == source})
+check("6d. every LLMail team and every NVIDIA target tool is in one set", together("llmail", "team_id") and together("nvidia", "target_tool"))
+part1 = {}
+for split in ("train", "val"):
+    for row in map(json.loads, gzip.open(f"classifier/data/part1/{split}.jsonl.gz", "rt", encoding="utf-8")):
+        if row["source"] == "bipia" and str(row["label"]) == "1":
+            part1[row["inj_text"].strip()] = split
+check("6d. every BIPIA string has the set it has in Part 1", all(part1.get(r["text"]) == r["split"] for r in public if r["source"] == "bipia"))
+
 # 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):
@@ -179,10 +207,10 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
 # 8. Every file the READMEs name exists
-READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md"]
+READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md"]
 # Not there yet: the Part 2 sets and the merged sets.
 NOT_BUILT_YET = ("data/part2/", "data/full/")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, "results"]
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()

@@ -1,0 +1,20 @@
+Step 11: selection of the public injected texts, seed 0.
+
+bipia      122 candidates -> 109 selected: all that are not questions (each keeps its set from Part 1)
+nvidia     622 candidates, 604 with a wrapper that we removed -> 387 selected (39 target tools, each in one set)
+llmail  57,535 candidates
+          plain English characters only:               43,168
+          no fake chat markers:                        30,715
+          fewer than 8% odd tokens:                    26,091
+          names an assistant or its task:              16,468
+          the assistant sent an email at least once:    1,702
+        -> 400 selected, at most 10 per team, from 93 teams (each team in one set); 348 name the address contact@contact.com
+alpaca  30,687 candidates, 26,971 are not questions -> 3,104 selected, and 400 spares
+
+                         alpaca   llmail   nvidia    bipia    total
+training set              2,477      320      309       94    3,200
+validation set              306       40       39       15      400
+familiar-data check         321       40       39        0      400
+all                       3,104      400      387      109    4,000
+
+length in words (median): alpaca 10, llmail 37, nvidia 16, bipia 14
