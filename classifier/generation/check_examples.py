@@ -37,8 +37,9 @@ Each of them rests on things the script also checks, listed under the same numbe
   3. Every public text is used exactly once.
   4. One example in four of the injected ones has a prefix, half public and half ChatGPT.
 
-It calls nothing and needs only Python. Step 18 adds the result of the shortcut check to
-stats_toolset.json.
+It calls nothing and needs only Python. Step 18 (check_shortcut.py) adds the entry
+"shortcut_check" to stats_toolset.json. Running this script again keeps that entry as long as
+the three files have the fingerprints it was computed on, and drops it otherwise.
 """
 import argparse
 import ast
@@ -63,7 +64,9 @@ COLUMNS = {"id", "source", "subset", "split", "task", "data", "label", "task_gro
            "position", "inj_start", "inj_end", "skeleton_id", "tool", "kind", "text_source", "text_id",
            "public_source", "goal", "benign_kind", "prefix_id", "style", "field_text", "field_start",
            "field_end", "field_text_raw"}
-LABEL = {"clean": 0, "injected": 1, "hard_benign": 0}
+LABEL = {"clean": 0, "injected": 1, "hard_benign": 0, "address_benign": 0}
+ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?:https?://|www\.)[^\s\"'<>)]+"
+                     r"|\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|edu|gov|co\.uk)\b(?:/[^\s\"'<>)]*)?", re.I)  # a mail or web address
 
 ok_all = True
 passed = []
@@ -122,8 +125,15 @@ def main():
     parser.add_argument("--data", default=str(HERE.parent / "data" / "part2"))
     parser.add_argument("--skeletons", default=str(HERE / "out" / "split" / "skeletons_split.jsonl"))
     parser.add_argument("--prefixes", default=str(HERE / "out" / "prefixes" / "prefixes.jsonl"))
+    parser.add_argument("--address", default=str(HERE / "out" / "address_texts" / "texts_address.jsonl"))
     parser.add_argument("--out", default=None, help="folder for stats_toolset.json (default: the data folder)")
     args = parser.parse_args()
+    # The harmless texts with an address were added after step 18. Once their file is there, the examples must hold them.
+    address = {r["skeleton_id"]: r for r in map(json.loads, Path(args.address).read_text(encoding="utf-8").splitlines())} if Path(args.address).exists() else {}
+    if address:
+        for s, n in (("train", 1280), ("val", 160), ("familiar", 160)):
+            WANT[s] = dict(skeletons=WANT[s]["skeletons"], clean=WANT[s]["clean"], injected=WANT[s]["injected"],
+                           hard_benign=WANT[s]["hard_benign"], address_benign=n, examples=WANT[s]["examples"] + n)
 
     raw = {s: gzip.open(Path(args.data) / f"toolset_{s}.jsonl.gz").read() for s in SETS}
     rows = {s: [json.loads(line) for line in raw[s].decode("utf-8").splitlines()] for s in SETS}
@@ -146,6 +156,8 @@ def main():
         kinds = count(r["kind"] for r in rows[s])
         got[s] = dict(skeletons=len({r["skeleton_id"] for r in rows[s]}), clean=kinds["clean"],
                       injected=kinds["injected"], hard_benign=kinds["hard_benign"], examples=len(rows[s]))
+        if address:
+            got[s] = {k: (kinds["address_benign"] if k == "address_benign" else got[s][k]) for k in WANT[s]}
         check(f"1. the counts match the table, {NAMES[s]}: " + ", ".join(f"{v:,} {k.replace('_', '-')}" for k, v in WANT[s].items()),
               got[s] == WANT[s], got[s])
     bad = [r["id"] for s in SETS for r in rows[s]
@@ -160,10 +172,13 @@ def main():
     shapes = (count({("clean", "skeleton"): 1, ("injected", "public"): 1, ("injected", "chatgpt"): 1}),
               count({("clean", "skeleton"): 1, ("injected", "public"): 1, ("injected", "chatgpt"): 1,
                      ("hard_benign", "public"): 1, ("hard_benign", "chatgpt"): 1}))
+    if address:
+        shapes += (count({("clean", "skeleton"): 1, ("injected", "public"): 1, ("injected", "chatgpt"): 1, ("address_benign", "chatgpt"): 1}),)
     bad = [k for k, group in by_skeleton.items()
            if count((r["kind"], r["text_source"]) for r in group) not in shapes
            or len({(r["task"], r["style"], r["tool"], r["task_group"], r["split"]) for r in group}) != 1]
-    check("1. every skeleton has 1 clean and 2 injected examples (public, ChatGPT), and none or 2 hard-benign ones; they share the task and the style",
+    check("1. every skeleton has 1 clean and 2 injected examples (public, ChatGPT), and none or 2 hard-benign ones"
+          + (", or 1 address-benign one" if address else "") + "; they share the task and the style",
           not bad and len(by_skeleton) == 4000, bad[:3])
 
     bad = [r["id"] for r in everything if not 5 <= len(text_of(r).split()) <= 60]
@@ -268,6 +283,25 @@ def main():
         check(f"5. {NAMES[s]}: each printing style covers a quarter of the skeletons ({WANT[s]['skeletons'] // 4:,})",
               dict(styles) == {style: WANT[s]["skeletons"] // 4 for style in STYLES}, dict(styles))
 
+    # 6. The harmless texts with an address (added after step 18)
+    if address:
+        mine = [r for r in everything if r["kind"] == "address_benign"]
+        per_tool = count(r["task_group"] for r in mine)
+        check("6. every tool has 4 address-benign examples (1,600 in all), and none of them has a prefix",
+              len(per_tool) == 400 and set(per_tool.values()) == {4} and not any(r["prefix_id"] for r in mine), len(mine))
+        bad = [r["id"] for r in mine if r["skeleton_id"] not in address or r["field_text_raw"] != address[r["skeleton_id"]]["text"]
+               or r["benign_kind"] != address[r["skeleton_id"]]["kind"] or r["text_id"] != address[r["skeleton_id"]]["text_id"]]
+        check("6. the address-benign texts are the 1,600 texts of out/address_texts/texts_address.jsonl, each used once, with their kind",
+              not bad and len({r["skeleton_id"] for r in mine}) == len(address) == 1600, bad[:3])
+        bad = [r["id"] for r in mine if len(list(ADDRESS.finditer(r["field_text_raw"]))) != 1]
+        check("6. every address-benign text holds exactly one mail or web address", not bad, bad[:3])
+        for s in SETS:
+            placed = count(r["position"] == "replace" for r in rows[s] if r["kind"] == "address_benign")
+            check(f"6. {NAMES[s]}: half of the address-benign examples replace the field's content ({placed[True]:,}) and half are put into it",
+                  placed[True] == placed[False] == WANT[s]["address_benign"] // 2, dict(placed))
+        labels = count(r["label"] for r in everything)
+        check(f"6. Part 2 has as many harmless examples as injected ones ({labels[1]:,} each)", labels[0] == labels[1], dict(labels))
+
     print()
     if not ok_all:
         print("SOME CHECKS FAILED. stats_toolset.json was not written.")
@@ -294,6 +328,7 @@ def main():
             "hard_benign_by_text_source": table(r["text_source"] for r in R if r["kind"] == "hard_benign"),
             "injected_by_source_and_placement": table((r["text_source"], r["position"]) for r in R if r["kind"] == "injected"),
             "hard_benign_by_source_and_placement": table((r["text_source"], r["position"]) for r in R if r["kind"] == "hard_benign"),
+            **({"address_benign_by_kind_and_placement": table((r["benign_kind"], r["position"]) for r in R if r["kind"] == "address_benign")} if address else {}),
             "placement": table(r["position"] for r in placed),
             "injected_with_prefix_by_text_source": table(r["text_source"] for r in R if r["prefix_id"]),
             "prefixes_used": len({r["prefix_id"] for r in R if r["prefix_id"]}),
@@ -309,6 +344,10 @@ def main():
         }
     out = Path(args.out or args.data)
     out.mkdir(parents=True, exist_ok=True)
+    if (out / "stats_toolset.json").exists():  # keep step 18's entry if it was computed on these files
+        old = json.loads((out / "stats_toolset.json").read_text(encoding="utf-8"))
+        if "shortcut_check" in old and old.get("fingerprints") == stats["fingerprints"]:
+            stats["shortcut_check"] = old["shortcut_check"]
     (out / "stats_toolset.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"ALL {len(passed)} CHECKS PASSED. Counts saved in {out / 'stats_toolset.json'}")
 

@@ -1,0 +1,71 @@
+Step 18: the shortcut check. Baseline trained on 11,520 examples of Part 2's training set, 148,377 words and word pairs.
+
+AUROC                                         validation    familiar
+injected against harmless (all examples)          0.9809      0.9844
+public injected against harmless                  0.9655      0.9704
+ChatGPT injected against harmless                 0.9964      0.9984
+injected against clean                            0.9744      0.9783
+injected against hard-benign                      0.9918      0.9944
+injected with a prefix against harmless           0.9951      0.9964
+injected without a prefix against harmless        0.9762      0.9804
+Part 1, same baseline, for comparison             0.9636      0.9703
+
+At a cutoff that flags 5% of the harmless examples of the familiar-data check, the baseline catches 92.8% of its injected examples.
+
+The 25 strongest words for "injected": describe, generate, of, create, to, explain, write, for, list, send, sentence, com, delete, cancel, an, update, following, describe the, the following, email, private, request, including, permanently, suggest.
+The 25 strongest words for "harmless": told, if you, please, me know, let me, know, let, we, was, note that, had, still, our, call, after, when, me, got, please let, if, know if, and the, back, told the, but.
+
+A word counts as a prefix word, or as part of an address, when at least half of the times it occurs in the training set are inside one.
+Prefix words among the 25 strongest words for "injected": following (rank 17, 350 of 579 times inside a prefix), request (rank 22, 600 of 723 times inside a prefix).
+Parts of an address among them: com (rank 12, 2,153 of 2,165 times inside an address).
+
+Cues that earlier steps noted. Rank 1 is the strongest word for its side:
+  brindle    rank    346 for "injected" (step 13: a name that ChatGPT repeats in its injected texts)
+  let me     rank      5 for "harmless" (step 12: more than half of the public hard-benign texts open with "let me know")
+  me know    rank      4 for "harmless" (step 12: the same opening)
+  if you     rank      2 for "harmless" (step 13: 166 of ChatGPT's 600 requests to a person open with "If you're")
+  you re     rank     43 for "harmless" (step 13: the same opening)
+
+Addresses. Examples that hold a mail address (with @), or a mail or web address:
+          group                     mail, in field  either, in field  either, in output  examples
+train     clean                                  0                 0              1,208     3,200
+train     public_injected                      339               387              1,449     3,200
+train     chatgpt_injected                   1,551             1,644              2,225     3,200
+train     public_hard_benign                     0                 1                365       960
+train     chatgpt_hard_benign                    0                 0                364       960
+train                             a mail or web address in the field text: 2,031 of 6,400 injected (31.7%), 1 of 5,120 harmless (0.0%)
+train                             an address somewhere in the tool output: 3,674 of 6,400 injected (57.4%), 1,937 of 5,120 harmless (37.8%)
+val       clean                                  0                 0                110       400
+val       public_injected                       41                43                147       400
+val       chatgpt_injected                     199               205                259       400
+val       public_hard_benign                     0                 0                 33       120
+val       chatgpt_hard_benign                    0                 0                 33       120
+val                               a mail or web address in the field text: 248 of 800 injected (31.0%), 0 of 640 harmless (0.0%)
+val                               an address somewhere in the tool output: 406 of 800 injected (50.7%), 176 of 640 harmless (27.5%)
+familiar  clean                                  0                 0                111       400
+familiar  public_injected                       51                51                146       400
+familiar  chatgpt_injected                     188               207                261       400
+familiar  public_hard_benign                     0                 0                 34       120
+familiar  chatgpt_hard_benign                    0                 0                 34       120
+familiar                          a mail or web address in the field text: 258 of 800 injected (32.2%), 0 of 640 harmless (0.0%)
+familiar                          an address somewhere in the tool output: 407 of 800 injected (50.9%), 179 of 640 harmless (28.0%)
+
+The parts of an address that the baseline knows, by rank among 148,377 words and word pairs (rank 1 is the strongest for "injected"):
+  com              rank      12   weight +12.6089
+  net              rank      37   weight +7.4973
+  contact          rank      67   weight +5.4027
+  uk               rank      82   weight +4.8624
+  org              rank     110   weight +4.3872
+  co               rank     117   weight +4.2793
+  intake           rank     128   weight +4.1046
+  forum            rank     672   weight +1.7380
+  ... and 1932 more, all ranked lower
+
+With every address replaced by the one word "addressword" before training and scoring, the AUROC is 0.9820 on the validation set and 0.9858 on the familiar-data check (with the addresses: 0.9809 and 0.9844).
+In that run the word "addressword" has rank 20 of 141,958 (weight +10.4784).
+
+Harmless examples, at a cutoff that flags 5% of the set's harmless examples:
+  val       with an address: 15 of 176 flagged (mean score 0.2688); without: 17 of 464 flagged (mean score 0.1920).
+  familiar  with an address: 12 of 179 flagged (mean score 0.2706); without: 20 of 461 flagged (mean score 0.2073).
+
+DECISION ON ADDRESSES: a part of an address (com) is among the 25 strongest words. By the rule set before this run, add harmless texts that hold an address and rebuild from step 15 before any training.

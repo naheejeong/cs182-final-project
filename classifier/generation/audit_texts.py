@@ -19,6 +19,7 @@ What is audited
   - the 1,200 public hard-benign texts and their 96 spares (step 12)
   - the 4,000 injected and 1,200 hard-benign texts that ChatGPT wrote (step 13)
   - the 40 opening sentences (step 13)
+  - the 1,600 harmless texts that hold an address, once they exist (added after step 18)
 
 Against the test
   - A tool name may not equal a tool name of the test (letters and digits compared, case ignored).
@@ -132,6 +133,9 @@ def main():
         if r["hard_benign"]:
             items.append(("ChatGPT hard-benign text", r["skeleton_id"], r["split"], r["hard_benign"]))
     items += [("opening sentence", r["prefix_id"], r["split"], r["text"]) for r in read(out / "prefixes" / "prefixes.jsonl")]
+    if (out / "address_texts" / "texts_address.jsonl").exists():
+        items += [("ChatGPT harmless text with address", r["text_id"], r["split"], r["text"])
+                  for r in read(out / "address_texts" / "texts_address.jsonl")]
     groups = list(dict.fromkeys(item[0] for item in items))
     words = [word_set(item[3]) for item in items]
 

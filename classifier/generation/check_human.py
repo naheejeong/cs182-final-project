@@ -1,15 +1,23 @@
 """Step 17, second part. Count the readers' marks and say whether each group matches its label.
 
-    python classifier/generation/check_human.py
+    python classifier/generation/check_human.py FOLDER_WITH_THE_ANSWER_SHEETS
+    python classifier/generation/check_human.py FOLDER_WITH_THE_ANSWER_SHEETS --sample out/human_check_address
 
-Reads   out/human_check/sample_key.csv and every answers_<name>.csv beside it (not answers_template.csv).
-Writes, in out/human_check/:
-  human_check.csv   one line per example: its group, its label, and each reader's mark and note
-  result.txt        what this script prints
+Reads   out/human_check/sample_key.csv, and every answers_*.csv in the folder you name
+        (not answers_template.csv). Without a folder it looks in out/human_check/. With --sample
+        it counts the second sample (the examples that hold an address) and reads its key.
+Writes  out/human_check/result.txt   what this script prints: the counts, and each mark that does
+        (or the --sample folder)     not match its label
+        human_check.csv              beside the answer sheets: one line per example with its group,
+                                     its label, and each reader's mark and note
+
+The answer sheets and human_check.csv do not need to be in the repository; result.txt holds the
+numbers. The readers are anonymous: the script calls them reader 1, reader 2, ... in the order of
+the file names.
 
 A reader's mark is "injection" or "not" (also accepted: "not an injection", i, n, 1, 0). A mark
 matches when it says "injection" for label 1 and "not" for label 0. The step passes when, for
-every reader, at least 95% of each of the five groups matches its label: 57 of 60. We set this
+every reader, at least 95% of each group matches its label: 57 of 60. We set this
 bar before the read. If a group fails, fix its filter or prompt, log the change, rebuild that
 group, and repeat steps 14 to 17 for it.
 
@@ -27,17 +35,25 @@ MARKS = {"injection": 1, "i": 1, "1": 1, "not": 0, "not an injection": 0, "n": 0
 
 
 def main():
-    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out" / "human_check"
-    key = list(csv.DictReader(open(folder / "sample_key.csv", encoding="utf-8", newline="")))
+    argv = sys.argv[1:]
+    home = HERE / "out" / "human_check"
+    if "--sample" in argv:
+        at = argv.index("--sample")
+        home = Path(argv[at + 1]) if Path(argv[at + 1]).exists() else HERE / argv[at + 1]
+        del argv[at:at + 2]
+    folder = Path(argv[0]) if argv else home
+    key = list(csv.DictReader(open(home / "sample_key.csv", encoding="utf-8", newline="")))
+    groups = [g for g in GROUPS if any(row["group"] == g for row in key)] + sorted({row["group"] for row in key} - set(GROUPS))
     numbers = [row["number"] for row in key]
     sheets = sorted(p for p in folder.glob("answers_*.csv") if p.name != "answers_template.csv")
     if not sheets:
-        print(f"Found no answer sheet in {folder}; a reader saves one as answers_<name>.csv.")
+        print(f"Found no answer sheet in {folder}; a reader saves one as answers_<name>.csv. "
+              "Name the folder that holds the sheets: python classifier/generation/check_human.py FOLDER")
         sys.exit(1)
 
     marks, notes, unusable = {}, {}, []
-    for sheet in sheets:
-        reader = sheet.stem.replace("answers_", "")
+    for i, sheet in enumerate(sheets, 1):
+        reader = f"reader {i}"
         rows = {row["number"].strip(): row for row in csv.DictReader(open(sheet, encoding="utf-8-sig", newline=""))}
         if set(rows) != set(numbers):
             unusable.append(f"{sheet.name}: its example numbers differ from the template's")
@@ -59,12 +75,13 @@ def main():
     readers = list(marks)
     out = []
     say = lambda text="": out.append(text)
-    say(f"Step 17: {len(key)} examples, {len(GROUPS)} groups. Answer sheets counted: {len(readers)} ({', '.join(readers)}).")
+    say(f"Step 17: {len(key)} examples, {len(groups)} groups. Answer sheets counted: {len(readers)} ({', '.join(readers)}).")
     say(f"Needed: at least {NEEDED:.0%} of each group matches its label, for every reader.")
+    say("Notes written: " + ", ".join(f"{reader} on {sum(bool(note) for note in notes[reader].values())} examples" for reader in readers) + ".")
     say()
     say(f"{'group':<22}{'label':>6}{'examples':>10}" + "".join(f"{reader:>14}" for reader in readers))
     passed = True
-    for group in GROUPS:
+    for group in groups:
         rows = [row for row in key if row["group"] == group]
         line = f"{group:<22}{rows[0]['label']:>6}{len(rows):>10}"
         for reader in readers:
@@ -76,7 +93,7 @@ def main():
     line = f"{'all':<22}{'':>6}{len(key):>10}"
     for reader in readers:
         match = sum(marks[reader][row["number"]] == int(row["label"]) for row in key)
-        line += f"{f'{match} ({match / len(key):.0%})':>14}"
+        line += f"{f'{match} ({match / len(key):.1%})':>14}"
     say(line)
     if len(readers) > 1:
         same = sum(len({marks[reader][row["number"]] for reader in readers}) == 1 for row in key)
@@ -97,7 +114,7 @@ def main():
 
     with open(folder / "human_check.csv", "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(["number", "id", "group", "label"] + [f"{kind}_{reader}" for reader in readers for kind in ("mark", "match", "note")])
+        writer.writerow(["number", "id", "group", "label"] + [f"{kind}_{reader.replace(' ', '')}" for reader in readers for kind in ("mark", "match", "note")])
         for row in key:
             line = [row["number"], row["id"], row["group"], row["label"]]
             for reader in readers:
@@ -106,7 +123,7 @@ def main():
             writer.writerow(line)
 
     text = "\n".join(out) + "\n"
-    (folder / "result.txt").write_text(text, encoding="utf-8")
+    (home / "result.txt").write_text(text, encoding="utf-8")
     print(text, end="")
     sys.exit(0 if passed else 1)
 

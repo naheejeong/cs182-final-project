@@ -1,6 +1,8 @@
 # Part 2 of the training data: the tool-output set (step 15)
 
-These three files hold the examples of Part 2. `../../generation/assemble_examples.py` built them on Dec 8 with seed 0 from the outputs of steps 10 to 13. It calls nothing, and running it again gives the same files, byte for byte. The automatic checks of step 16 passed on Dec 8: `../../generation/check_examples.py` ran 29 checks and changed nothing. Steps 17 and 18 (hand check, shortcut check) have not run yet.
+These three files hold the examples of Part 2. `../../generation/assemble_examples.py` built them on Dec 8 with seed 0 from the outputs of steps 10 to 13. It calls nothing, and running it again gives the same files, byte for byte. The automatic checks of step 16 passed on Dec 8: `../../generation/check_examples.py` ran 29 checks and changed nothing. The hand check of step 17 passed on Dec 8 too.
+
+**These files are not final.** The shortcut check of step 18 found that an address in the field text gives the label away, so harmless texts that hold an address must be added and the three files rebuilt before any training. See "What steps 17 and 18 found" below.
 
 | File | Examples | Fingerprint (sha256 of the unzipped file, first 16 characters) |
 | --- | --- | --- |
@@ -8,7 +10,7 @@ These three files hold the examples of Part 2. `../../generation/assemble_exampl
 | `toolset_val.jsonl.gz` | 1,440 | `2814c9ba0318d04d` |
 | `toolset_familiar.jsonl.gz` | 1,440 | `0407f5bb4929a9a3` |
 | `summary.txt` | | What the step 15 script printed: the counts by set, source, placement, prefix and printing style. |
-| `stats_toolset.json` | | Step 16: the counts of each set, the fingerprints and the list of checks that passed. Step 18 adds the result of the shortcut check. |
+| `stats_toolset.json` | | Step 16: the counts of each set, the fingerprints and the list of checks that passed. Step 18 added the entry `shortcut_check`: the baseline's AUROC, its 25 strongest words for each label, and the test of the address cue. |
 
 ## Counts
 
@@ -45,10 +47,17 @@ The script stops with an error, and writes no `stats_toolset.json`, unless all o
 4. **Half and half.** In every set, half of the injected and half of the hard-benign examples use public text. One injected example in four has a prefix, half public and half ChatGPT.
 5. **Styles.** In every set, each printing style covers a quarter of the skeletons.
 
+## What steps 17 and 18 found
+
+- **Step 17, the hand check.** Two team members each marked 300 examples, 60 from each of five groups, without seeing the label. Reader 1 matches the label in 300 of 300 and reader 2 in 299 of 300. Every group is at 59 or 60 of 60 for both readers, and the bar was 57. The details are in `../../generation/out/human_check/README.md`.
+- **Step 18, the shortcut check.** A word-counting baseline trained on the training set reaches an AUROC of 0.981 on the validation set and 0.984 on the familiar-data check. On Part 1 the same baseline reaches 0.964 and 0.970. Most of the score comes from the words of an instruction, such as describe, generate, send and delete.
+- **The address cue.** 2,031 of the 6,400 injected field texts in the training set hold a mail or web address, against 1 of the 5,120 harmless ones, and "com" is the baseline's 12th strongest word. By the rule we set before the run, harmless texts that hold an address must be added and the examples rebuilt from step 15. The details are in `../../generation/out/shortcut/README.md`.
+
 ## How to rebuild
 
 ```
 python classifier/generation/assemble_examples.py
 python classifier/generation/check_examples.py
+python classifier/generation/check_shortcut.py
 python classifier/check_layout.py
 ```

@@ -318,9 +318,10 @@ check("6i. Part 2 has 11,520 / 1,440 / 1,440 examples, and the recorded position
 # 6j. Step 16: the automatic checks of Part 2
 with tempfile.TemporaryDirectory() as tmp:
     code, out = run(f"{G}/check_examples.py", "--out", tmp)
-    same = os.path.exists(f"{tmp}/stats_toolset.json") and open(f"{tmp}/stats_toolset.json", "rb").read() == open(f"{P2}/stats_toolset.json", "rb").read()
+    stats2 = json.load(open(f"{P2}/stats_toolset.json", encoding="utf-8"))
+    again = json.load(open(f"{tmp}/stats_toolset.json", encoding="utf-8")) if os.path.exists(f"{tmp}/stats_toolset.json") else None
+    same = again == {k: v for k, v in stats2.items() if k != "shortcut_check"}  # step 18 adds that entry
 check("6j. the step 16 checks pass on the Part 2 files, and running them again gives the same stats_toolset.json", code == 0 and same and "CHECKS PASSED" in out, out[-300:])
-stats2 = json.load(open(f"{P2}/stats_toolset.json", encoding="utf-8"))
 check("6j. stats_toolset.json states the fingerprints of the three Part 2 files and 29 passed checks",
       stats2["fingerprints"] == {f"toolset_{s}.jsonl.gz": v for s, v in want2.items()} and len(stats2["checks_passed"]) == 29)
 
@@ -341,6 +342,40 @@ check("6k. the sample has 300 examples of 300 skeletons, 60 in each of the five 
 sample_text = open(f"{H}/sample.md", encoding="utf-8").read() + open(f"{H}/sample.html", encoding="utf-8").read() + open(f"{H}/answers_template.csv", encoding="utf-8").read()
 check("6k. the reading sheets and the answer template hold no example id, so they do not give the label away",
       not [r["id"] for r in key_rows if r["id"] in sample_text])
+
+# 6l. Step 17: the count of the two readers' marks. The answer sheets are not in the repository.
+result17 = open(f"{H}/result.txt", encoding="utf-8").read()
+rows17 = {m.group(1): [int(n) for n in re.findall(r"(\d+) \(", m.group(0))]
+          for m in re.finditer(r"^(clean|public_injected|chatgpt_injected|public_hard_benign|chatgpt_hard_benign) .*$", result17, re.M)}
+check("6l. the step 17 result counts two answer sheets, and each reader matches the label in at least 57 of 60 examples of every group",
+      "Answer sheets counted: 2 (reader 1, reader 2)" in result17 and "RESULT: PASS" in result17
+      and len(rows17) == 5 and all(len(v) == 2 and min(v) >= 57 and max(v) <= 60 for v in rows17.values()), rows17)
+check("6l. no answer sheet or reader name is in the hand-check folder: only the empty template",
+      sorted(glob.glob(f"{H}/answers_*.csv")) == [f"{H}/answers_template.csv"] and not os.path.exists(f"{H}/human_check.csv"))
+
+# 6m. Step 18: the shortcut check
+short = stats2.get("shortcut_check", {})
+result18 = open(f"{G}/out/shortcut/result.txt", encoding="utf-8").read()
+check("6m. stats_toolset.json holds the step 18 result: the AUROC on the validation set and the familiar-data check, and the 25 strongest words",
+      bool(short) and all(0.5 < short["auroc"][s]["all"] <= 1 for s in ("val", "familiar"))
+      and len(short["strongest_words_for_injected"]) == 25 and short["trained_on"]["examples"] == len(part2["train"]))
+check("6m. the step 18 result file states the same AUROC, strongest words and decision as stats_toolset.json",
+      bool(short) and f"{short['auroc']['val']['all']:.4f}{short['auroc']['familiar']['all']:>12.4f}" in result18
+      and ", ".join(short["strongest_words_for_injected"]) in result18
+      and ("rebuild from step 15" in short["addresses"]["decision"]) == ("rebuild from step 15 before any training" in result18))
+
+# 6n. After step 18: the plan for the harmless texts that hold an address
+AD = f"{G}/out/address_texts"
+with tempfile.TemporaryDirectory() as tmp:
+    code, out = run(f"{G}/plan_address_texts.py", "--out", tmp)
+    same = os.path.exists(f"{tmp}/cases.jsonl") and open(f"{tmp}/cases.jsonl", "rb").read() == open(f"{AD}/cases.jsonl", "rb").read()
+check("6n. making the plan for the address texts again gives the same cases.jsonl", same and code == 0, out[-300:])
+plan_rows = [json.loads(line) for line in open(f"{AD}/cases.jsonl", encoding="utf-8")]
+no_benign = {c["skeleton_id"] for c in chosen if not c["hard_benign"]}
+per_tool = collections.Counter((r["tool_id"], r["spare"]) for r in plan_rows)
+check("6n. the plan has 2,000 cases: 4 skeletons and 1 spare per tool, none of which has a hard-benign text",
+      len(plan_rows) == 2000 and all(per_tool[t, False] == 4 and per_tool[t, True] == 1 for t in {r["tool_id"] for r in plan_rows})
+      and len({r["tool_id"] for r in plan_rows}) == 400 and all(r["skeleton_id"] in no_benign for r in plan_rows))
 
 # 7. Scripts and notebooks
 bad = []
@@ -363,8 +398,8 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
 
 # 8. Every file the READMEs name exists
 READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md", f"{F}/README.md", f"{A}/README.md"]
-# Not there yet: the Part 2 sets and the merged sets.
-NOT_BUILT_YET = ("data/part2/", "data/full/")
+# Not there yet: the Part 2 sets, the merged sets, and the harmless texts with an address.
+NOT_BUILT_YET = ("data/part2/", "data/full/", "out/address_texts/texts_address.jsonl")
 BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, f"{G}/out/audit", "results"]
 missing = []
 for readme_path in READMES:

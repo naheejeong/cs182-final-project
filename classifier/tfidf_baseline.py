@@ -24,6 +24,14 @@ def read_jsonl(path):
     with opener(path, "rt", encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
+def fit(rows):
+    """Train the baseline on rows and return the word counter and the classifier. Step 18 of the
+    Part 2 build (generation/check_shortcut.py) uses this function too, so both use the same settings."""
+    vec = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True, lowercase=True)
+    X = vec.fit_transform([x["data"] for x in rows])
+    clf = LogisticRegression(C=10.0, max_iter=2000).fit(X, [x["label"] for x in rows])
+    return vec, clf
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="classifier/data/part1")
@@ -34,9 +42,7 @@ def main():
     S = {s: read_jsonl(os.path.join(args.data, f"{s}.jsonl.gz")) for s in ("train", "val", "familiar")}
     if args.train_source != "all":
         S["train"] = [x for x in S["train"] if x["source"] == args.train_source]
-    vec = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True, lowercase=True)
-    Xtr = vec.fit_transform([x["data"] for x in S["train"]])
-    clf = LogisticRegression(C=10.0, max_iter=2000).fit(Xtr, [x["label"] for x in S["train"]])
+    vec, clf = fit(S["train"])
 
     def scores(rows):
         return clf.predict_proba(vec.transform([x["data"] for x in rows]))[:, 1]

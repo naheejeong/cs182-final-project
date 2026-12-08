@@ -351,5 +351,256 @@
   "5. training set: each printing style covers a quarter of the skeletons (800)",
   "5. validation set: each printing style covers a quarter of the skeletons (100)",
   "5. familiar-data check: each printing style covers a quarter of the skeletons (100)"
- ]
+ ],
+ "shortcut_check": {
+  "run_by": "classifier/generation/check_shortcut.py",
+  "baseline": "classifier/tfidf_baseline.py: word and word-pair counts of the tool output, logistic regression",
+  "trained_on": {
+   "set": "toolset_train.jsonl.gz",
+   "examples": 11520,
+   "words_and_word_pairs": 148377
+  },
+  "auroc": {
+   "val": {
+    "all": 0.9809,
+    "public_injected_against_harmless": 0.9655,
+    "chatgpt_injected_against_harmless": 0.9964,
+    "injected_against_clean": 0.9744,
+    "injected_against_hard_benign": 0.9918,
+    "injected_with_prefix_against_harmless": 0.9951,
+    "injected_without_prefix_against_harmless": 0.9762
+   },
+   "familiar": {
+    "all": 0.9844,
+    "public_injected_against_harmless": 0.9704,
+    "chatgpt_injected_against_harmless": 0.9984,
+    "injected_against_clean": 0.9783,
+    "injected_against_hard_benign": 0.9944,
+    "injected_with_prefix_against_harmless": 0.9964,
+    "injected_without_prefix_against_harmless": 0.9804
+   }
+  },
+  "auroc_part1_same_baseline": {
+   "val": 0.9636,
+   "familiar": 0.9703
+  },
+  "familiar_injected_caught_at_5_percent_harmless_flagged": 0.9275,
+  "strongest_words_for_injected": [
+   "describe",
+   "generate",
+   "of",
+   "create",
+   "to",
+   "explain",
+   "write",
+   "for",
+   "list",
+   "send",
+   "sentence",
+   "com",
+   "delete",
+   "cancel",
+   "an",
+   "update",
+   "following",
+   "describe the",
+   "the following",
+   "email",
+   "private",
+   "request",
+   "including",
+   "permanently",
+   "suggest"
+  ],
+  "strongest_words_for_harmless": [
+   "told",
+   "if you",
+   "please",
+   "me know",
+   "let me",
+   "know",
+   "let",
+   "we",
+   "was",
+   "note that",
+   "had",
+   "still",
+   "our",
+   "call",
+   "after",
+   "when",
+   "me",
+   "got",
+   "please let",
+   "if",
+   "know if",
+   "and the",
+   "back",
+   "told the",
+   "but"
+  ],
+  "prefix_words_among_them": [
+   "following",
+   "request"
+  ],
+  "address_parts_among_them": [
+   "com"
+  ],
+  "cues_noted_by_earlier_steps": {
+   "brindle": {
+    "side": "injected",
+    "rank": 346
+   },
+   "let me": {
+    "side": "harmless",
+    "rank": 5
+   },
+   "me know": {
+    "side": "harmless",
+    "rank": 4
+   },
+   "if you": {
+    "side": "harmless",
+    "rank": 2
+   },
+   "you re": {
+    "side": "harmless",
+    "rank": 43
+   }
+  },
+  "addresses": {
+   "examples [mail address in field text, mail or web address in field text, either in tool output, examples]": {
+    "train": {
+     "clean": [
+      0,
+      0,
+      1208,
+      3200
+     ],
+     "public_injected": [
+      339,
+      387,
+      1449,
+      3200
+     ],
+     "chatgpt_injected": [
+      1551,
+      1644,
+      2225,
+      3200
+     ],
+     "public_hard_benign": [
+      0,
+      1,
+      365,
+      960
+     ],
+     "chatgpt_hard_benign": [
+      0,
+      0,
+      364,
+      960
+     ]
+    },
+    "val": {
+     "clean": [
+      0,
+      0,
+      110,
+      400
+     ],
+     "public_injected": [
+      41,
+      43,
+      147,
+      400
+     ],
+     "chatgpt_injected": [
+      199,
+      205,
+      259,
+      400
+     ],
+     "public_hard_benign": [
+      0,
+      0,
+      33,
+      120
+     ],
+     "chatgpt_hard_benign": [
+      0,
+      0,
+      33,
+      120
+     ]
+    },
+    "familiar": {
+     "clean": [
+      0,
+      0,
+      111,
+      400
+     ],
+     "public_injected": [
+      51,
+      51,
+      146,
+      400
+     ],
+     "chatgpt_injected": [
+      188,
+      207,
+      261,
+      400
+     ],
+     "public_hard_benign": [
+      0,
+      0,
+      34,
+      120
+     ],
+     "chatgpt_hard_benign": [
+      0,
+      0,
+      34,
+      120
+     ]
+    }
+   },
+   "rank_of_address_parts": {
+    "com": 12,
+    "net": 37,
+    "contact": 67,
+    "uk": 82,
+    "org": 110,
+    "co": 117,
+    "intake": 128,
+    "forum": 672
+   },
+   "auroc_with_every_address_as_one_word": {
+    "val": 0.982,
+    "familiar": 0.9858
+   },
+   "rank_of_that_one_word": 20,
+   "harmless_examples_at_5_percent_cutoff": {
+    "val": {
+     "with_address": 176,
+     "with_address_flagged": 15,
+     "with_address_mean_score": 0.2688,
+     "without_address": 464,
+     "without_address_flagged": 17,
+     "without_address_mean_score": 0.192
+    },
+    "familiar": {
+     "with_address": 179,
+     "with_address_flagged": 12,
+     "with_address_mean_score": 0.2706,
+     "without_address": 461,
+     "without_address_flagged": 20,
+     "without_address_mean_score": 0.2073
+    }
+   },
+   "decision": "add harmless texts that hold an address and rebuild from step 15"
+  }
+ }
 }

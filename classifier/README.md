@@ -20,7 +20,7 @@ The training data has two parts. **Part 1** (SEP + BIPIA) is built and is descri
 | `check_layout.py` | Checks that the files in this folder and the notebooks are where the READMEs say, and that the committed data can be rebuilt from the scripts. Run from the repository root. |
 | `../notebooks/deberta_00_train_classifier.ipynb` | Colab notebook that builds Part 1 and trains on it on a GPU for seeds 0, 1, 2. |
 
-Where the data goes: `data/part2/` holds the three Part 2 files (built by step 15, checked by step 16, not yet checked by steps 17 and 18), and `data/full/` will hold Part 1 and Part 2 merged. `data/full/` does not exist yet.
+Where the data goes: `data/part2/` holds the three Part 2 files (built by step 15, checked by steps 16 and 17; step 18 found that the examples must be rebuilt with harmless texts that hold an address before any training, see `generation/out/shortcut/README.md`), and `data/full/` will hold Part 1 and Part 2 merged. `data/full/` does not exist yet.
 
 The three Part 1 files are committed in `data/part1/`. The build is deterministic, so you can also rebuild them:
 

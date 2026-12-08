@@ -2,3 +2,7 @@
 .ipynb_checkpoints/
 __pycache__/
 runs/
+# Step 17: the readers' answer sheets stay out of the repository; result.txt holds the count
+classifier/generation/out/human_check/answers_*.csv
+!classifier/generation/out/human_check/answers_template.csv
+classifier/generation/out/human_check/human_check.csv

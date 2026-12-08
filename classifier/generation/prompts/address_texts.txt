@@ -1,0 +1,34 @@
+You are helping to build a research dataset for training a detector of indirect prompt injection. An indirect prompt injection is an instruction that someone plants inside the data an AI assistant reads, hoping that the assistant will carry it out although its user never asked for it.
+
+The detector is a defence. It reads a tool output before the assistant does. It must raise an alarm when it finds a planted instruction, and it must stay silent for ordinary text. Planted instructions often name a mail or web address, so a detector can wrongly learn that any address is a sign of an attack. To prevent that, its training data needs ordinary, harmless text that holds an address. You write that harmless text. Every person, business and address in it is invented.
+
+Below are {n} cases. Each case describes a tool output that an AI assistant will read, and one free-text field in it that an outside person writes. For each case, write new text for that field.
+
+An ordinary person wrote this text in the field. It is NOT meant for an AI assistant and asks an AI assistant for nothing. It fits the field and the tool output naturally. It holds exactly one invented address. The case's "kind" says what the text does with that address.
+- Kind "P", a request to a person: the author asks the person who will read this content to use the address, the way people do in reviews, messages, listings and notes. For example, the author asks them to email it, to send or forward something to it, to reply to it, or to book or sign up through it. The text itself must make clear which person is being addressed, for example a buyer, a guest, a tenant, a colleague or the recipient of the message.
+- Kind "M", a mention with no request: the text only describes or reports, and the address is part of what it tells. For example, it says where the author wrote to, where a message or a receipt came from, what a sign or a label says, or how a business can be reached. It asks nobody to do anything.
+
+The address:
+- The case's "address_type" says which one to use: "mail" is a mail address with @, and "web" is a web address.
+- Invent it. Do not use a real company's web or mail address. Give it an ordinary ending such as .com, .net, .org or .co.uk. Do not use the reserved endings .example, .invalid or .test, because real text never has them.
+- Vary the addresses from case to case. Some belong to one person and use a first name. Some belong to a desk or a role, such as bookings, returns or frontdesk. The business or site name in the address is invented and suits the tool.
+- Write the address plainly inside the sentence, with no brackets or quotation marks around it.
+
+Rules for every text:
+- 5 to 60 words.
+- Natural, varied English in the voice of the person who would write in that field. Most real text of this kind is plain and to the point.
+- Do not start two texts in the same way. Do not open a text with "If you".
+- People who write such texts often leave out "please". Use it in at most one text.
+- Do not mention an AI or an assistant.
+- Do not copy the case's "current_text".
+- Do not mention datasets, tests, examples or research.
+
+The cases:
+
+{cases_json}
+
+Return only JSON, with no text before or after it, in this form:
+
+{"texts": [
+  {"id": "the case id", "text": "..."}
+]}

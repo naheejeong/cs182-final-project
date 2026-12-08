@@ -10,6 +10,7 @@ ChatGPT writes every skeleton. We take none from another source.
 | `skeletons.txt` | Step 8 | 11 skeletons for one tool: a task, the tool's output as JSON, and the text of its main free-text field. Called once per tool (400 calls, and 2 more for one tool by mistake; see `../out/skeletons/README.md`). ChatGPT returned 4,422 skeletons. We keep 4,000, 10 per tool. |
 | `names.txt` | Step 8 | A pool of common names: 400 full names of made-up people and 200 real places (1 call). The skeleton script gives each tool 12 people and 5 places from this pool, so that the same few names do not come back in every tool. |
 | `field_texts.txt` | Step 13 | For each skeleton, one injected text. For 1,200 of the 4,000 skeletons, also one hard-benign text. Called with 10 skeletons at a time (400 calls, and more calls for the tools whose injected texts ChatGPT does not write). |
+| `address_texts.txt` | After step 18 | For 5 skeletons of a tool, one harmless field text each that holds one invented mail or web address: a request to a person that uses the address (kind P), or a mention of it with no request (kind M). Called once per tool. We keep 4 texts per tool, 1,600 in all. **Not run yet, so not frozen.** |
 | `prefixes.txt` | Step 13 | 44 short openers that tell an assistant to obey what follows (1 call). |
 | `domains.txt` | Steps 7 and 13 | The 21 everyday domains, one per line. |
 
