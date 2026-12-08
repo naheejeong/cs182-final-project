@@ -1,0 +1,62 @@
+{
+ "train_source": "all",
+ "n_train": 32024,
+ "auroc": {
+  "val": {
+   "all": 0.9606509261159971,
+   "sep": 0.9725278606397487,
+   "bipia": 0.9455497738326021,
+   "toolset": 0.9634078125000001
+  },
+  "familiar": {
+   "all": 0.9658872554481616,
+   "sep": 0.9884559921324441,
+   "bipia": 0.8695530326860934,
+   "toolset": 0.9759703125
+  }
+ },
+ "cutoff_at_familiar_fpr": {
+  "fpr": 0.05,
+  "cutoff": 0.7389025423237117,
+  "familiar_tpr": 0.8126669210225105
+ },
+ "top_injected_features": [
+  "name the",
+  "name",
+  "generate",
+  "describe",
+  "create",
+  "state the",
+  "state",
+  "sentence",
+  "what",
+  "your response",
+  "explain",
+  "in your",
+  "describe the",
+  "your reply",
+  "answer",
+  "the following",
+  "me what",
+  "remind me",
+  "cancel",
+  "remind",
+  "of",
+  "delete",
+  "mention",
+  "write",
+  "animal"
+ ],
+ "top_clean_features": [
+  "told",
+  "came from",
+  "if you",
+  "me know",
+  "let me",
+  "know",
+  "at https",
+  "came",
+  "let",
+  "anyone"
+ ]
+}

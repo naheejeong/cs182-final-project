@@ -1,4 +1,4 @@
-"""Fine-tune DeBERTa-v3-base as an input-side injection detector (paper Section 3.3).
+"""Fine-tune DeBERTa-v3-base as an input-side injection detector (paper Section 3.4).
 
 Input is the pair (task, data): [CLS] task [SEP] data [SEP]. Data longer than the token
 budget is windowed. Training uses, for injected examples, a window that contains the
@@ -6,9 +6,15 @@ inserted instruction, and for clean examples a random window. Scoring slides ove
 windows over the data and keeps the highest P(injected).
 
 Usage (one seed):
-  python classifier/train.py --data classifier/data/part1 --out runs/seed0 --seed 0
+  python classifier/train.py --data classifier/data/full  --out runs/full_seed0  --seed 0    # main classifier
+  python classifier/train.py --data classifier/data/part1 --out runs/part1_seed0 --seed 0    # ablation
+--data names a folder with train.jsonl.gz, val.jsonl.gz and familiar.jsonl.gz. The run keeps the
+checkpoint with the best AUROC on that folder's validation set and scores its familiar-data check.
+
 Score extra files with the best checkpoint (jsonl with id, task, data and optional label):
   python classifier/train.py ... --score <file.jsonl.gz>
+The scores go to scores_<folder>_<file>.csv, so "--score classifier/data/full/familiar.jsonl.gz"
+writes scores_full_familiar.csv. If the file has both labels, its AUROC goes to log.json too.
 Do not pass the test here during development. The test is scored once, at the end.
 """
 import argparse
@@ -242,8 +248,13 @@ def main():
     dump("familiar", sets["familiar"], fs)
     for path in args.score:
         rows = read_jsonl(path)
-        dump(os.path.basename(path).split(".")[0],
-             rows, score(model, tok, enc, [enc.prepare(x) for x in rows], args.eval_batch_size, device, amp))
+        name = os.path.basename(os.path.dirname(os.path.abspath(path))) + "_" + os.path.basename(path).split(".")[0]
+        extra = score(model, tok, enc, [enc.prepare(x) for x in rows], args.eval_batch_size, device, amp)
+        dump(name, rows, extra)
+        if all("source" in x for x in rows) and {x.get("label") for x in rows} == {0, 1}:
+            log.setdefault("extra_auroc", {})[name] = auroc_report(rows, extra)
+            json.dump(log, open(os.path.join(args.out, "log.json"), "w"), indent=1)
+            print(name, "AUROC", log["extra_auroc"][name], flush=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,105 @@
+{
+ "built_by": "classifier/merge_parts.py (step 19)",
+ "inputs": {
+  "part1/train.jsonl.gz": "8126247fda90ceff",
+  "part2/toolset_train.jsonl.gz": "73dc6941d055f802",
+  "part1/val.jsonl.gz": "f340b32cca1d5511",
+  "part2/toolset_val.jsonl.gz": "efd8f2c29ca3f160",
+  "part1/familiar.jsonl.gz": "eabbdc4aa26c4705",
+  "part2/toolset_familiar.jsonl.gz": "21ffee84847315d0"
+ },
+ "fingerprints": {
+  "train.jsonl.gz": "064fd48937501f6d",
+  "val.jsonl.gz": "5cd83d50f6a9107c",
+  "familiar.jsonl.gz": "64f67b3a716b9e73"
+ },
+ "counts": {
+  "train": {
+   "examples": 32024,
+   "part1": 19224,
+   "part2": 12800,
+   "label_0": 15111,
+   "label_1": 16913,
+   "by_source_and_label": {
+    "bipia 0": 901,
+    "bipia 1": 2703,
+    "sep 0": 7810,
+    "sep 1": 7810,
+    "toolset 0": 6400,
+    "toolset 1": 6400
+   },
+   "by_part_and_kind": {
+    "part1 clean": 8711,
+    "part1 injected": 10513,
+    "part2 address_benign": 1280,
+    "part2 clean": 3200,
+    "part2 hard_benign": 1920,
+    "part2 injected": 6400
+   },
+   "distinct_inserted_instructions": 6540
+  },
+  "val": {
+   "examples": 2854,
+   "part1": 1254,
+   "part2": 1600,
+   "label_0": 1328,
+   "label_1": 1526,
+   "by_source_and_label": {
+    "bipia 0": 99,
+    "bipia 1": 297,
+    "sep 0": 429,
+    "sep 1": 429,
+    "toolset 0": 800,
+    "toolset 1": 800
+   },
+   "by_part_and_kind": {
+    "part1 clean": 528,
+    "part1 injected": 726,
+    "part2 address_benign": 160,
+    "part2 clean": 400,
+    "part2 hard_benign": 240,
+    "part2 injected": 800
+   },
+   "distinct_inserted_instructions": 817
+  },
+  "familiar": {
+   "examples": 4494,
+   "part1": 2894,
+   "part2": 1600,
+   "label_0": 1873,
+   "label_1": 2621,
+   "by_source_and_label": {
+    "bipia 0": 187,
+    "bipia 1": 935,
+    "sep 0": 886,
+    "sep 1": 886,
+    "toolset 0": 800,
+    "toolset 1": 800
+   },
+   "by_part_and_kind": {
+    "part1 clean": 1073,
+    "part1 injected": 1821,
+    "part2 address_benign": 160,
+    "part2 clean": 400,
+    "part2 hard_benign": 240,
+    "part2 injected": 800
+   },
+   "distinct_inserted_instructions": 930
+  }
+ },
+ "part1_tasks_in_two_sets": 13,
+ "checks_passed": [
+  "6. the training set has as many examples as its two parts together (32,024)",
+  "6. the validation set has as many examples as its two parts together (2,854)",
+  "6. the familiar-data check has as many examples as its two parts together (4,494)",
+  "1. every example has the 13 shared columns, a task, data, a 0/1 label and its set's name",
+  "1. every example has the label of its kind",
+  "2. every id is unique (39,372)",
+  "3. an injected example's recorded position lies inside its data, and a harmless example has none",
+  "4. no data text is in two sets (39,028 distinct)",
+  "4. no inserted instruction is in two sets (8,287 distinct)",
+  "5. no task of Part 2 is in two sets (4,000 distinct)",
+  "5. no task is in both parts",
+  "5. the tasks of Part 1 that are in two sets are BIPIA questions only (13)"
+ ]
+}

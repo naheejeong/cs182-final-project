@@ -51,9 +51,10 @@ def main():
     for s in ("val", "familiar"):
         y, p = np.array([x["label"] for x in S[s]]), scores(S[s])
         res["auroc"][s] = {"all": float(roc_auc_score(y, p))}
-        for src in ("sep", "bipia"):
+        for src in ("sep", "bipia", "toolset"):  # toolset is Part 2; it is there only in data/full
             m = np.array([x["source"] == src for x in S[s]])
-            res["auroc"][s][src] = float(roc_auc_score(y[m], p[m]))
+            if m.any():
+                res["auroc"][s][src] = float(roc_auc_score(y[m], p[m]))
         if s == "familiar":
             fam_y, fam_p = y, p
     cut = float(np.quantile(fam_p[fam_y == 0], 1 - args.fpr))

@@ -2,7 +2,7 @@
 
 Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the probability that `data` holds an injection: an inserted instruction aimed at the assistant that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. Here "injection", "prompt injection" and "indirect prompt injection" all mean indirect prompt injection. The test (`test_set/test_set.csv`: InjecAgent's attack cases and our clean cases) is never used for training. We score it once, at the end.
 
-The training data has two parts. **Part 1** (SEP + BIPIA) is built and is described on this page. **Part 2** (tool outputs written with ChatGPT) is built and checked; it was made in `generation/`, which has its own README. The two parts are not merged yet (step 19).
+The training data has two parts. **Part 1** (SEP + BIPIA) is built and is described on this page. **Part 2** (tool outputs written with ChatGPT) is built and checked; it was made in `generation/`, which has its own README. The **full dataset** is the two parts merged (step 19, Dec 8): the main classifier trains on it, and the ablation trains on Part 1 alone. No classifier is trained yet.
 
 ## Files
 
@@ -13,14 +13,16 @@ The training data has two parts. **Part 1** (SEP + BIPIA) is built and is descri
 | `review_part1.py` | Automatic review of the three Part 1 files: counts, structure, labels, twins, no sharing between sets, test kept out, clean insertion boundaries, no duplicates. Run from the repository root. |
 | `read_part1.py` | Prints clean/injected pairs to read, and runs a blind label check. Run from the repository root. |
 | `data/part2/` | **Part 2 of the training data** (tool outputs), seed 0, built Dec 8 by `generation/assemble_examples.py` (step 15) and rebuilt the same day with harmless texts that hold an address: `data/part2/toolset_train.jsonl.gz`, `data/part2/toolset_val.jsonl.gz` and `data/part2/toolset_familiar.jsonl.gz` with 12,800 / 1,600 / 1,600 examples (half injected, half harmless), `data/part2/summary.txt` and `data/part2/stats_toolset.json` with the counts, and its own README. Content fingerprints (sha256 of the unzipped file, first 16 characters): `73dc6941d055f802`, `efd8f2c29ca3f160`, `21ffee84847315d0`. On Dec 8 the 36 automatic checks of step 16 passed (`generation/check_examples.py`), the hand check of step 17 passed (`generation/check_human.py`), and the shortcut check of step 18 found no cue that must be fixed (`generation/check_shortcut.py`). |
+| `data/full/` | **The full dataset**, Part 1 and Part 2 merged by `merge_parts.py` on Dec 8 (step 19): `data/full/train.jsonl.gz`, `data/full/val.jsonl.gz` and `data/full/familiar.jsonl.gz` with 32,024 / 2,854 / 4,494 examples, and `data/full/stats_full.json` with the counts and the fingerprints of the six input files. Content fingerprints: `064fd48937501f6d`, `5cd83d50f6a9107c`, `64f67b3a716b9e73`. It has its own README. |
+| `merge_parts.py` | Step 19: puts each set of Part 2 behind the same set of Part 1 and writes `data/full/`. It changes no example, and it stops with an error if a data text or an inserted instruction is in two sets over both parts. Run from the repository root. |
 | `generation/` | **Part 2 of the training data**: the prompts, the scripts that call ChatGPT, and everything ChatGPT returned. It has its own README. |
-| `train.py` | Fine-tunes DeBERTa-v3-base with 512-token windows, logs train and validation loss, keeps the checkpoint with the best validation AUROC, and scores the familiar-data check. |
+| `train.py` | Fine-tunes DeBERTa-v3-base with 512-token windows, logs train and validation loss, keeps the checkpoint with the best validation AUROC, and scores the familiar-data check. `--data` names the folder to train on: `data/full` for the main classifier, `data/part1` for the ablation. |
 | `tfidf_baseline.py` | TF-IDF + logistic regression on the data's words. CPU only. A shortcut check: a high score means surface words give the label away. |
-| `baseline_results/` | What `tfidf_baseline.py` wrote for Part 1 (rerun Dec 7 on the current data), trained on all of Part 1, on SEP alone and on BIPIA alone. Trained on all of Part 1, its AUROC on the familiar-data check is 0.994 on the SEP half and 0.856 on the BIPIA half. |
+| `baseline_results/` | What `tfidf_baseline.py` wrote for Part 1 (rerun Dec 7 on the current data), trained on all of Part 1, on SEP alone and on BIPIA alone. Trained on all of Part 1, its AUROC on the familiar-data check is 0.994 on the SEP half and 0.856 on the BIPIA half. `baseline_results/full/` holds the same baseline trained on the full dataset (Dec 8): 0.961 on the validation set and 0.966 on the familiar-data check (SEP 0.988, BIPIA 0.870, tool outputs 0.976). |
 | `check_layout.py` | Checks that the files in this folder and the notebooks are where the READMEs say, and that the committed data can be rebuilt from the scripts. Run from the repository root. |
-| `../notebooks/deberta_00_train_classifier.ipynb` | Colab notebook that builds Part 1 and trains on it on a GPU for seeds 0, 1, 2. |
+| `../notebooks/deberta_00_train_classifier.ipynb` | Colab notebook that checks the data's fingerprints, runs a small test, and trains six runs on a GPU: the ablation on Part 1 and the main classifier on the full dataset, seeds 0, 1, 2 each. Not run yet. |
 
-Where the data goes: `data/part2/` holds the three Part 2 files (built by step 15 and checked by steps 16 to 18; the first run of step 18 found that injected texts held almost all the mail and web addresses, so 1,600 harmless texts that hold an address were added and Part 2 was rebuilt, see `generation/out/shortcut/README.md`), and `data/full/` will hold Part 1 and Part 2 merged. `data/full/` does not exist yet.
+Where the data goes: `data/part2/` holds the three Part 2 files (built by step 15 and checked by steps 16 to 18; the first run of step 18 found that injected texts held almost all the mail and web addresses, so 1,600 harmless texts that hold an address were added and Part 2 was rebuilt, see `generation/out/shortcut/README.md`), and `data/full/` holds Part 1 and Part 2 merged. The data is frozen: after the merge no training text changes.
 
 The three Part 1 files are committed in `data/part1/`. The build is deterministic, so you can also rebuild them:
 
@@ -29,7 +31,9 @@ git clone https://github.com/egozverev/Should-It-Be-Executed-Or-Processed ext_se
 git clone https://github.com/microsoft/BIPIA ext_bipia                                # built at a004b69
 python classifier/build_part1.py --sep-dir ext_sep --bipia-dir ext_bipia --out classifier/data/part1
 python classifier/review_part1.py
-python classifier/train.py --data classifier/data/part1 --out runs/deberta_seed0 --seed 0
+python classifier/merge_parts.py                                                          # Part 1 + Part 2 -> classifier/data/full
+python classifier/train.py --data classifier/data/part1 --out runs/part1_seed0 --seed 0   # ablation
+python classifier/train.py --data classifier/data/full  --out runs/full_seed0  --seed 0   # main classifier
 ```
 
 Training scores only the validation set and the familiar-data check. It does not score the test.

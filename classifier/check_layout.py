@@ -441,6 +441,33 @@ check("6p. the result of the second sample counts one answer sheet, and the read
 check("6p. no answer sheet or reader name is in that folder: only the empty template",
       sorted(glob.glob(f"{HA}/answers_*.csv")) == [f"{HA}/answers_template.csv"] and not os.path.exists(f"{HA}/human_check.csv"))
 
+# 6q. Step 19: Part 1 and Part 2 merged into the full dataset
+FULL = "classifier/data/full"
+want3 = {"train": "064fd48937501f6d", "val": "5cd83d50f6a9107c", "familiar": "64f67b3a716b9e73"}
+with tempfile.TemporaryDirectory() as tmp:
+    code, out = run("classifier/merge_parts.py", "--out", tmp)
+    differ = [f for f in [f"{s}.jsonl.gz" for s in want3] + ["stats_full.json"]
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{FULL}/{f}", "rb").read()]
+check("6q. merging again gives the same full dataset, byte for byte, and all checks of the merge pass", not differ and code == 0 and "CHECKS PASSED" in out, differ or out[-300:])
+got3 = {s: hashlib.sha256(gzip.open(f"{FULL}/{s}.jsonl.gz").read()).hexdigest()[:16] for s in want3}
+stats3 = json.load(open(f"{FULL}/stats_full.json", encoding="utf-8"))
+check("6q. the full dataset has the fingerprints stated in classifier/README.md, and it was merged from the Part 1 and Part 2 files that are committed",
+      got3 == want3 and all(v in readme for v in want3.values())
+      and stats3["fingerprints"] == {f"{s}.jsonl.gz": v for s, v in want3.items()}
+      and stats3["inputs"] == {**{f"part1/{s}.jsonl.gz": v for s, v in want.items()}, **{f"part2/toolset_{s}.jsonl.gz": v for s, v in want2.items()}}, got3)
+full = {s: [json.loads(line) for line in gzip.open(f"{FULL}/{s}.jsonl.gz")] for s in want3}
+part1_rows = {s: [json.loads(line) for line in gzip.open(f"classifier/data/part1/{s}.jsonl.gz")] for s in want3}
+SHARED = ("id", "source", "subset", "split", "task", "data", "label", "task_group", "inj_text", "inj_group", "position", "inj_start", "inj_end")
+check("6q. the full dataset has 32,024 / 2,854 / 4,494 examples: each set is Part 1's set followed by Part 2's, with the shared columns unchanged",
+      {s: len(r) for s, r in full.items()} == {"train": 32024, "val": 2854, "familiar": 4494}
+      and all([{c: r[c] for c in SHARED} for r in full[s]] == [{c: r[c] for c in SHARED} for r in part1_rows[s] + part2[s]] for s in want3))
+check("6q. every example of the full dataset names its part and its kind",
+      all(r["part"] == (2 if r["source"] == "toolset" else 1) and r["kind"] in ("clean", "injected", "hard_benign", "address_benign")
+          and (r["kind"] == "injected") == (r["label"] == 1) for rows in full.values() for r in rows))
+baseline_full = json.load(open("classifier/baseline_results/full/tfidf_all.json", encoding="utf-8"))
+check("6q. the word-counting baseline on the full dataset was trained on its 32,024 training examples",
+      baseline_full["n_train"] == 32024 and set(baseline_full["auroc"]["familiar"]) == {"all", "sep", "bipia", "toolset"})
+
 # 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):
@@ -462,10 +489,10 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
 
 # 8. Every file the READMEs name exists
 READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md", f"{F}/README.md", f"{A}/README.md",
-           f"{P2}/README.md", f"{H}/README.md", f"{HA}/README.md", f"{G}/out/shortcut/README.md", f"{AD}/README.md"]
-# Not there yet: the merged sets of step 19. Never there: the readers' answer sheets of step 17, which stay out of the repository.
-NOT_BUILT_YET = ("data/full/", "answers_reader1.csv", "answers_reader2.csv", "human_check.csv")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", P2, H, HA, AD, f"{G}/out/shortcut", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, f"{G}/out/audit", "results"]
+           f"{P2}/README.md", f"{H}/README.md", f"{HA}/README.md", f"{G}/out/shortcut/README.md", f"{AD}/README.md", f"{FULL}/README.md"]
+# Never there: the readers' answer sheets of step 17, which stay out of the repository, and the folders of training runs.
+NOT_BUILT_YET = ("answers_reader1.csv", "answers_reader2.csv", "human_check.csv", "runs/full_seed0", "runs/part1_seed0")
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", "classifier/data", "classifier/baseline_results", FULL, P2, H, HA, AD, f"{G}/out/shortcut", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, f"{G}/out/audit", "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()
