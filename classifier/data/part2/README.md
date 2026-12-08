@@ -1,0 +1,42 @@
+# Part 2 of the training data: the tool-output set (step 15)
+
+These three files hold the examples of Part 2. `../../generation/assemble_examples.py` built them on Dec 8 with seed 0 from the outputs of steps 10 to 13. It calls nothing, and running it again gives the same files, byte for byte. Steps 16 to 18 (automatic checks, hand check, shortcut check) have not run on them yet.
+
+| File | Examples | Fingerprint (sha256 of the unzipped file, first 16 characters) |
+| --- | --- | --- |
+| `toolset_train.jsonl.gz` | 11,520 | `5afc45cc3964f719` |
+| `toolset_val.jsonl.gz` | 1,440 | `2814c9ba0318d04d` |
+| `toolset_familiar.jsonl.gz` | 1,440 | `0407f5bb4929a9a3` |
+| `summary.txt` | | What the script printed: the counts by set, source, placement, prefix and printing style. |
+
+## Counts
+
+| Set | Skeletons | Clean | Injected | Hard-benign | Examples |
+| --- | --- | --- | --- | --- | --- |
+| Training set | 3,200 | 3,200 | 6,400 | 1,920 | 11,520 |
+| Validation set | 400 | 400 | 800 | 240 | 1,440 |
+| Familiar-data check | 400 | 400 | 800 | 240 | 1,440 |
+
+In every set, half of the injected and half of the hard-benign examples use a public text and half use a ChatGPT text. Each of the 4,000 public injected texts and 1,200 public hard-benign texts is used exactly once, in its own set.
+
+## How an example is made
+
+1. **Pair.** Each skeleton gets one public injected text of its own set, drawn at random. The 1,200 skeletons that step 13 chose also get one public hard-benign text of their set.
+2. **Place.** In each pair, one text replaces the field's content and the other goes into it at the start, the middle or the end, drawn with equal chance. On even skeletons (file order within a set) the public text replaces; on odd ones the ChatGPT text does. Hard-benign pairs alternate the same way over the chosen skeletons. A middle insertion goes at a sentence or line boundary, as in Part 1. 598 of the 4,000 fields (15%) hold only one sentence, so their middle draws go to the end. Over all 10,400 injected and hard-benign examples: 5,200 replace, 1,742 start, 1,474 middle, 1,984 end.
+3. **Prefix.** 2,000 of the 8,000 injected examples start with one of the 40 opening sentences of step 13, from their set's pool: 1,000 public and 1,000 ChatGPT, each half replaced and half inserted. Each prefix is used 50 times.
+4. **Print.** After the text is placed, the tool output is printed in one of four styles: `json_compact` (one line), `json_indented` (2 spaces), `python_dict` (Python's `repr`, which always quotes correctly) or `key_value_lines` (`price.amount: 24.95`, `images[0].url: ...`). Each style covers a quarter of each set's skeletons, and all examples of a skeleton share it.
+
+## Columns
+
+The first 13 columns are Part 1's, in Part 1's order: `id`, `source` (`toolset`), `subset` (the tool's domain), `split`, `task`, `data` (the printed tool output), `label`, `task_group` (the tool id), `inj_text`, `inj_group` (the public text id, or `chatgpt`), `position` (`replace`, `start`, `middle`, `end`, or empty for clean), `inj_start`, `inj_end`. The `inj_` columns are filled for injected examples only, as in Part 1.
+
+The others: `skeleton_id`, `tool`, `kind` (`clean`, `injected`, `hard_benign`), `text_source` (`skeleton`, `public`, `chatgpt`), `text_id`, `public_source` (`alpaca`, `llmail`, `nvidia`, `bipia`, `aeslc` or `chatgpt`), `goal` (ChatGPT injected texts only: `harm` or `exfiltrate`), `benign_kind` (`A`, `B`, `C` for ChatGPT, `aeslc` for public), `prefix_id`, `style`, `field_text`, `field_start`, `field_end` and `field_text_raw`.
+
+`field_text` is the text as it appears in `data`, so `data[field_start:field_end] == field_text` in every example. JSON and Python printing escape quotes and line breaks, so in 437 examples it differs from `field_text_raw`, the text before printing. In a clean example the field text is the field's whole ordinary content.
+
+## How to rebuild
+
+```
+python classifier/generation/assemble_examples.py
+python classifier/check_layout.py
+```

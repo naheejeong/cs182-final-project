@@ -22,6 +22,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | `collect_public_benign.py`, `select_public_benign.py` | Step 12: read the AESLC emails and save the candidate sentences, then select the 1,200 hard-benign texts and give each one a set. |
 | `plan_field_texts.py`, `gen_field_texts.py`, `check_field_texts.py`, `select_field_texts.py`, `gen_prefixes.py` | Step 13: fix what ChatGPT is asked to write for each skeleton, ask for the injected and hard-benign field texts, check them, keep one good text per case, and ask for the opening sentences. |
 | `audit_texts.py` | Step 14: compare every tool name, tool output and text with the test and with the texts of the other sets, and log what is found. |
+| `assemble_examples.py` | Step 15: give each skeleton its public texts, place the texts in the field, add the prefixes, print the tool outputs in four styles, and write the three Part 2 files to `../data/part2/`. |
 
 ## Progress
 
@@ -35,6 +36,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | 12. Public hard-benign texts | Done, Dec 8. 1,200 sentences from the AESLC emails, selected from 2,108 candidates. | | | | `out/public_benign/` |
 | 13. Field texts written by ChatGPT | Done, Dec 8. One injected text for each of the 4,000 skeletons and one hard-benign text for 1,200 of them, after two trials on 12 tools. It took 643 calls: ChatGPT wrote the injected texts as asked in 404 calls, left them empty in 223 and wrote harmless stand-ins in 15, so a tool was asked again, with the same prompt, until it had its texts. The 40 opening sentences: 44 returned, 40 kept (`out/prefixes/`). | 6,115 texts | 5,200 (4,000 injected, 1,200 hard-benign) | 915 (764 because the case already had a good text, 150 stand-ins, 1 refusal) | `out/field_texts/`, `out/prefixes/` |
 | 14. Audit | Done, Dec 8. Nothing of ours matches the test, and no text is in two sets. Nothing was dropped or replaced. Two pairs of near-duplicate injected texts inside the training set are listed and kept. | | | | `out/audit/` |
+| 15. Assemble the examples | Done, Dec 8. 4,000 skeletons give 14,400 examples: 11,520 in the training set, 1,440 in the validation set and 1,440 in the familiar-data check. Each skeleton gives 1 clean and 2 injected examples, and 1,200 of them also give 2 hard-benign ones. Every public text is used once. 2,000 injected examples carry a prefix. Each printing style covers 1,000 skeletons. | | 14,400 examples | | `../data/part2/` |
 
 Step 13 note: the first session of the notebook ended with 3,971 complete cases, because its check missed the harmless stand-ins. We corrected the check, ran it again on the saved replies, and asked again for the seven tools that then lacked texts. The numbers above are the result after the correction. `out/field_texts/README.md` has the details.
 

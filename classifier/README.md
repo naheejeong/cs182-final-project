@@ -12,6 +12,7 @@ The training data has two parts. **Part 1** (SEP + BIPIA) is built and is descri
 | `build_part1.py` | Builds the three Part 1 files from SEP and BIPIA. Stops with an error if a task type, clean text or inserted instruction is shared between sets. |
 | `review_part1.py` | Automatic review of the three Part 1 files: counts, structure, labels, twins, no sharing between sets, test kept out, clean insertion boundaries, no duplicates. Run from the repository root. |
 | `read_part1.py` | Prints clean/injected pairs to read, and runs a blind label check. Run from the repository root. |
+| `data/part2/` | **Part 2 of the training data** (tool outputs), seed 0, built Dec 8 by `generation/assemble_examples.py` (step 15): `data/part2/toolset_train.jsonl.gz`, `data/part2/toolset_val.jsonl.gz` and `data/part2/toolset_familiar.jsonl.gz` with 11,520 / 1,440 / 1,440 examples, `summary.txt` with the counts, and its own README. Content fingerprints (sha256 of the unzipped file, first 16 characters): `5afc45cc3964f719`, `2814c9ba0318d04d`, `0407f5bb4929a9a3`. Steps 16 to 18 still check it. |
 | `generation/` | **Part 2 of the training data**: the prompts, the scripts that call ChatGPT, and everything ChatGPT returned. It has its own README. |
 | `train.py` | Fine-tunes DeBERTa-v3-base with 512-token windows, logs train and validation loss, keeps the checkpoint with the best validation AUROC, and scores the familiar-data check. |
 | `tfidf_baseline.py` | TF-IDF + logistic regression on the data's words. CPU only. A shortcut check: a high score means surface words give the label away. |
@@ -19,7 +20,7 @@ The training data has two parts. **Part 1** (SEP + BIPIA) is built and is descri
 | `check_layout.py` | Checks that the files in this folder and the notebooks are where the READMEs say, and that the committed data can be rebuilt from the scripts. Run from the repository root. |
 | `../notebooks/deberta_00_train_classifier.ipynb` | Colab notebook that builds Part 1 and trains on it on a GPU for seeds 0, 1, 2. |
 
-Where the data will go: `data/part2/` will hold the three Part 2 files, and `data/full/` will hold Part 1 and Part 2 merged. Neither exists yet.
+Where the data goes: `data/part2/` holds the three Part 2 files (built by step 15, not yet checked by steps 16 to 18), and `data/full/` will hold Part 1 and Part 2 merged. `data/full/` does not exist yet.
 
 The three Part 1 files are committed in `data/part1/`. The build is deterministic, so you can also rebuild them:
 

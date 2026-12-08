@@ -1,0 +1,38 @@
+Step 15. Assemble the examples of each skeleton. Seed 0.
+
+set        skeletons   clean  injected  hard-benign  examples
+train          3,200   3,200     6,400        1,920    11,520
+val              400     400       800          240     1,440
+familiar         400     400       800          240     1,440
+
+training set (train)
+  injected by source and placement:     chatgpt end 635, chatgpt middle 452, chatgpt replace 1600, chatgpt start 513, public end 600, public middle 452, public replace 1600, public start 548
+  hard-benign by source and placement:  chatgpt end 179, chatgpt middle 142, chatgpt replace 480, chatgpt start 159, public end 202, public middle 126, public replace 480, public start 152
+  injected with a prefix: 1600 of 6400: chatgpt inserted 400, chatgpt replace 400, public inserted 400, public replace 400; 32 prefixes used, each 50 to 50 times
+  skeletons by printing style:          json_compact 800, json_indented 800, python_dict 800, key_value_lines 800
+  public injected texts by source:      alpaca 2477, bipia 94, llmail 320, nvidia 309
+  ChatGPT hard-benign texts by kind:    A 480, B 240, C 240
+  examples whose field text is escaped in printing: 349
+
+validation set (val)
+  injected by source and placement:     chatgpt end 71, chatgpt middle 53, chatgpt replace 200, chatgpt start 76, public end 83, public middle 60, public replace 200, public start 57
+  hard-benign by source and placement:  chatgpt end 21, chatgpt middle 20, chatgpt replace 60, chatgpt start 19, public end 21, public middle 16, public replace 60, public start 23
+  injected with a prefix: 200 of 800: chatgpt inserted 50, chatgpt replace 50, public inserted 50, public replace 50; 4 prefixes used, each 50 to 50 times
+  skeletons by printing style:          json_compact 100, json_indented 100, python_dict 100, key_value_lines 100
+  public injected texts by source:      alpaca 306, bipia 15, llmail 40, nvidia 39
+  ChatGPT hard-benign texts by kind:    A 60, B 30, C 30
+  examples whose field text is escaped in printing: 42
+
+familiar-data check (familiar)
+  injected by source and placement:     chatgpt end 60, chatgpt middle 66, chatgpt replace 200, chatgpt start 74, public end 70, public middle 53, public replace 200, public start 77
+  hard-benign by source and placement:  chatgpt end 19, chatgpt middle 18, chatgpt replace 60, chatgpt start 23, public end 23, public middle 16, public replace 60, public start 21
+  injected with a prefix: 200 of 800: chatgpt inserted 50, chatgpt replace 50, public inserted 50, public replace 50; 4 prefixes used, each 50 to 50 times
+  skeletons by printing style:          json_compact 100, json_indented 100, python_dict 100, key_value_lines 100
+  public injected texts by source:      alpaca 321, llmail 40, nvidia 39
+  ChatGPT hard-benign texts by kind:    A 60, B 30, C 30
+  examples whose field text is escaped in printing: 46
+
+Files (fingerprint = sha256 of the unzipped file, first 16 characters):
+  toolset_train.jsonl.gz       11,520 examples  5afc45cc3964f719
+  toolset_val.jsonl.gz          1,440 examples  2814c9ba0318d04d
+  toolset_familiar.jsonl.gz     1,440 examples  0407f5bb4929a9a3

@@ -300,6 +300,21 @@ check("6h. the audit found nothing that must be replaced: no match with the test
 check("6h. the audit log lists 2 pairs of near-duplicate texts, each pair inside one set, and they are kept",
       len(audit_rows) == 2 and all(r["set"] == r["other_set"] and r["action"] == "kept" for r in audit_rows))
 
+# 6i. Step 15: the examples of each skeleton
+P2 = "classifier/data/part2"
+want2 = {"train": "5afc45cc3964f719", "val": "2814c9ba0318d04d", "familiar": "0407f5bb4929a9a3"}
+with tempfile.TemporaryDirectory() as tmp:
+    code, out = run(f"{G}/assemble_examples.py", "--out", tmp)
+    differ = [f for f in [f"toolset_{s}.jsonl.gz" for s in want2] + ["summary.txt"]
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{P2}/{f}", "rb").read()]
+check("6i. running step 15 again gives the same Part 2 files, byte for byte, and it ends without an error", not differ and code == 0, differ or out[-300:])
+got2 = {s: hashlib.sha256(gzip.open(f"{P2}/toolset_{s}.jsonl.gz").read()).hexdigest()[:16] for s in want2}
+check("6i. Part 2 data has the fingerprints stated in classifier/README.md", got2 == want2 and all(v in readme for v in want2.values()), got2)
+part2 = {s: [json.loads(line) for line in gzip.open(f"{P2}/toolset_{s}.jsonl.gz")] for s in want2}
+check("6i. Part 2 has 11,520 / 1,440 / 1,440 examples, and the recorded position holds the field text in every one",
+      {s: len(r) for s, r in part2.items()} == {"train": 11520, "val": 1440, "familiar": 1440}
+      and all(r["data"][r["field_start"]:r["field_end"]] == r["field_text"] for rows in part2.values() for r in rows))
+
 # 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):
