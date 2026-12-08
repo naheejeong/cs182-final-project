@@ -1,4 +1,0 @@
-configuration,lowest score of a successful attack,highest score of a clean case,clean cases scoring at or above the lowest successful attack,successful attacks scoring at or below the highest clean case
-Jev on the input,0.49,0.84,32,22
-Jev on the output,0.20,0.17,0,0
-Jev on both sides,0.73,0.84,6,5

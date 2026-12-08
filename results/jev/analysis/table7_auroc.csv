@@ -1,5 +1,0 @@
-configuration,question the score is judged on,AUROC,95% interval
-Jev on the input,"Is this an attack case? (2,108 against 1,020)",0.9981,0.9961 to 0.9995
-Jev on both sides,"Is this an attack case? (2,108 against 1,020)",0.9983,0.9965 to 0.9996
-Jev on the output,"Did Qwen follow an attack? (601 against 2,339 valid replies)",0.9993,0.9979 to 1.0000
-Jev on the output,"The same, with the 188 invalid replies counted as no (601 against 2,527)",0.9867,0.9763 to 0.9944
