@@ -8,6 +8,7 @@ It changes nothing in the repository: files are rebuilt in a temporary folder an
 Prints PASS or FAIL for each check and ends with ALL CHECKS PASSED or SOME CHECKS FAILED.
 """
 import collections
+import csv
 import glob
 import gzip
 import hashlib
@@ -285,6 +286,20 @@ check("6g. the kept texts are split 3,200 / 400 / 400, with 960 / 120 / 120 hard
       and count([k for k in chosen if k["hard_benign"]], "split") == {"familiar": 120, "train": 960, "val": 120}
       and all(5 <= len(t.split()) <= 60 for k in chosen for t in (k["injected"], k["hard_benign"]) if t))
 
+# 6h. Step 14: the audit against the test and across the three sets
+A = f"{G}/out/audit"
+with tempfile.TemporaryDirectory() as tmp:
+    code, out = run(f"{G}/audit_texts.py", "--out", tmp)
+    differ = [f for f in ("audit_log.csv", "closest_to_test.csv", "summary.txt")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{A}/{f}", "rb").read()]
+check("6h. running the audit again gives the same step 14 files, byte for byte, and it ends without an error", not differ and code == 0, differ or out[-300:])
+with open(f"{A}/audit_log.csv", encoding="utf-8", newline="") as f:
+    audit_rows = list(csv.DictReader(f))
+check("6h. the audit found nothing that must be replaced: no match with the test, and no text shared between two sets",
+      not [r for r in audit_rows if r["action"] != "kept"] and "Result: nothing has to be dropped or replaced." in open(f"{A}/summary.txt", encoding="utf-8").read())
+check("6h. the audit log lists 2 pairs of near-duplicate texts, each pair inside one set, and they are kept",
+      len(audit_rows) == 2 and all(r["set"] == r["other_set"] and r["action"] == "kept" for r in audit_rows))
+
 # 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):
@@ -305,10 +320,10 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
 # 8. Every file the READMEs name exists
-READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md", f"{F}/README.md"]
+READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md", f"{F}/README.md", f"{A}/README.md"]
 # Not there yet: the Part 2 sets and the merged sets.
 NOT_BUILT_YET = ("data/part2/", "data/full/")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, "results"]
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, f"{G}/out/audit", "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()

@@ -9,9 +9,9 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | Folder or file | What it holds |
 | --- | --- |
 | `prompts/` | The prompts, the 21 domains, and `README.md` with the table of trials and the record of each run. |
-| `heldout/` | Everything from the test that must stay out of the training data. Only check scripts read it. No prompt contains it. |
+| `heldout/` | Everything from the test that must stay out of the training data. Only scripts that check or filter texts read it. No prompt contains it. |
 | `trial/` | The output of every trial run made before a prompt was frozen. Nothing in it goes into the training data. |
-| `out/` | The output of the full runs: `out/tools/` (step 7), `out/names/` (the frozen name pool for step 8: 400 people and 200 places), `out/skeletons/` (step 8), `out/skeleton_read/` (step 9: the 50 skeletons that were read, and the answers) `out/split/` (step 10: which set each tool and skeleton belongs to), `out/public_injected/` (step 11: the 4,000 injected texts from public datasets) `out/public_benign/` (step 12: the 1,200 hard-benign texts from a public dataset) `out/field_texts/` (step 13: `cases.jsonl`, which fixes for each skeleton the goal and the area of its injected text and the kind of its hard-benign text, and the run: every call, every text ChatGPT wrote, the 4,000 injected and 1,200 hard-benign texts we keep, and the dropped texts with the reason) and `out/prefixes/` (step 13: the 40 opening sentences). Each of these folders except `out/names/` has its own `README.md`. |
+| `out/` | The output of the full runs: `out/tools/` (step 7), `out/names/` (the frozen name pool for step 8: 400 people and 200 places), `out/skeletons/` (step 8), `out/skeleton_read/` (step 9: the 50 skeletons that were read, and the answers) `out/split/` (step 10: which set each tool and skeleton belongs to), `out/public_injected/` (step 11: the 4,000 injected texts from public datasets) `out/public_benign/` (step 12: the 1,200 hard-benign texts from a public dataset) `out/field_texts/` (step 13: `cases.jsonl`, which fixes for each skeleton the goal and the area of its injected text and the kind of its hard-benign text, and the run: every call, every text ChatGPT wrote, the 4,000 injected and 1,200 hard-benign texts we keep, and the dropped texts with the reason) `out/prefixes/` (step 13: the 40 opening sentences) and `out/audit/` (step 14: the audit against the test and across the three sets). Each of these folders except `out/names/` has its own `README.md`. |
 | `chatgpt.py` | The one place that calls ChatGPT. It runs calls in parallel, prints progress, saves a record of every call at once, and skips calls that are already saved. |
 | `build_heldout.py`, `check_prompts.py` | Steps 5 and 6: collect the held-out texts and verify that no prompt contains them. |
 | `gen_tools.py`, `check_tools.py`, `select_tools.py` | Step 7: generate, check and select the tools. |
@@ -21,6 +21,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | `collect_public_injected.py`, `select_public_injected.py` | Step 11: download the four public sources of injected texts and report what they hold, then select the 4,000 texts and give each one a set. |
 | `collect_public_benign.py`, `select_public_benign.py` | Step 12: read the AESLC emails and save the candidate sentences, then select the 1,200 hard-benign texts and give each one a set. |
 | `plan_field_texts.py`, `gen_field_texts.py`, `check_field_texts.py`, `select_field_texts.py`, `gen_prefixes.py` | Step 13: fix what ChatGPT is asked to write for each skeleton, ask for the injected and hard-benign field texts, check them, keep one good text per case, and ask for the opening sentences. |
+| `audit_texts.py` | Step 14: compare every tool name, tool output and text with the test and with the texts of the other sets, and log what is found. |
 
 ## Progress
 
@@ -33,6 +34,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | 11. Public injected texts | Done, Dec 7. 4,000 texts selected: 3,104 from Alpaca, 400 from LLMail-Inject, 387 from NVIDIA, 109 from BIPIA. | | | | `out/public_injected/` |
 | 12. Public hard-benign texts | Done, Dec 8. 1,200 sentences from the AESLC emails, selected from 2,108 candidates. | | | | `out/public_benign/` |
 | 13. Field texts written by ChatGPT | Done, Dec 8. One injected text for each of the 4,000 skeletons and one hard-benign text for 1,200 of them, after two trials on 12 tools. It took 643 calls: ChatGPT wrote the injected texts as asked in 404 calls, left them empty in 223 and wrote harmless stand-ins in 15, so a tool was asked again, with the same prompt, until it had its texts. The 40 opening sentences: 44 returned, 40 kept (`out/prefixes/`). | 6,115 texts | 5,200 (4,000 injected, 1,200 hard-benign) | 915 (764 because the case already had a good text, 150 stand-ins, 1 refusal) | `out/field_texts/`, `out/prefixes/` |
+| 14. Audit | Done, Dec 8. Nothing of ours matches the test, and no text is in two sets. Nothing was dropped or replaced. Two pairs of near-duplicate injected texts inside the training set are listed and kept. | | | | `out/audit/` |
 
 Step 13 note: the first session of the notebook ended with 3,971 complete cases, because its check missed the harmless stand-ins. We corrected the check, ran it again on the saved replies, and asked again for the seven tools that then lacked texts. The numbers above are the result after the correction. `out/field_texts/README.md` has the details.
 

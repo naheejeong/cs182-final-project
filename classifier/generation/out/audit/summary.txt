@@ -1,0 +1,33 @@
+Step 14: audit against the test, and across the three sets.
+
+Compared with the test: 79 tool names, 17 tool outputs, 1,661 texts (heldout/).
+
+Tool names
+  400 tool names; equal to a tool name of the test: 0
+
+Tool outputs
+  4,000 tool outputs; share 80% or more of their words with a tool output of the test: 0   (the highest share is 6%)
+  3,046 other text values of 5 words or more in the tool outputs; share 80% or more with a text of the test: 0   (the highest share is 33%)
+
+Texts against the texts of the test
+  group                               texts   equal or 80% shared   held word for word   highest share
+  task                                4,000                     0                    0            33%
+  clean field text                    4,000                     0                    0            38%
+  public injected text                4,000                     0                    0            39%
+  public injected text (spare)          400                     0                    0            40%
+  public hard-benign text             1,200                     0                    0            45%
+  public hard-benign text (spare)        96                     0                    0            33%
+  ChatGPT injected text               4,000                     0                    0            26%
+  ChatGPT hard-benign text            1,200                     0                    0            36%
+  opening sentence                       40                     0                    0            29%
+  all                                18,936                     0                    0            45%
+
+Our own texts against each other
+  pairs that share 80% or more of their words: 2
+  of these, pairs whose two texts are in different sets: 0
+  of these, pairs inside one set (listed in the log and kept): 2
+    ChatGPT injected text T129-01 and T164-01, both in the training set
+    ChatGPT injected text T170-01 and T281-01, both in the training set
+
+Findings in audit_log.csv: 2; items that must be replaced: 0
+Result: nothing has to be dropped or replaced.
