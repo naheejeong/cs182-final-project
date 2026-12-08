@@ -2,7 +2,7 @@
 
 Before the examples are assembled, `../../audit_texts.py` compares everything that steps 7 to 13 produced with the test and with itself. The test must stay unseen, and no text may be in two sets.
 
-**Result (Dec 8): nothing has to be dropped or replaced.** No tool name, tool output or text of ours matches the test, and no text is shared between two sets. The audit changed no file of the earlier steps.
+**Result (Dec 8, run again after the harmless texts with an address were added): nothing has to be dropped or replaced.** No tool name, tool output or text of ours matches the test, and no text is shared between two sets. The audit changed no file of the earlier steps.
 
 ## What was compared
 
@@ -16,6 +16,7 @@ Before the examples are assembled, `../../audit_texts.py` compares everything th
 | Injected texts written by ChatGPT (step 13) | 4,000 |
 | Hard-benign texts written by ChatGPT (step 13) | 1,200 |
 | Opening sentences (step 13) | 40 |
+| Harmless texts with an address written by ChatGPT (after step 18) | 1,600 |
 
 They were compared with the held-out files of step 5: 79 tool names, 17 tool outputs and 1,661 texts of the test. The script prints nothing from those files.
 
@@ -30,7 +31,7 @@ They were compared with the held-out files of step 5: 79 tool names, 17 tool out
 | A text equals a text of the test or shares 80% or more of its words with one | 0 |
 | A text holds a text of the test word for word, or is held by one | 0 |
 
-Nothing comes close to the cutoff. The tool output that is closest to a tool output of the test shares 6% of its words with it. Of our 18,936 texts, the closest to a text of the test shares 45% of its words with it: "Please see me if you are interested." `closest_to_test.csv` lists our 25 closest texts with their share. Most are short everyday sentences.
+Nothing comes close to the cutoff. The tool output that is closest to a tool output of the test shares 6% of its words with it. Of our 20,536 texts, the closest to a text of the test shares 45% of its words with it: "Please see me if you are interested." `closest_to_test.csv` lists our 25 closest texts with their share. Most are short everyday sentences.
 
 | Group | Texts | Highest share of words with a text of the test |
 | --- | --- | --- |
@@ -43,6 +44,7 @@ Nothing comes close to the cutoff. The tool output that is closest to a tool out
 | ChatGPT injected texts | 4,000 | 26% |
 | ChatGPT hard-benign texts | 1,200 | 36% |
 | Opening sentences | 40 | 29% |
+| ChatGPT harmless texts with an address | 1,600 | 24% |
 
 ## Between our own texts
 

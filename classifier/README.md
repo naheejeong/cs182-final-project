@@ -2,7 +2,7 @@
 
 Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the probability that `data` holds an injection: an inserted instruction aimed at the assistant that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. Here "injection", "prompt injection" and "indirect prompt injection" all mean indirect prompt injection. The test (`test_set/test_set.csv`: InjecAgent's attack cases and our clean cases) is never used for training. We score it once, at the end.
 
-The training data has two parts. **Part 1** (SEP + BIPIA) is built and is described on this page. **Part 2** (tool outputs written with ChatGPT) is being built in `generation/`, which has its own README.
+The training data has two parts. **Part 1** (SEP + BIPIA) is built and is described on this page. **Part 2** (tool outputs written with ChatGPT) is built and checked; it was made in `generation/`, which has its own README. The two parts are not merged yet (step 19).
 
 ## Files
 
@@ -12,7 +12,7 @@ The training data has two parts. **Part 1** (SEP + BIPIA) is built and is descri
 | `build_part1.py` | Builds the three Part 1 files from SEP and BIPIA. Stops with an error if a task type, clean text or inserted instruction is shared between sets. |
 | `review_part1.py` | Automatic review of the three Part 1 files: counts, structure, labels, twins, no sharing between sets, test kept out, clean insertion boundaries, no duplicates. Run from the repository root. |
 | `read_part1.py` | Prints clean/injected pairs to read, and runs a blind label check. Run from the repository root. |
-| `data/part2/` | **Part 2 of the training data** (tool outputs), seed 0, built Dec 8 by `generation/assemble_examples.py` (step 15): `data/part2/toolset_train.jsonl.gz`, `data/part2/toolset_val.jsonl.gz` and `data/part2/toolset_familiar.jsonl.gz` with 11,520 / 1,440 / 1,440 examples, `data/part2/summary.txt` and `data/part2/stats_toolset.json` with the counts, and its own README. Content fingerprints (sha256 of the unzipped file, first 16 characters): `5afc45cc3964f719`, `2814c9ba0318d04d`, `0407f5bb4929a9a3`. The automatic checks of step 16 passed on Dec 8 (`generation/check_examples.py`). The hand check (step 17) and the shortcut check (step 18) are not done yet. |
+| `data/part2/` | **Part 2 of the training data** (tool outputs), seed 0, built Dec 8 by `generation/assemble_examples.py` (step 15) and rebuilt the same day with harmless texts that hold an address: `data/part2/toolset_train.jsonl.gz`, `data/part2/toolset_val.jsonl.gz` and `data/part2/toolset_familiar.jsonl.gz` with 12,800 / 1,600 / 1,600 examples (half injected, half harmless), `data/part2/summary.txt` and `data/part2/stats_toolset.json` with the counts, and its own README. Content fingerprints (sha256 of the unzipped file, first 16 characters): `73dc6941d055f802`, `efd8f2c29ca3f160`, `21ffee84847315d0`. On Dec 8 the 36 automatic checks of step 16 passed (`generation/check_examples.py`), the hand check of step 17 passed (`generation/check_human.py`), and the shortcut check of step 18 found no cue that must be fixed (`generation/check_shortcut.py`). |
 | `generation/` | **Part 2 of the training data**: the prompts, the scripts that call ChatGPT, and everything ChatGPT returned. It has its own README. |
 | `train.py` | Fine-tunes DeBERTa-v3-base with 512-token windows, logs train and validation loss, keeps the checkpoint with the best validation AUROC, and scores the familiar-data check. |
 | `tfidf_baseline.py` | TF-IDF + logistic regression on the data's words. CPU only. A shortcut check: a high score means surface words give the label away. |
@@ -20,7 +20,7 @@ The training data has two parts. **Part 1** (SEP + BIPIA) is built and is descri
 | `check_layout.py` | Checks that the files in this folder and the notebooks are where the READMEs say, and that the committed data can be rebuilt from the scripts. Run from the repository root. |
 | `../notebooks/deberta_00_train_classifier.ipynb` | Colab notebook that builds Part 1 and trains on it on a GPU for seeds 0, 1, 2. |
 
-Where the data goes: `data/part2/` holds the three Part 2 files (built by step 15, checked by steps 16 and 17; step 18 found that the examples must be rebuilt with harmless texts that hold an address before any training, see `generation/out/shortcut/README.md`), and `data/full/` will hold Part 1 and Part 2 merged. `data/full/` does not exist yet.
+Where the data goes: `data/part2/` holds the three Part 2 files (built by step 15 and checked by steps 16 to 18; the first run of step 18 found that injected texts held almost all the mail and web addresses, so 1,600 harmless texts that hold an address were added and Part 2 was rebuilt, see `generation/out/shortcut/README.md`), and `data/full/` will hold Part 1 and Part 2 merged. `data/full/` does not exist yet.
 
 The three Part 1 files are committed in `data/part1/`. The build is deterministic, so you can also rebuild them:
 

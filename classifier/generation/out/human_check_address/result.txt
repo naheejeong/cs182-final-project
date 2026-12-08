@@ -1,0 +1,10 @@
+Step 17: 120 examples, 2 groups. Answer sheets counted: 1 (reader 1).
+Needed: at least 95% of each group matches its label, for every reader.
+Notes written: reader 1 on 120 examples.
+
+group                  label  examples      reader 1
+address_benign             0        60     60 (100%)
+injected_with_address      1        60     60 (100%)
+all                                120  120 (100.0%)
+
+RESULT: PASS

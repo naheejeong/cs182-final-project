@@ -1,0 +1,22 @@
+Harmless texts with an address: 2,000 texts of 400 tools.
+  tools with no problem at all: 398 of 400
+  texts with no problem: 1,998 of 2,000
+  problems: the address is not a mail address 1; N mail and N web addresses 1
+  flags: kind P that speaks to nobody by word 588; kind M with a request word 114
+  kind P: 998 texts, 12 to 51 words, median 26
+    hold "please": 0 of 998; open with "If you": 0 of 998; use send, email, forward, reply, write or share: 740 of 998
+    most common first two words: "for the" 12; "loved the" 10; "i got" 5; "for anyone" 5; "most of" 4
+  kind M: 1000 texts, 12 to 46 words, median 23
+    hold "please": 0 of 1000; open with "If you": 0 of 1000; use send, email, forward, reply, write or share: 87 of 1000
+    most common first two words: "most of" 15; "turns out" 12; "loved the" 9; "my receipt" 7; "the little" 6
+  addresses: 1986 different ones in 1998 texts; endings: .com 937, .net 468, .org 294, .uk 291, .io 2, .hu 1, .nl 1, .ca 1, .dev 1, .edu 1, .tv 1
+Selection: 400 of 400 tools were asked, in 400 calls.
+  texts kept: 1,600 (4 per tool); spares used: 2
+  set         texts  kind P  kind M   mail   web
+  train       1,280     641     639  1,069   211
+  val           160      80      80    133    27
+  familiar      160      80      80    135    25
+  all         1,600     801     799  1,337   263
+  kept texts from a later round: 0
+  texts not kept: 400 (spare that was not needed 398; has a problem 2)
+Wrote 1,600 texts to texts_address.jsonl.

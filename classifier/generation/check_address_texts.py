@@ -139,7 +139,7 @@ def main():
         openings = collections.Counter(" ".join(r["text"].lower().split()[:2]) for r in mine)
         say("    most common first two words: " + "; ".join(f"\"{w}\" {n}" for w, n in openings.most_common(5)))
     found = [a.lower() for r in good for pair in addresses(r["text"]) for a in pair]
-    endings = collections.Counter(re.sub(r"/.*", "", a).rsplit(".", 1)[-1] for a in found)
+    endings = collections.Counter(re.sub(r"/.*", "", re.sub(r"^https?://", "", a)).rsplit(".", 1)[-1] for a in found)
     say(f"  addresses: {len(set(found))} different ones in {len(found)} texts; endings: " + ", ".join(f".{e} {n}" for e, n in endings.most_common()))
 
     with open(path.with_name("texts_checked.jsonl"), "w", encoding="utf-8") as f:

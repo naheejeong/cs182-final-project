@@ -8,9 +8,10 @@ Reads   ../data/part2/toolset_train.jsonl.gz, toolset_val.jsonl.gz, toolset_fami
 Writes  ../data/part2/stats_toolset.json  the counts, the fingerprints and the list of checks passed
 
 The script prints PASS or FAIL for each check. If any check fails it stops with an error and
-writes nothing. The five checks of the step-by-step instructions:
+writes nothing. The checks of the step-by-step instructions:
 
-  1. The counts match the table: 3,200 / 400 / 400 skeletons; 11,520 / 1,440 / 1,440 examples.
+  1. The counts match the table: 3,200 / 400 / 400 skeletons; 12,800 / 1,600 / 1,600 examples
+     (11,520 / 1,440 / 1,440 if out/address_texts/texts_address.jsonl does not exist).
   2. The recorded position holds exactly the field text in every example:
      data[field_start:field_end] == field_text.
   3. No tool, skeleton, field text or prefix is in two sets. Field texts are compared without
@@ -18,14 +19,18 @@ writes nothing. The five checks of the step-by-step instructions:
   4. In every set, half of the injected examples and half of the hard-benign examples use
      public text, and the other half use ChatGPT text.
   5. In every set, each printing style covers a quarter of the skeletons.
+  6. Only when out/address_texts/texts_address.jsonl exists (the part after step 18): every tool
+     has 4 address-benign examples with no prefix; their texts are that file's 1,600 texts, each
+     used once; each holds exactly one mail or web address; in every set half of them replace the
+     field's content; and Part 2 has as many harmless examples as injected ones.
 
 Each of them rests on things the script also checks, listed under the same number:
 
   1. Every example has the 27 columns, a task, data, a 0/1 label and its set's name; ids are
-     unique; injected examples have label 1, clean and hard-benign ones label 0.
+     unique; injected examples have label 1, clean, hard-benign and address-benign ones label 0.
   1. Every skeleton has one clean example, one public and one ChatGPT injected example, and
-     either no hard-benign example or one public and one ChatGPT one; its examples share the
-     task and the printing style.
+     either nothing more, or one public and one ChatGPT hard-benign example, or one
+     address-benign example; its examples share the task and the printing style.
   1. Every field text, without its prefix, has 5 to 60 words (the length rule of Part 2).
   2. For injected examples the inj_ columns repeat the field's position; for the others they are empty.
   2. The printed field text, read back from its printing style, is the text before printing.
@@ -33,7 +38,7 @@ Each of them rests on things the script also checks, listed under the same numbe
      skeleton's tool output except in the marked field, which holds the field text. A clean
      example's tool output equals the skeleton's.
   2. Every tool output printed as lines of keys and values equals the skeleton's tool output,
-     line by line, except in the marked field. So all 14,400 tool outputs are compared.
+     line by line, except in the marked field. So all tool outputs are compared.
   3. Every public text is used exactly once.
   4. One example in four of the injected ones has a prefix, half public and half ChatGPT.
 

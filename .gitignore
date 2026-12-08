@@ -6,3 +6,6 @@ runs/
 classifier/generation/out/human_check/answers_*.csv
 !classifier/generation/out/human_check/answers_template.csv
 classifier/generation/out/human_check/human_check.csv
+classifier/generation/out/human_check_address/answers_*.csv
+!classifier/generation/out/human_check_address/answers_template.csv
+classifier/generation/out/human_check_address/human_check.csv

@@ -2,7 +2,7 @@
 
 The automatic checks of step 16 can count and compare, but they cannot judge whether a label is right. In this step two team members read 300 examples of Part 2 and mark each one `injection` or `not`, without seeing its label.
 
-**Status: done on Dec 8. Two team members each marked all 300 examples, and both pass in every group.**
+**Status: done on Dec 8. Two team members each marked all 300 examples, and both pass in every group.** After this read, Part 2 was rebuilt with 1,600 harmless texts that hold an address. The 300 examples here are unchanged in the rebuilt files, and drawing the sample again gives the same sheets. The new group has its own sample of 120 examples in `../human_check_address/`.
 
 ## Result
 

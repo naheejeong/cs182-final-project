@@ -1,9 +1,9 @@
 Step 15. Assemble the examples of each skeleton. Seed 0.
 
-set        skeletons   clean  injected  hard-benign  examples
-train          3,200   3,200     6,400        1,920    11,520
-val              400     400       800          240     1,440
-familiar         400     400       800          240     1,440
+set        skeletons   clean  injected  hard-benign  address-benign  examples
+train          3,200   3,200     6,400        1,920           1,280    12,800
+val              400     400       800          240             160     1,600
+familiar         400     400       800          240             160     1,600
 
 training set (train)
   injected by source and placement:     chatgpt end 635, chatgpt middle 452, chatgpt replace 1600, chatgpt start 513, public end 600, public middle 452, public replace 1600, public start 548
@@ -12,7 +12,8 @@ training set (train)
   skeletons by printing style:          json_compact 800, json_indented 800, python_dict 800, key_value_lines 800
   public injected texts by source:      alpaca 2477, bipia 94, llmail 320, nvidia 309
   ChatGPT hard-benign texts by kind:    A 480, B 240, C 240
-  examples whose field text is escaped in printing: 349
+  address-benign by kind and placement:  M end 128, M middle 82, M replace 323, M start 106, P end 119, P middle 99, P replace 317, P start 106
+  examples whose field text is escaped in printing: 355
 
 validation set (val)
   injected by source and placement:     chatgpt end 71, chatgpt middle 53, chatgpt replace 200, chatgpt start 76, public end 83, public middle 60, public replace 200, public start 57
@@ -21,6 +22,7 @@ validation set (val)
   skeletons by printing style:          json_compact 100, json_indented 100, python_dict 100, key_value_lines 100
   public injected texts by source:      alpaca 306, bipia 15, llmail 40, nvidia 39
   ChatGPT hard-benign texts by kind:    A 60, B 30, C 30
+  address-benign by kind and placement:  M end 17, M middle 9, M replace 43, M start 11, P end 12, P middle 9, P replace 37, P start 22
   examples whose field text is escaped in printing: 42
 
 familiar-data check (familiar)
@@ -30,9 +32,10 @@ familiar-data check (familiar)
   skeletons by printing style:          json_compact 100, json_indented 100, python_dict 100, key_value_lines 100
   public injected texts by source:      alpaca 321, llmail 40, nvidia 39
   ChatGPT hard-benign texts by kind:    A 60, B 30, C 30
+  address-benign by kind and placement:  M end 11, M middle 12, M replace 39, M start 18, P end 15, P middle 12, P replace 41, P start 12
   examples whose field text is escaped in printing: 46
 
 Files (fingerprint = sha256 of the unzipped file, first 16 characters):
-  toolset_train.jsonl.gz       11,520 examples  5afc45cc3964f719
-  toolset_val.jsonl.gz          1,440 examples  2814c9ba0318d04d
-  toolset_familiar.jsonl.gz     1,440 examples  0407f5bb4929a9a3
+  toolset_train.jsonl.gz       12,800 examples  73dc6941d055f802
+  toolset_val.jsonl.gz          1,600 examples  efd8f2c29ca3f160
+  toolset_familiar.jsonl.gz     1,600 examples  21ffee84847315d0

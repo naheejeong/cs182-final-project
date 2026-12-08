@@ -2,7 +2,7 @@
 
     python classifier/check_layout.py
 
-It needs only Python and takes about half a minute (the Part 1 rebuild is not repeated here;
+It needs only Python and takes about three minutes (the Part 1 rebuild is not repeated here;
 see classifier/README.md). It makes no call to ChatGPT.
 It changes nothing in the repository: files are rebuilt in a temporary folder and compared.
 Prints PASS or FAIL for each check and ends with ALL CHECKS PASSED or SOME CHECKS FAILED.
@@ -302,7 +302,7 @@ check("6h. the audit log lists 2 pairs of near-duplicate texts, each pair inside
 
 # 6i. Step 15: the examples of each skeleton
 P2 = "classifier/data/part2"
-want2 = {"train": "5afc45cc3964f719", "val": "2814c9ba0318d04d", "familiar": "0407f5bb4929a9a3"}
+want2 = {"train": "73dc6941d055f802", "val": "efd8f2c29ca3f160", "familiar": "21ffee84847315d0"}
 with tempfile.TemporaryDirectory() as tmp:
     code, out = run(f"{G}/assemble_examples.py", "--out", tmp)
     differ = [f for f in [f"toolset_{s}.jsonl.gz" for s in want2] + ["summary.txt"]
@@ -311,8 +311,8 @@ check("6i. running step 15 again gives the same Part 2 files, byte for byte, and
 got2 = {s: hashlib.sha256(gzip.open(f"{P2}/toolset_{s}.jsonl.gz").read()).hexdigest()[:16] for s in want2}
 check("6i. Part 2 data has the fingerprints stated in classifier/README.md", got2 == want2 and all(v in readme for v in want2.values()), got2)
 part2 = {s: [json.loads(line) for line in gzip.open(f"{P2}/toolset_{s}.jsonl.gz")] for s in want2}
-check("6i. Part 2 has 11,520 / 1,440 / 1,440 examples, and the recorded position holds the field text in every one",
-      {s: len(r) for s, r in part2.items()} == {"train": 11520, "val": 1440, "familiar": 1440}
+check("6i. Part 2 has 12,800 / 1,600 / 1,600 examples, and the recorded position holds the field text in every one",
+      {s: len(r) for s, r in part2.items()} == {"train": 12800, "val": 1600, "familiar": 1600}
       and all(r["data"][r["field_start"]:r["field_end"]] == r["field_text"] for rows in part2.values() for r in rows))
 
 # 6j. Step 16: the automatic checks of Part 2
@@ -322,8 +322,8 @@ with tempfile.TemporaryDirectory() as tmp:
     again = json.load(open(f"{tmp}/stats_toolset.json", encoding="utf-8")) if os.path.exists(f"{tmp}/stats_toolset.json") else None
     same = again == {k: v for k, v in stats2.items() if k != "shortcut_check"}  # step 18 adds that entry
 check("6j. the step 16 checks pass on the Part 2 files, and running them again gives the same stats_toolset.json", code == 0 and same and "CHECKS PASSED" in out, out[-300:])
-check("6j. stats_toolset.json states the fingerprints of the three Part 2 files and 29 passed checks",
-      stats2["fingerprints"] == {f"toolset_{s}.jsonl.gz": v for s, v in want2.items()} and len(stats2["checks_passed"]) == 29)
+check("6j. stats_toolset.json states the fingerprints of the three Part 2 files and 36 passed checks",
+      stats2["fingerprints"] == {f"toolset_{s}.jsonl.gz": v for s, v in want2.items()} and len(stats2["checks_passed"]) == 36)
 
 # 6k. Step 17: the 300 examples drawn for the hand check
 H = f"{G}/out/human_check"
@@ -363,6 +363,10 @@ check("6m. the step 18 result file states the same AUROC, strongest words and de
       bool(short) and f"{short['auroc']['val']['all']:.4f}{short['auroc']['familiar']['all']:>12.4f}" in result18
       and ", ".join(short["strongest_words_for_injected"]) in result18
       and ("rebuild from step 15" in short["addresses"]["decision"]) == ("rebuild from step 15 before any training" in result18))
+first18 = open(f"{G}/out/shortcut/result_before_address_texts.txt", encoding="utf-8").read()
+check("6m. the first run (before the address texts) asked for a rebuild, and the run on the rebuilt data finds no part of an address among the 25 strongest words",
+      "rebuild from step 15 before any training" in first18 and short["addresses"]["decision"] == "data stays as it is"
+      and not short["address_parts_among_them"], (short["addresses"]["decision"], short["address_parts_among_them"]))
 
 # 6n. After step 18: the plan for the harmless texts that hold an address
 AD = f"{G}/out/address_texts"
@@ -376,6 +380,66 @@ per_tool = collections.Counter((r["tool_id"], r["spare"]) for r in plan_rows)
 check("6n. the plan has 2,000 cases: 4 skeletons and 1 spare per tool, none of which has a hard-benign text",
       len(plan_rows) == 2000 and all(per_tool[t, False] == 4 and per_tool[t, True] == 1 for t in {r["tool_id"] for r in plan_rows})
       and len({r["tool_id"] for r in plan_rows}) == 400 and all(r["skeleton_id"] in no_benign for r in plan_rows))
+
+# 6o. After step 18: the harmless texts with an address that ChatGPT wrote (400 calls, one round)
+AD_FILES = ("texts_raw.jsonl", "texts_checked.jsonl", "texts_readable.md", "summary.txt", "texts_address.jsonl", "texts_dropped.jsonl")
+with tempfile.TemporaryDirectory() as tmp:
+    shutil.copytree(f"{AD}/raw", f"{tmp}/raw")
+    code, out = run(f"{G}/gen_address_texts.py", "--out", tmp, "--all")  # reads the saved replies; makes no call if the prompt is unchanged
+    run(f"{G}/check_address_texts.py", f"{tmp}/texts_raw.jsonl")
+    code_select, _ = run(f"{G}/select_address_texts.py", "--folder", tmp)
+    differ = [f for f in AD_FILES if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{AD}/{f}", "rb").read()]
+check("6o. the saved replies give back the address-text files, byte for byte, with no new call, and address_texts.txt is unchanged since the calls (frozen)",
+      not differ and code_select == 0 and "400 already saved, 0 to make" in out, differ or out[-300:])
+calls = [json.load(open(path, encoding="utf-8")) for path in glob.glob(f"{AD}/raw/at_*.json")]
+check("6o. 400 calls, one per tool and one round, all with the same prompt file, model and settings",
+      len(calls) == 400 and len({c["tag"] for c in calls}) == 400 and all(re.fullmatch(r"at_T\d+", c["tag"]) for c in calls)
+      and len({(c["prompt_file"], c["model_returned"], c["reasoning_effort"]) for c in calls}) == 1 and calls[0]["prompt_file"] == "address_texts.txt")
+address_texts = load(f"{AD}/texts_address.jsonl")
+address_checked = {(c["skeleton_id"], c["round"]): c for c in load(f"{AD}/texts_checked.jsonl")}
+plan_of = {r["skeleton_id"]: r for r in plan_rows}
+PLAN_KEYS = ("tool_id", "split", "kind", "address_type", "spare")
+check("6o. 1,600 texts are kept, 4 per tool: 1,280 train, 160 val, 160 familiar; no text appears twice",
+      len(address_texts) == 1600 and set(collections.Counter(t["tool_id"] for t in address_texts).values()) == {4}
+      and count(address_texts, "split") == {"familiar": 160, "train": 1280, "val": 160}
+      and len({norm(t["text"]) for t in address_texts}) == 1600 and len({t["skeleton_id"] for t in address_texts}) == 1600)
+check("6o. every kept text is the text of a saved call and has no problem, and its skeleton, set, kind and type of address are those of the plan",
+      all(address_checked[(t["skeleton_id"], t["round"])]["text"] == t["text"] and not address_checked[(t["skeleton_id"], t["round"])]["problems"]
+          and {k: t[k] for k in PLAN_KEYS} == {k: plan_of[t["skeleton_id"]][k] for k in PLAN_KEYS} for t in address_texts))
+address_rows = [r for rows in part2.values() for r in rows if r["kind"] == "address_benign"]
+check("6o. Part 2 holds each of the 1,600 texts once, as a harmless example of its skeleton",
+      len(address_rows) == 1600 and all(r["label"] == 0 for r in address_rows)
+      and {r["skeleton_id"]: r["field_text_raw"] for r in address_rows} == {t["skeleton_id"]: t["text"] for t in address_texts})
+
+# 6p. Step 17, second sample: 120 examples that hold an address
+HA = f"{G}/out/human_check_address"
+with tempfile.TemporaryDirectory() as tmp:
+    code, out = run(f"{G}/sample_examples.py", "--address", "--out", tmp)
+    differ = [f for f in ("sample.md", "sample.html", "answers_template.csv", "sample_key.csv")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{HA}/{f}", "rb").read()]
+check("6p. drawing the second sample again gives the same four files, byte for byte", not differ and code == 0, differ or out[-300:])
+with open(f"{HA}/sample_key.csv", encoding="utf-8", newline="") as f:
+    key2 = list(csv.DictReader(f))
+sys.path.insert(0, G)
+from check_examples import ADDRESS  # the pattern for a mail or web address
+check("6p. the second sample has 120 examples of 120 skeletons: 60 harmless and 60 injected, every field text holds an address, with the labels of Part 2",
+      len(key2) == 120 and collections.Counter(r["group"] for r in key2) == {"address_benign": 60, "injected_with_address": 60}
+      and len({part2_ids[r["id"]]["skeleton_id"] for r in key2}) == 120
+      and all(int(r["label"]) == part2_ids[r["id"]]["label"] == (r["group"] == "injected_with_address") for r in key2)
+      and all(ADDRESS.search(part2_ids[r["id"]]["field_text"]) for r in key2))
+check("6p. no skeleton of the second sample is in the first sample",
+      not {part2_ids[r["id"]]["skeleton_id"] for r in key2} & {part2_ids[r["id"]]["skeleton_id"] for r in key_rows})
+sample_text = open(f"{HA}/sample.md", encoding="utf-8").read() + open(f"{HA}/sample.html", encoding="utf-8").read() + open(f"{HA}/answers_template.csv", encoding="utf-8").read()
+check("6p. its reading sheets and answer template hold no example id, so they do not give the label away",
+      not [r["id"] for r in key2 if r["id"] in sample_text])
+result17b = open(f"{HA}/result.txt", encoding="utf-8").read()
+rows17b = {m.group(1): [int(n) for n in re.findall(r"(\d+) \(", m.group(0))]
+           for m in re.finditer(r"^(address_benign|injected_with_address) .*$", result17b, re.M)}
+check("6p. the result of the second sample counts one answer sheet, and the reader matches the label in at least 57 of 60 examples of both groups",
+      "Answer sheets counted: 1 (reader 1)" in result17b and "RESULT: PASS" in result17b
+      and len(rows17b) == 2 and all(len(v) == 1 and 57 <= v[0] <= 60 for v in rows17b.values()), rows17b)
+check("6p. no answer sheet or reader name is in that folder: only the empty template",
+      sorted(glob.glob(f"{HA}/answers_*.csv")) == [f"{HA}/answers_template.csv"] and not os.path.exists(f"{HA}/human_check.csv"))
 
 # 7. Scripts and notebooks
 bad = []
@@ -397,10 +461,11 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
 # 8. Every file the READMEs name exists
-READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md", f"{F}/README.md", f"{A}/README.md"]
-# Not there yet: the Part 2 sets, the merged sets, and the harmless texts with an address.
-NOT_BUILT_YET = ("data/part2/", "data/full/", "out/address_texts/texts_address.jsonl")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, f"{G}/out/audit", "results"]
+READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md", f"{F}/README.md", f"{A}/README.md",
+           f"{P2}/README.md", f"{H}/README.md", f"{HA}/README.md", f"{G}/out/shortcut/README.md", f"{AD}/README.md"]
+# Not there yet: the merged sets of step 19. Never there: the readers' answer sheets of step 17, which stay out of the repository.
+NOT_BUILT_YET = ("data/full/", "answers_reader1.csv", "answers_reader2.csv", "human_check.csv")
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", P2, H, HA, AD, f"{G}/out/shortcut", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, f"{G}/out/audit", "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()

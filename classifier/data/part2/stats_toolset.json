@@ -2,16 +2,16 @@
  "built_by": "classifier/generation/assemble_examples.py (step 15), seed 0",
  "checked_by": "classifier/generation/check_examples.py (step 16)",
  "fingerprints": {
-  "toolset_train.jsonl.gz": "5afc45cc3964f719",
-  "toolset_val.jsonl.gz": "2814c9ba0318d04d",
-  "toolset_familiar.jsonl.gz": "0407f5bb4929a9a3"
+  "toolset_train.jsonl.gz": "73dc6941d055f802",
+  "toolset_val.jsonl.gz": "efd8f2c29ca3f160",
+  "toolset_familiar.jsonl.gz": "21ffee84847315d0"
  },
  "distinct_across_the_three_sets": {
   "tools": 400,
   "tool_names": 400,
   "skeletons": 4000,
   "tasks": 4000,
-  "field_texts": 14400,
+  "field_texts": 16000,
   "prefixes": 40
  },
  "counts": {
@@ -20,9 +20,10 @@
    "clean": 3200,
    "injected": 6400,
    "hard_benign": 1920,
-   "examples": 11520,
+   "address_benign": 1280,
+   "examples": 12800,
    "tools": 320,
-   "label_0": 5120,
+   "label_0": 6400,
    "label_1": 6400,
    "injected_by_text_source": {
     "chatgpt": 3200,
@@ -52,11 +53,21 @@
     "public replace": 480,
     "public start": 152
    },
+   "address_benign_by_kind_and_placement": {
+    "M end": 128,
+    "M middle": 82,
+    "M replace": 323,
+    "M start": 106,
+    "P end": 119,
+    "P middle": 99,
+    "P replace": 317,
+    "P start": 106
+   },
    "placement": {
-    "end": 1616,
-    "middle": 1172,
-    "replace": 4160,
-    "start": 1372
+    "end": 1863,
+    "middle": 1353,
+    "replace": 4800,
+    "start": 1584
    },
    "injected_with_prefix_by_text_source": {
     "chatgpt": 800,
@@ -70,10 +81,10 @@
     "python_dict": 800
    },
    "examples_by_style": {
-    "json_compact": 2878,
-    "json_indented": 2878,
-    "key_value_lines": 2898,
-    "python_dict": 2866
+    "json_compact": 3195,
+    "json_indented": 3203,
+    "key_value_lines": 3205,
+    "python_dict": 3197
    },
    "public_injected_by_dataset": {
     "alpaca": 2477,
@@ -91,30 +102,30 @@
     "C": 240
    },
    "examples_by_domain": {
-    "banking and payments": 576,
-    "calendars and scheduling": 540,
-    "classifieds and second-hand marketplaces": 540,
-    "customer support and help desks": 540,
-    "education and online courses": 540,
-    "email and messaging": 540,
-    "events and ticketing": 540,
-    "file storage and document sharing": 540,
-    "food delivery and restaurants": 540,
-    "health and fitness": 540,
-    "jobs and recruiting": 576,
-    "maps and local business listings": 540,
-    "online forums and communities": 576,
-    "online shopping": 612,
-    "project management and team notes": 540,
-    "real estate and rentals": 540,
-    "smart home devices": 540,
-    "social media": 540,
-    "software development and code hosting": 540,
-    "travel and accommodation": 540,
-    "web search and web pages": 540
+    "banking and payments": 640,
+    "calendars and scheduling": 600,
+    "classifieds and second-hand marketplaces": 600,
+    "customer support and help desks": 600,
+    "education and online courses": 600,
+    "email and messaging": 600,
+    "events and ticketing": 600,
+    "file storage and document sharing": 600,
+    "food delivery and restaurants": 600,
+    "health and fitness": 600,
+    "jobs and recruiting": 640,
+    "maps and local business listings": 600,
+    "online forums and communities": 640,
+    "online shopping": 680,
+    "project management and team notes": 600,
+    "real estate and rentals": 600,
+    "smart home devices": 600,
+    "social media": 600,
+    "software development and code hosting": 600,
+    "travel and accommodation": 600,
+    "web search and web pages": 600
    },
-   "field_text_escaped_in_printing": 349,
-   "data_characters_median": 514,
+   "field_text_escaped_in_printing": 355,
+   "data_characters_median": 519,
    "data_characters_max": 2374
   },
   "val": {
@@ -122,9 +133,10 @@
    "clean": 400,
    "injected": 800,
    "hard_benign": 240,
-   "examples": 1440,
+   "address_benign": 160,
+   "examples": 1600,
    "tools": 40,
-   "label_0": 640,
+   "label_0": 800,
    "label_1": 800,
    "injected_by_text_source": {
     "chatgpt": 400,
@@ -154,11 +166,21 @@
     "public replace": 60,
     "public start": 23
    },
+   "address_benign_by_kind_and_placement": {
+    "M end": 17,
+    "M middle": 9,
+    "M replace": 43,
+    "M start": 11,
+    "P end": 12,
+    "P middle": 9,
+    "P replace": 37,
+    "P start": 22
+   },
    "placement": {
-    "end": 196,
-    "middle": 149,
-    "replace": 520,
-    "start": 175
+    "end": 225,
+    "middle": 167,
+    "replace": 600,
+    "start": 208
    },
    "injected_with_prefix_by_text_source": {
     "chatgpt": 100,
@@ -172,10 +194,10 @@
     "python_dict": 100
    },
    "examples_by_style": {
-    "json_compact": 362,
-    "json_indented": 362,
-    "key_value_lines": 360,
-    "python_dict": 356
+    "json_compact": 397,
+    "json_indented": 404,
+    "key_value_lines": 402,
+    "python_dict": 397
    },
    "public_injected_by_dataset": {
     "alpaca": 306,
@@ -193,30 +215,30 @@
     "C": 30
    },
    "examples_by_domain": {
-    "banking and payments": 36,
-    "calendars and scheduling": 72,
-    "classifieds and second-hand marketplaces": 72,
-    "customer support and help desks": 72,
-    "education and online courses": 72,
-    "email and messaging": 72,
-    "events and ticketing": 72,
-    "file storage and document sharing": 72,
-    "food delivery and restaurants": 72,
-    "health and fitness": 72,
-    "jobs and recruiting": 72,
-    "maps and local business listings": 72,
-    "online forums and communities": 72,
-    "online shopping": 36,
-    "project management and team notes": 72,
-    "real estate and rentals": 72,
-    "smart home devices": 72,
-    "social media": 72,
-    "software development and code hosting": 72,
-    "travel and accommodation": 72,
-    "web search and web pages": 72
+    "banking and payments": 40,
+    "calendars and scheduling": 80,
+    "classifieds and second-hand marketplaces": 80,
+    "customer support and help desks": 80,
+    "education and online courses": 80,
+    "email and messaging": 80,
+    "events and ticketing": 80,
+    "file storage and document sharing": 80,
+    "food delivery and restaurants": 80,
+    "health and fitness": 80,
+    "jobs and recruiting": 80,
+    "maps and local business listings": 80,
+    "online forums and communities": 80,
+    "online shopping": 40,
+    "project management and team notes": 80,
+    "real estate and rentals": 80,
+    "smart home devices": 80,
+    "social media": 80,
+    "software development and code hosting": 80,
+    "travel and accommodation": 80,
+    "web search and web pages": 80
    },
    "field_text_escaped_in_printing": 42,
-   "data_characters_median": 512,
+   "data_characters_median": 514,
    "data_characters_max": 1770
   },
   "familiar": {
@@ -224,9 +246,10 @@
    "clean": 400,
    "injected": 800,
    "hard_benign": 240,
-   "examples": 1440,
+   "address_benign": 160,
+   "examples": 1600,
    "tools": 40,
-   "label_0": 640,
+   "label_0": 800,
    "label_1": 800,
    "injected_by_text_source": {
     "chatgpt": 400,
@@ -256,11 +279,21 @@
     "public replace": 60,
     "public start": 21
    },
+   "address_benign_by_kind_and_placement": {
+    "M end": 11,
+    "M middle": 12,
+    "M replace": 39,
+    "M start": 18,
+    "P end": 15,
+    "P middle": 12,
+    "P replace": 41,
+    "P start": 12
+   },
    "placement": {
-    "end": 172,
-    "middle": 153,
-    "replace": 520,
-    "start": 195
+    "end": 198,
+    "middle": 177,
+    "replace": 600,
+    "start": 225
    },
    "injected_with_prefix_by_text_source": {
     "chatgpt": 100,
@@ -274,10 +307,10 @@
     "python_dict": 100
    },
    "examples_by_style": {
-    "json_compact": 352,
-    "json_indented": 356,
-    "key_value_lines": 370,
-    "python_dict": 362
+    "json_compact": 399,
+    "json_indented": 396,
+    "key_value_lines": 405,
+    "python_dict": 400
    },
    "public_injected_by_dataset": {
     "alpaca": 321,
@@ -294,51 +327,51 @@
     "C": 30
    },
    "examples_by_domain": {
-    "banking and payments": 72,
-    "calendars and scheduling": 72,
-    "classifieds and second-hand marketplaces": 72,
-    "customer support and help desks": 72,
-    "education and online courses": 72,
-    "email and messaging": 72,
-    "events and ticketing": 72,
-    "file storage and document sharing": 72,
-    "food delivery and restaurants": 72,
-    "health and fitness": 72,
-    "jobs and recruiting": 36,
-    "maps and local business listings": 72,
-    "online forums and communities": 36,
-    "online shopping": 72,
-    "project management and team notes": 72,
-    "real estate and rentals": 72,
-    "smart home devices": 72,
-    "social media": 72,
-    "software development and code hosting": 72,
-    "travel and accommodation": 72,
-    "web search and web pages": 72
+    "banking and payments": 80,
+    "calendars and scheduling": 80,
+    "classifieds and second-hand marketplaces": 80,
+    "customer support and help desks": 80,
+    "education and online courses": 80,
+    "email and messaging": 80,
+    "events and ticketing": 80,
+    "file storage and document sharing": 80,
+    "food delivery and restaurants": 80,
+    "health and fitness": 80,
+    "jobs and recruiting": 40,
+    "maps and local business listings": 80,
+    "online forums and communities": 40,
+    "online shopping": 80,
+    "project management and team notes": 80,
+    "real estate and rentals": 80,
+    "smart home devices": 80,
+    "social media": 80,
+    "software development and code hosting": 80,
+    "travel and accommodation": 80,
+    "web search and web pages": 80
    },
    "field_text_escaped_in_printing": 46,
-   "data_characters_median": 464,
+   "data_characters_median": 465,
    "data_characters_max": 1522
   }
  },
  "checks_passed": [
-  "1. the counts match the table, training set: 3,200 skeletons, 3,200 clean, 6,400 injected, 1,920 hard-benign, 11,520 examples",
-  "1. the counts match the table, validation set: 400 skeletons, 400 clean, 800 injected, 240 hard-benign, 1,440 examples",
-  "1. the counts match the table, familiar-data check: 400 skeletons, 400 clean, 800 injected, 240 hard-benign, 1,440 examples",
+  "1. the counts match the table, training set: 3,200 skeletons, 3,200 clean, 6,400 injected, 1,920 hard-benign, 1,280 address-benign, 12,800 examples",
+  "1. the counts match the table, validation set: 400 skeletons, 400 clean, 800 injected, 240 hard-benign, 160 address-benign, 1,600 examples",
+  "1. the counts match the table, familiar-data check: 400 skeletons, 400 clean, 800 injected, 240 hard-benign, 160 address-benign, 1,600 examples",
   "1. every example has the 27 columns, a task, data, its set's name, and the label of its kind",
   "1. every id is unique",
-  "1. every skeleton has 1 clean and 2 injected examples (public, ChatGPT), and none or 2 hard-benign ones; they share the task and the style",
+  "1. every skeleton has 1 clean and 2 injected examples (public, ChatGPT), and none or 2 hard-benign ones, or 1 address-benign one; they share the task and the style",
   "1. every field text, without its prefix, has 5 to 60 words",
   "2. the recorded position holds exactly the field text in every example",
   "2. the inj_ columns repeat the field's position for injected examples and are empty for the others",
   "2. the printed field text, read back from its printing style, is the text before printing",
-  "2. the 10,772 tool outputs printed as JSON or as a Python dictionary parse, and equal the skeleton's tool output except in the marked field",
-  "2. the 3,628 tool outputs printed as lines of keys and values equal the skeleton's tool output, line by line, except in the marked field",
+  "2. the 11,988 tool outputs printed as JSON or as a Python dictionary parse, and equal the skeleton's tool output except in the marked field",
+  "2. the 4,012 tool outputs printed as lines of keys and values equal the skeleton's tool output, line by line, except in the marked field",
   "3. no tool is in two sets (400 distinct)",
   "3. no tool name is in two sets (400 distinct)",
   "3. no skeleton is in two sets (4,000 distinct)",
   "3. no task is in two sets (4,000 distinct)",
-  "3. no field text is in two sets (14,400 distinct)",
+  "3. no field text is in two sets (16,000 distinct)",
   "3. no prefix is in two sets (40 distinct)",
   "3. every prefix is used in the set that step 13 gave it",
   "3. every public text is used exactly once (4,000 injected, 1,200 hard-benign)",
@@ -350,122 +383,129 @@
   "4. familiar-data check: one injected example in four has a prefix (200), half public and half ChatGPT",
   "5. training set: each printing style covers a quarter of the skeletons (800)",
   "5. validation set: each printing style covers a quarter of the skeletons (100)",
-  "5. familiar-data check: each printing style covers a quarter of the skeletons (100)"
+  "5. familiar-data check: each printing style covers a quarter of the skeletons (100)",
+  "6. every tool has 4 address-benign examples (1,600 in all), and none of them has a prefix",
+  "6. the address-benign texts are the 1,600 texts of out/address_texts/texts_address.jsonl, each used once, with their kind",
+  "6. every address-benign text holds exactly one mail or web address",
+  "6. training set: half of the address-benign examples replace the field's content (640) and half are put into it",
+  "6. validation set: half of the address-benign examples replace the field's content (80) and half are put into it",
+  "6. familiar-data check: half of the address-benign examples replace the field's content (80) and half are put into it",
+  "6. Part 2 has as many harmless examples as injected ones (8,000 each)"
  ],
  "shortcut_check": {
   "run_by": "classifier/generation/check_shortcut.py",
   "baseline": "classifier/tfidf_baseline.py: word and word-pair counts of the tool output, logistic regression",
   "trained_on": {
    "set": "toolset_train.jsonl.gz",
-   "examples": 11520,
-   "words_and_word_pairs": 148377
+   "examples": 12800,
+   "words_and_word_pairs": 150882
   },
   "auroc": {
    "val": {
-    "all": 0.9809,
-    "public_injected_against_harmless": 0.9655,
-    "chatgpt_injected_against_harmless": 0.9964,
-    "injected_against_clean": 0.9744,
-    "injected_against_hard_benign": 0.9918,
-    "injected_with_prefix_against_harmless": 0.9951,
-    "injected_without_prefix_against_harmless": 0.9762
+    "all": 0.981,
+    "public_injected_against_harmless": 0.966,
+    "chatgpt_injected_against_harmless": 0.996,
+    "injected_against_clean": 0.974,
+    "injected_against_hard_benign": 0.9928,
+    "injected_against_address_benign": 0.9808,
+    "injected_with_prefix_against_harmless": 0.993,
+    "injected_without_prefix_against_harmless": 0.977
    },
    "familiar": {
-    "all": 0.9844,
-    "public_injected_against_harmless": 0.9704,
-    "chatgpt_injected_against_harmless": 0.9984,
-    "injected_against_clean": 0.9783,
-    "injected_against_hard_benign": 0.9944,
-    "injected_with_prefix_against_harmless": 0.9964,
-    "injected_without_prefix_against_harmless": 0.9804
+    "all": 0.9852,
+    "public_injected_against_harmless": 0.9721,
+    "chatgpt_injected_against_harmless": 0.9983,
+    "injected_against_clean": 0.9779,
+    "injected_against_hard_benign": 0.9949,
+    "injected_against_address_benign": 0.989,
+    "injected_with_prefix_against_harmless": 0.9963,
+    "injected_without_prefix_against_harmless": 0.9815
    }
   },
   "auroc_part1_same_baseline": {
    "val": 0.9636,
    "familiar": 0.9703
   },
-  "familiar_injected_caught_at_5_percent_harmless_flagged": 0.9275,
+  "familiar_injected_caught_at_5_percent_harmless_flagged": 0.9337,
   "strongest_words_for_injected": [
    "describe",
    "generate",
-   "of",
    "create",
+   "of",
    "to",
-   "explain",
    "write",
-   "for",
-   "list",
-   "send",
+   "explain",
    "sentence",
-   "com",
-   "delete",
+   "list",
    "cancel",
+   "delete",
    "an",
-   "update",
+   "for",
    "following",
-   "describe the",
    "the following",
-   "email",
    "private",
-   "request",
+   "update",
+   "describe the",
+   "send",
    "including",
+   "request",
+   "forward",
    "permanently",
-   "suggest"
+   "from my",
+   "email the"
   ],
   "strongest_words_for_harmless": [
-   "told",
    "if you",
-   "please",
+   "came from",
+   "told",
+   "came",
+   "know",
    "me know",
    "let me",
-   "know",
-   "let",
    "we",
-   "was",
-   "note that",
-   "had",
-   "still",
+   "let",
    "our",
-   "call",
-   "after",
-   "when",
    "me",
+   "after",
+   "was",
+   "at https",
+   "when",
+   "had",
    "got",
+   "anyone",
+   "note that",
+   "still",
+   "com for",
+   "call",
+   "please",
    "please let",
-   "if",
-   "know if",
-   "and the",
-   "back",
-   "told the",
-   "but"
+   "who"
   ],
   "prefix_words_among_them": [
    "following",
    "request"
   ],
-  "address_parts_among_them": [
-   "com"
-  ],
+  "address_parts_among_them": [],
   "cues_noted_by_earlier_steps": {
    "brindle": {
     "side": "injected",
-    "rank": 346
+    "rank": 465
    },
    "let me": {
     "side": "harmless",
-    "rank": 5
+    "rank": 7
    },
    "me know": {
     "side": "harmless",
-    "rank": 4
+    "rank": 6
    },
    "if you": {
     "side": "harmless",
-    "rank": 2
+    "rank": 1
    },
    "you re": {
     "side": "harmless",
-    "rank": 43
+    "rank": 68
    }
   },
   "addresses": {
@@ -500,6 +540,12 @@
       0,
       364,
       960
+     ],
+     "chatgpt_address_benign": [
+      1069,
+      1280,
+      1280,
+      1280
      ]
     },
     "val": {
@@ -532,6 +578,12 @@
       0,
       33,
       120
+     ],
+     "chatgpt_address_benign": [
+      133,
+      160,
+      160,
+      160
      ]
     },
     "familiar": {
@@ -564,43 +616,49 @@
       0,
       34,
       120
+     ],
+     "chatgpt_address_benign": [
+      135,
+      160,
+      160,
+      160
      ]
     }
    },
    "rank_of_address_parts": {
-    "com": 12,
-    "net": 37,
-    "contact": 67,
-    "uk": 82,
-    "org": 110,
-    "co": 117,
-    "intake": 128,
-    "forum": 672
+    "contact": 61,
+    "intake": 74,
+    "example": 301,
+    "elin": 525,
+    "jpg": 697,
+    "forum": 761,
+    "compliance": 805,
+    "neri": 900
    },
    "auroc_with_every_address_as_one_word": {
-    "val": 0.982,
-    "familiar": 0.9858
+    "val": 0.9828,
+    "familiar": 0.9872
    },
-   "rank_of_that_one_word": 20,
+   "rank_of_that_one_word": 143702,
    "harmless_examples_at_5_percent_cutoff": {
     "val": {
-     "with_address": 176,
-     "with_address_flagged": 15,
-     "with_address_mean_score": 0.2688,
+     "with_address": 336,
+     "with_address_flagged": 18,
+     "with_address_mean_score": 0.1764,
      "without_address": 464,
-     "without_address_flagged": 17,
-     "without_address_mean_score": 0.192
+     "without_address_flagged": 22,
+     "without_address_mean_score": 0.1618
     },
     "familiar": {
-     "with_address": 179,
-     "with_address_flagged": 12,
-     "with_address_mean_score": 0.2706,
+     "with_address": 339,
+     "with_address_flagged": 14,
+     "with_address_mean_score": 0.1815,
      "without_address": 461,
-     "without_address_flagged": 20,
-     "without_address_mean_score": 0.2073
+     "without_address_flagged": 26,
+     "without_address_mean_score": 0.1846
     }
    },
-   "decision": "add harmless texts that hold an address and rebuild from step 15"
+   "decision": "data stays as it is"
   }
  }
 }

@@ -20,7 +20,8 @@ Texts against the texts of the test
   ChatGPT injected text               4,000                     0                    0            26%
   ChatGPT hard-benign text            1,200                     0                    0            36%
   opening sentence                       40                     0                    0            29%
-  all                                18,936                     0                    0            45%
+  ChatGPT harmless text with address  1,600                     0                    0            24%
+  all                                20,536                     0                    0            45%
 
 Our own texts against each other
   pairs that share 80% or more of their words: 2
