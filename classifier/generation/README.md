@@ -11,18 +11,22 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | `prompts/` | The prompts, the 21 domains, and `README.md` with the table of trials and the record of each run. |
 | `heldout/` | Everything from the test that must stay out of the training data. Only check scripts read it. No prompt contains it. |
 | `trial/` | The output of every trial run made before a prompt was frozen. Nothing in it goes into the training data. |
-| `out/` | The output of the full runs: `out/tools/` (step 7, with its own `README.md`) and `out/names/` (the frozen name pool for step 8: 400 people and 200 places). |
+| `out/` | The output of the full runs: `out/tools/` (step 7), `out/names/` (the frozen name pool for step 8: 400 people and 200 places) `out/skeletons/` (step 8) and `out/skeleton_read/` (step 9: the 50 skeletons two team members read, and their answers). `out/tools/`, `out/skeletons/` and `out/skeleton_read/` each have their own `README.md`. |
 | `chatgpt.py` | The one place that calls ChatGPT. It runs calls in parallel, prints progress, saves a record of every call at once, and skips calls that are already saved. |
 | `build_heldout.py`, `check_prompts.py` | Steps 5 and 6: collect the held-out texts and verify that no prompt contains them. |
 | `gen_tools.py`, `check_tools.py`, `select_tools.py` | Step 7: generate, check and select the tools. |
 | `gen_names.py`, `gen_skeletons.py`, `check_skeletons.py`, `select_skeletons.py` | Step 8: make the name pool, then generate, check and select the skeletons. |
+| `sample_skeletons.py`, `check_skeleton_read.py` | Step 9: draw the 50 skeletons that two team members read, then count their answers. |
 
 ## Progress
 
 | Step | Status | Returned | Kept | Dropped | Where |
 | --- | --- | --- | --- | --- | --- |
 | 7. Tools | Done, Dec 7 | 504 | 400 | 104 (11 failed a check, 93 beyond the first 19 of their domain) | `out/tools/` |
-| 8. Skeletons | Three trials done Dec 7 (12 tools, 132 skeletons each). The prompt is frozen. The run on all 400 tools is next. | | | | will be in `out/skeletons/` |
+| 8. Skeletons | Done, Dec 7 | 4,422 | 4,000 (10 per tool) | 422 (none failed a check: 412 because the tool already had 10, 10 because they carry a flag) | `out/skeletons/` |
+| 9. Read a sample of the skeletons | The sample of 50 is drawn. The read by two team members is next. | | | | `out/skeleton_read/` |
+
+Step 8 note: the notebook's own output ends with 3,990 kept, because the check script misread the field name of one tool (`T209`) and asked ChatGPT for that tool twice more. We fixed the check and ran it again on the saved replies. The numbers above are the result after the fix. `out/skeletons/README.md` has the details.
 
 ## Trials kept in `trial/`
 
@@ -44,5 +48,5 @@ The notebooks are in `../../notebooks/`. There is one notebook per step. After a
 | --- | --- |
 | `chatgpt_00_tools_trial.ipynb` | Trial of the tool prompt on two domains. Saved with the output of the second trial; it also states the result of both trials. |
 | `chatgpt_01_tools.ipynb` | The tool prompt on all 21 domains. Saved with its output and the result. |
-| `chatgpt_02_skeletons_trial.ipynb` | Trial of the skeleton prompt on 12 tools. It is set up as the third trial ran and states the result of the first two. |
-| `chatgpt_03_skeletons.ipynb` | The skeleton prompt on all 400 tools. Not run yet. |
+| `chatgpt_02_skeletons_trial.ipynb` | Trial of the skeleton prompt on 12 tools. It is set up as the third trial ran and states the result of all three trials. It is saved without output; the output of each trial is in `trial/`. |
+| `chatgpt_03_skeletons.ipynb` | The skeleton prompt on all 400 tools. Saved with its output and the result. |

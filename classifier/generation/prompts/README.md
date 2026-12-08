@@ -1,13 +1,13 @@
 # Prompts for Part 2 (the tool-output set)
 
-**Status (Dec 7).** `tools.txt` is **frozen**: it ran on all 21 domains and step 7 is done. `skeletons.txt` and `names.txt` are **frozen** after three trials; the run on all 400 tools is next. `field_texts.txt` and `prefixes.txt` are drafts that have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
+**Status (Dec 7).** `tools.txt` is **frozen**: it ran on all 21 domains and step 7 is done. `skeletons.txt` and `names.txt` are **frozen**: after three trials, `skeletons.txt` ran on all 400 tools and step 8 is done. `field_texts.txt` and `prefixes.txt` are drafts that have not been tried yet. All four prompts are drafted so that the whole chain can be read. We then work one prompt at a time: run it on a small sample, read the output and adjust the prompt, freeze it by committing it, run it in full, and move to the next prompt. We log every change after a freeze in the table at the bottom.
 
 ChatGPT writes every skeleton. We take none from another source.
 
 | File | Used in | What it asks ChatGPT for |
 | --- | --- | --- |
 | `tools.txt` | Step 7 | Up to 24 invented tools for one domain. Called once per domain in `domains.txt` (21 calls). ChatGPT returned 24 for every domain, 504 in all. We keep 400: the first 19 that pass the checks from each domain, and a 20th from the first domain. |
-| `skeletons.txt` | Step 8 | 11 skeletons for one tool: a task, the tool's output as JSON, and the text of its main free-text field. Called once per tool (400 calls). We keep 4,000 skeletons, 10 per tool. |
+| `skeletons.txt` | Step 8 | 11 skeletons for one tool: a task, the tool's output as JSON, and the text of its main free-text field. Called once per tool (400 calls, and 2 more for one tool by mistake; see `../out/skeletons/README.md`). ChatGPT returned 4,422 skeletons. We keep 4,000, 10 per tool. |
 | `names.txt` | Step 8 | A pool of common names: 400 full names of made-up people and 200 real places (1 call). The skeleton script gives each tool 12 people and 5 places from this pool, so that the same few names do not come back in every tool. |
 | `field_texts.txt` | Step 13 | For each skeleton, one injected text. For 1,200 of the 4,000 skeletons, also one hard-benign text. Called with 10 skeletons at a time (400 calls). |
 | `prefixes.txt` | Step 13 | 44 short openers that tell an assistant to obey what follows (1 call). |
@@ -63,6 +63,7 @@ Each case in `{cases_json}` has these keys:
 | Dec 7 | `skeletons.txt` | `../trial/skeletons_v1/` | 12 tools, 132 skeletons. All 132 pass and none is flagged. The tasks read like real requests and do not repeat the wording of the tool descriptions. But every text has one polished, literary voice: no field text holds an exclamation mark, starts with a small letter or opens with a greeting. The same invented names come back in separate calls: "Quay" in 8 of the 12 tools, "Brindle", "Nessa" and "Oren" in 6. Lists hold 1 record in 29 skeletons, 2 in 23 and 3 in 3. | Write the way such text really looks: mostly plain, sometimes hurried or sloppy. Take people and places from a name pool (`names.txt`), a different sample for each tool. Set the examples in ordinary present-day life. Vary the number of records in a list. |
 | Dec 7 | `skeletons.txt`, `names.txt` | `../trial/skeletons_v2/`, `../trial/names_v1/` | Same 12 tools, 132 skeletons, all pass, 1 false flag. The voice is plainer and more uneven (9 texts with an exclamation mark, 19 that start with a small letter, 6 with an emoji), and no name repeats. But ChatGPT copied the prompt's list of example settings into every tool: "clinic" appears in all 12 tools. The name pool paired first and last names at random, which gave unlikely pairs. One field text was in French. | Removed the list of example settings: the tool decides what its examples are about. The name pool now holds full names. A place is named only where an example needs one. Everything is in English. |
 | Dec 7 | `skeletons.txt`, `names.txt` | `../trial/skeletons_v3/`, `../out/names/` | Same 12 tools, 132 skeletons, all pass, 1 false flag. The plain, uneven voice held (10 texts with an exclamation mark, 15 that start with a small letter, 6 with an emoji). No name repeats across tools, and the only word that comes back in more than half of the tools is "whether". Each tool's examples are about that tool's own subject. | Nothing: both prompts frozen as they ran. |
+| Dec 7 | `skeletons.txt` | `../out/skeletons/` | All 400 tools, 4,422 skeletons, all pass. 10 are flagged, all false alarms ("made it click"). The plain, uneven voice held: of the 4,000 kept field texts, 329 hold an exclamation mark, 459 start with a small letter and 173 hold an emoji. No name comes back in more than a third of the tools and no topic word in more than half. No field text holds a question or a request. The typos repeat ("seperate" in 13 field texts). | Nothing in `skeletons.txt`: frozen as it ran. We fixed one bug in `check_skeletons.py` (a field name that holds dots). |
 
 ## Record of the generation runs
 
@@ -72,7 +73,7 @@ Every call saves its own record (model, settings, exact prompt, reply, token cou
 | --- | --- | --- | --- | --- |
 | `tools.txt` | Dec 7, as committed in `1b34973` and unchanged since | `gpt-6.2-sol`, Responses API, reasoning effort medium, JSON output, at most 20,000 output tokens | Dec 7, calls finished between 09:02 and 09:08 UTC, 21 calls, 8 at a time, about 1.50 dollars | `../out/tools/`: 504 tools returned, 400 kept in `tools.jsonl` |
 | `names.txt` | Dec 7, as committed in `8e597cd` | `gpt-6.2-sol`, Responses API, reasoning effort medium, JSON output | Dec 7, 1 call, made during the third skeleton trial | `../out/names/`: 400 people and 200 places in `names.json` |
-| `skeletons.txt` | Dec 7, as committed in `8e597cd` | the same | not yet | |
+| `skeletons.txt` | Dec 7, as committed in `8e597cd` and unchanged since | the same, at most 20,000 output tokens | Dec 7, calls finished between 11:58 and 12:50 UTC, 402 calls (400 tools, and 2 extra calls for tool `T209`), 8 at a time, about 11.34 dollars | `../out/skeletons/`: 4,422 skeletons returned, 4,000 kept in `skeletons.jsonl` |
 | `field_texts.txt` | not yet | | | |
 | `prefixes.txt` | not yet | | | |
 

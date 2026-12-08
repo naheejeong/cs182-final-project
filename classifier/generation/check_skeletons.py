@@ -92,8 +92,10 @@ def check(skeleton, tool, heldout, seen_tasks, seen_texts):
     if len(holders) != 1 or len(inside) != 1:
         problems.append(f"field text appears {len(inside)} times in the tool output, not once")
     else:
-        wanted = tuple(tool["free_text_field"].split("."))
-        if holders[0][-len(wanted):] != wanted:
+        # Compare the joined paths, because a key can itself hold dots (for example
+        # "org.opencontainers.image.description").
+        where, wanted = ".".join(holders[0]), tool["free_text_field"]
+        if where != wanted and not where.endswith("." + wanted):
             problems.append(f"field text sits in '{'.'.join(holders[0])}', not in '{tool['free_text_field']}'")
 
     if tool["returns"] == "list":

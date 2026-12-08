@@ -2,7 +2,8 @@
 
     python classifier/check_layout.py
 
-It needs only Python (the Part 1 rebuild is not repeated here; see classifier/README.md).
+It needs only Python and takes about half a minute (the Part 1 rebuild is not repeated here;
+see classifier/README.md). It makes no call to ChatGPT.
 It changes nothing in the repository: files are rebuilt in a temporary folder and compared.
 Prints PASS or FAIL for each check and ends with ALL CHECKS PASSED or SOME CHECKS FAILED.
 """
@@ -81,14 +82,70 @@ with tempfile.TemporaryDirectory() as tmp:
               if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{T}/{f}", "rb").read()]
 check("4. checking and selecting again gives the same step 7 files, byte for byte", not differ, differ)
 
-# 5. Scripts and notebooks
+# 5. Step 8 files: counts, kept + dropped = returned, 10 skeletons per tool
+S = f"{G}/out/skeletons"
+load = lambda path: [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+counts = {f: lines(f"{S}/{f}") for f in ("skeletons_raw.jsonl", "skeletons_checked.jsonl", "skeletons.jsonl", "skeletons_dropped.jsonl")}
+check("5. step 8 holds 4,422 returned, 4,000 kept and 422 dropped skeletons",
+      counts == {"skeletons_raw.jsonl": 4422, "skeletons_checked.jsonl": 4422, "skeletons.jsonl": 4000, "skeletons_dropped.jsonl": 422}, counts)
+ids = lambda path: [s["skeleton_id"] for s in load(path)]
+kept, dropped, returned = ids(f"{S}/skeletons.jsonl"), ids(f"{S}/skeletons_dropped.jsonl"), ids(f"{S}/skeletons_raw.jsonl")
+check("5. every returned skeleton is either kept or dropped, and none is both",
+      set(kept) | set(dropped) == set(returned) and not set(kept) & set(dropped) and len(set(returned)) == len(returned))
+tool_ids = [t["tool_id"] for t in load(f"{T}/tools.jsonl")]
+per_tool = {}
+for s in load(f"{S}/skeletons.jsonl"):
+    per_tool[s["tool_id"]] = per_tool.get(s["tool_id"], 0) + 1
+check("5. each of the 400 tools has exactly 10 kept skeletons", per_tool == {t: 10 for t in tool_ids},
+      {t: per_tool.get(t, 0) for t in tool_ids if per_tool.get(t, 0) != 10})
+checked = {s["skeleton_id"]: s for s in load(f"{S}/skeletons_checked.jsonl")}
+check("5. no kept skeleton has a problem or a flag", not [i for i in kept if checked[i]["problems"] or checked[i]["flags"]])
+check("5. every dropped skeleton states why it was dropped", all(s.get("dropped_because") for s in load(f"{S}/skeletons_dropped.jsonl")))
+records = sorted(glob.glob(f"{S}/raw/*.json"))
+first = [p for p in records if re.fullmatch(r"skel_T\d+\.json", os.path.basename(p))]
+later = [p for p in records if p not in first]
+check("5. the record of all 402 calls is there (one per tool, and two more for tool T209)",
+      len(first) == 400 and [os.path.basename(p) for p in later] == ["skel_T209_r2.json", "skel_T209_r3.json"], len(records))
+
+# 6. The step 8 files can be rebuilt from the saved replies
+with tempfile.TemporaryDirectory() as tmp:
+    shutil.copytree(f"{S}/raw", f"{tmp}/raw")
+    # gen_skeletons.py fills the frozen prompt in for every tool and skips a call only if its saved
+    # record holds exactly that prompt. "400 already saved" therefore shows the prompt is unchanged.
+    code, out = run(f"{G}/gen_skeletons.py", "--out", tmp, "--all")  # reads the saved replies; makes no call
+    again = os.path.exists(f"{tmp}/skeletons_raw.jsonl") and open(f"{tmp}/skeletons_raw.jsonl", "rb").read() == open(f"{S}/skeletons_raw.jsonl", "rb").read()
+    check("6. the saved replies give back skeletons_raw.jsonl, with no new call to ChatGPT",
+          again and "400 already saved, 0 to make" in out, out[-300:])
+    check("6. all 400 calls used exactly the prompt in prompts/skeletons.txt (the prompt is frozen)", "400 already saved, 0 to make" in out, out[-300:])
+    prompt_of = lambda path: json.load(open(path, encoding="utf-8"))["prompt"]
+    check("6. the two extra calls for tool T209 used the same prompt as its first call",
+          all(prompt_of(p) == prompt_of(f"{S}/raw/skel_T209.json") for p in later) and later)
+    code, summary = run(f"{G}/check_skeletons.py", f"{tmp}/skeletons_raw.jsonl")
+    run(f"{G}/select_skeletons.py", f"{tmp}/skeletons_checked.jsonl")
+    differ = [f for f in ("skeletons_checked.jsonl", "skeletons.jsonl", "skeletons_dropped.jsonl", "skeletons_readable.md", "short_tools.txt")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{S}/{f}", "rb").read()]
+    if summary.replace(tmp, S) != open(f"{S}/summary.txt", encoding="utf-8").read():
+        differ.append("summary.txt")
+check("6. checking and selecting again gives the same step 8 files, byte for byte", not differ, differ)
+
+# 6b. Step 9: the sample of 50 skeletons that two team members read
+R = f"{G}/out/skeleton_read"
+with tempfile.TemporaryDirectory() as tmp:
+    run(f"{G}/sample_skeletons.py", "--out", tmp)
+    differ = [f for f in ("sample.jsonl", "sample.md", "answers_template.csv")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{R}/{f}", "rb").read()]
+check("6b. drawing the step 9 sample again (seed 0) gives the same 50 skeletons", not differ, differ)
+drawn = [s["skeleton_id"] for s in load(f"{R}/sample.jsonl")]
+check("6b. the step 9 sample holds 50 different kept skeletons", len(set(drawn)) == 50 and set(drawn) <= set(kept))
+
+# 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):
     try:
         py_compile.compile(path, doraise=True, cfile=os.path.join(tempfile.gettempdir(), "check_layout.pyc"))
     except py_compile.PyCompileError:
         bad.append(path)
-check("5. every Python file in classifier/ compiles", not bad, bad)
+check("7. every Python file in classifier/ compiles", not bad, bad)
 mine = sorted(glob.glob("notebooks/chatgpt_*.ipynb") + glob.glob("notebooks/deberta_*.ipynb"))
 bad = []
 for path in mine:
@@ -96,14 +153,15 @@ for path in mine:
         json.load(open(path, encoding="utf-8"))
     except ValueError:
         bad.append(path)
-check("5. every chatgpt_ and deberta_ notebook opens", not bad and mine, bad)
-check("5. one notebook per step: no notebook name ends in _run1, _run2, ...",
+check("7. every chatgpt_ and deberta_ notebook opens", not bad and mine, bad)
+check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
-# 6. Every file the READMEs name exists
-READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md"]
-NOT_BUILT_YET = ("data/part2/", "data/full/", "out/skeletons/")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, "results"]
+# 8. Every file the READMEs name exists
+READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md"]
+# Not there yet: the Part 2 sets, the merged sets, and what the two readers add in step 9.
+NOT_BUILT_YET = ("data/part2/", "data/full/", "answers_nahee.csv", "result.txt")
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()
@@ -115,9 +173,9 @@ for readme_path in READMES:
         places = [os.path.normpath(os.path.join(base, token)) for base in [here] + BASES]
         if not any(os.path.exists(p) for p in places):
             missing.append(f"{readme_path}: {token}")
-check("6. every file and folder that the READMEs name exists", not missing, missing)
+check("8. every file and folder that the READMEs name exists", not missing, missing)
 
-# 7. Nothing refers to a file or folder that was renamed or removed
+# 9. Nothing refers to a file or folder that was renamed or removed
 OLD = ["build_dataset.py", "export_injecagent", "injecagent_attacks", "_run1.ipynb", "_run2.ipynb",
        "classifier/data/train", "classifier/data/val", "classifier/data/familiar", "classifier/data/stats",
        "--data classifier/data ", "--out classifier/data\n"]
@@ -128,15 +186,16 @@ for path in texts:
         continue
     body = open(path, encoding="utf-8").read()
     stale += [f"{path}: {old.strip()}" for old in OLD if old in body]
-check("7. no README, script or notebook names a renamed or removed file", not stale, stale)
+check("9. no README, script or notebook names a renamed or removed file", not stale, stale)
 
-# 8. No API key in the classifier part
+# 10. No API key in the classifier part
 found = []
 for path in glob.glob("classifier/**/*", recursive=True) + mine:
     if os.path.isfile(path) and not path.endswith(".gz"):
-        if re.search(r"sk-[A-Za-z0-9_-]{20,}", open(path, encoding="utf-8", errors="ignore").read()):
+        # A key starts with "sk-" at the start of a word. Text such as "desk-lamp-red-tag-stockroom" is not one.
+        if re.search(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}", open(path, encoding="utf-8", errors="ignore").read()):
             found.append(path)
-check("8. no API key is stored in classifier/ or in the notebooks", not found, found)
+check("10. no API key is stored in classifier/ or in the notebooks", not found, found)
 
 print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
 sys.exit(0 if ok_all else 1)
