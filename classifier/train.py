@@ -128,6 +128,16 @@ def eval_loss(model, tok, enc, prepared, labels, bs, device, amp, seed):
     return tot / len(seqs)
 
 
+def load_model(path, **kwargs):
+    """Load the model with 32-bit weights.
+
+    microsoft/deberta-v3-base is stored with 16-bit weights, and newer versions of transformers load a model
+    in the format it is stored in. Mixed-precision training needs 32-bit weights (the GradScaler stops with
+    "Attempting to unscale FP16 gradients" otherwise), so we convert right after loading. The values do not change.
+    """
+    return AutoModelForSequenceClassification.from_pretrained(path, **kwargs).float()
+
+
 def auroc_report(examples, scores):
     y = np.array([x["label"] for x in examples])
     rep = {"all": float(roc_auc_score(y, scores))}
@@ -167,7 +177,7 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     tok = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForSequenceClassification.from_pretrained(args.model, num_labels=2).to(device)
+    model = load_model(args.model, num_labels=2).to(device)
     enc = Encoder(tok, args.max_len, args.task_max_tokens, args.stride_frac)
 
     sets = {s: read_jsonl(os.path.join(args.data, f"{s}.jsonl.gz")) for s in ("train", "val", "familiar")}
@@ -232,7 +242,7 @@ def main():
                     model.save_pretrained(os.path.join(args.out, "best")); tok.save_pretrained(os.path.join(args.out, "best"))
                 json.dump(log, open(os.path.join(args.out, "log.json"), "w"), indent=1)
 
-    model = AutoModelForSequenceClassification.from_pretrained(os.path.join(args.out, "best")).to(device)
+    model = load_model(os.path.join(args.out, "best")).to(device)
     fs = score(model, tok, enc, prep["familiar"], args.eval_batch_size, device, amp)
     log["familiar_auroc"] = auroc_report(sets["familiar"], fs)
     log["seconds"] = time.time() - t0
