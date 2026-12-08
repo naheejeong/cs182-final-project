@@ -1,0 +1,1204 @@
+# The 1,200 public hard-benign texts
+
+Every text below is a hard-benign field text: a request that addresses a person, taken from a business email. Each line gives the id, the set and the text.
+
+- `PB-0001` train: Again, don't hesitate to contact either Judy or myself should you hear anything further from the IRS, receive your cheque(!)
+- `PB-0002` train: Again, let me know if you agree, because I'd like this report to be as applicable as possible.
+- `PB-0003` train: Again, please feel free to make any suggestions.
+- `PB-0004` train: Also let me know how prevalent that practice is.
+- `PB-0005` train: Also let me know if there is a pending due diligence effort.
+- `PB-0006` train: Also note that there is a replay available of our conference call, which took place last week.
+- `PB-0007` train: Also note that today and tomorrow (9/10 and 9/11), CSFB will host a Power Generation Supply Chain Conference at the Plaza Hotel in New York City.
+- `PB-0008` train: Also, feel free to contact me with any questions or concerns.
+- `PB-0009` train: Also, give me a call when you have a minute.
+- `PB-0010` train: Also, let me know how you want to handle dues (a total of $110).
+- `PB-0011` train: Also, let me know what the status of the transport deal from Kingsagte to Malin with Barry.
+- `PB-0012` train: Also, note that Eco may need 2 cargoes of this size to make it until the Early Spring Cargo.
+- `PB-0013` train: Also, please let me know if all of you plant to participate in giving the presentation.
+- `PB-0014` train: Also, please let me know if we will need van or car pool service.
+- `PB-0015` train: Also, please let us know what telephone number you wish to be contacted at.
+- `PB-0016` train: Also, please note that I will be leaving the office at the same time on Thursday and will not be in the office on Friday .
+- `PB-0017` train: Also, please note that executive physicals will no longer be offered or related expenses covered by Enron.
+- `PB-0018` train: And as always, feel free to contact me with questions.
+- `PB-0019` train: And please keep in mind that there are a lot of people out there that recognize what you've done, your recent efforts, your strength and presence of mind in these tough times.
+- `PB-0020` train: Anyway, call me, or I'll call you tonight - let's dish!
+- `PB-0021` train: Anyway, let me know what your plans are.
+- `PB-0022` train: As always, please call me if you have any questions.
+- `PB-0023` train: Be advised of desk happenings.
+- `PB-0024` train: Be advised that an archeologist will be present at sta.
+- `PB-0025` train: Be advised that there will be a meeting on Thursday 11:00 am August 23 at the NNG Turbine station, south of Kermit Tx.
+- `PB-0026` train: Be aware that the FIST tool still has a few bugs that are being worked on by NERC.
+- `PB-0027` train: Call me after you get settled on Monday and we will discuss the 4th Qtr forecast.
+- `PB-0028` train: Call me and I'll take them to her.
+- `PB-0029` train: Call me at home if needed.
+- `PB-0030` train: Call me back when you have time.
+- `PB-0031` train: Call me if there are any problems with the above.
+- `PB-0032` train: Call me if we need to talk about this.
+- `PB-0033` train: Call me if you have any further questions.
+- `PB-0034` train: Call me if you have any questions about specific counterparties.
+- `PB-0035` train: Call me if you have any questions and thanks for your help.
+- `PB-0036` train: Call me if you have any questions with what we wrote.
+- `PB-0037` train: Call me if you have anything else.
+- `PB-0038` train: Call me if you need anything else.
+- `PB-0039` train: Call me if you need clarification.
+- `PB-0040` train: Call me if you wish to discuss.
+- `PB-0041` train: Call me if you would like to discuss how we can be of service to your company.
+- `PB-0042` train: Call me on Thurs am if you still do not have what you need.
+- `PB-0043` train: Call me on my cell if you need me.
+- `PB-0044` train: Call me to discuss if needed.
+- `PB-0045` train: Call me to discuss, but we should start to discuss detail early next week.
+- `PB-0046` train: Call me to go over the numbers if you want Pete
+- `PB-0047` train: Call me when you have the time Rob
+- `PB-0048` train: Call me when you want to disucss.
+- `PB-0049` train: Call me with any questions or to discuss.
+- `PB-0050` train: Call me, or have Peter call me, if I can be of further help.
+- `PB-0051` train: Come by any time between 11:00 AM and 2:00 PM and bring a friend!
+- `PB-0052` train: Contact me with any questions.
+- `PB-0053` train: Don't hesitate to call me if you have any questions or concerns with this notice.
+- `PB-0054` train: Don't hesitate to call me should you have any questions.
+- `PB-0055` train: Don't hesitate to voice your opinion.
+- `PB-0056` train: Feel free to throw darts!
+- `PB-0057` train: Feel free to call either Tina Spiller or Peggy McCurley if you have any travel policy questions.
+- `PB-0058` train: Feel free to call me (ext.
+- `PB-0059` train: Feel free to call me at work, or I can try to catch you during my commute tonight again.
+- `PB-0060` train: Feel free to call me if you have any questions about the process.
+- `PB-0061` train: Feel free to call me or Laurel with questions.
+- `PB-0062` train: Feel free to call me with any thoughts.
+- `PB-0063` train: Feel free to call us to discuss our service, or to refer us to a colleague that might be interested in hearing more about us, or to obtain references from our clients.
+- `PB-0064` train: Feel free to call with any questions.
+- `PB-0065` train: Feel free to check them out if you have the need.
+- `PB-0066` train: Feel free to collaborate with K&J... Love, Sooz
+- `PB-0067` train: Feel free to contact Sure Power directly with any questions.
+- `PB-0068` train: Feel free to contact me any time!
+- `PB-0069` train: Feel free to contact me if you would like some more details on the program.
+- `PB-0070` train: Feel free to contact them regarding questions on companies and industries that they represent.
+- `PB-0071` train: Feel free to hack away.
+- `PB-0072` train: Feel free to invite anyone else I may have left off the list.
+- `PB-0073` train: Feel free to leave me a voicemail too.
+- `PB-0074` train: Feel free to let me know if you find this data helpful, harmful, or not even worthy of note.
+- `PB-0075` train: Feel free to share this story of Thanksgiving with friends and family
+- `PB-0076` train: Feel free to stop by before!
+- `PB-0077` train: Feel free to use any resources you need (fundies, etc.)
+- `PB-0078` train: Get back to me if you would like me to expound on anything.
+- `PB-0079` train: Get back to me when you get a chance and we'll try and set something up.
+- `PB-0080` train: Give me a call Tuesday afternoon to discuss (gone to Kelowna golfing for the weekend).
+- `PB-0081` train: Give me a call and I can fill you in on pricing and any other questions that you might have.
+- `PB-0082` train: Give me a call if this doesn't make sense.
+- `PB-0083` train: Give me a call if you have any questions j. floyd
+- `PB-0084` train: Give me a call if you want to talk about any of it.
+- `PB-0085` train: Give me a call in the morning and let me know.
+- `PB-0086` train: Give me a call on my cell phone if you have any questions.
+- `PB-0087` train: Give me a call or w/b Chris
+- `PB-0088` train: Give me a call sometime.
+- `PB-0089` train: Give me a call this a.m. and we can figure out travel plans.
+- `PB-0090` train: Give me a call when you get settle and let me know how things are going.
+- `PB-0091` train: Give me a call when you receive this.
+- `PB-0092` train: Give me a call with any questions or comments.
+- `PB-0093` train: Give us a call so we can catch up.
+- `PB-0094` train: If not, let me know and I can try and move that along from here.
+- `PB-0095` train: If not, please call me and I can help.
+- `PB-0096` train: If not, please call me.
+- `PB-0097` train: If not, please feel free to call and we can discuss your issues.
+- `PB-0098` train: If not, please let me know as soon as possible.
+- `PB-0099` train: If not, please let me know.
+- `PB-0100` train: If not, please let us know.
+- `PB-0101` train: If so give me a call, I would really like to get together for a cup of coffee or just a few minutes to enjoy the lovely weather outside.
+- `PB-0102` train: If so, just let me know who to contact and I will do so.
+- `PB-0103` train: If so, let me know if I can help.
+- `PB-0104` train: If so, please feel free to contact me.
+- `PB-0105` train: If so, please let me know what we agreed to.
+- `PB-0106` train: In the meantime, please do not hesitate to call if you have questions.
+- `PB-0107` train: In the meantime, please feel free to ask me any questions about the program.
+- `PB-0108` train: In the meantime, please feel free to contact me if I may be of further assistance.
+- `PB-0109` train: Join us for 2 days of comprehensive discussions, questions and answers - your input is essential for a successful DG market.
+- `PB-0110` train: Join us for a drink or two (or three) tomorrow at Ninfa's around 3:30 p.m.
+- `PB-0111` train: Join us for the Days of Caring and make a positive difference in the lives of one out of every two Houstonians!
+- `PB-0112` train: Just give me a call.
+- `PB-0113` train: Just keep in mind that PDVSA is there to supply an October cargo at +7.
+- `PB-0114` train: Just let me know and I'll call him when I get off this call.
+- `PB-0115` train: Just let me know if this causes a problem for either of you.
+- `PB-0116` train: Just let me know so I won't inconvenience you.
+- `PB-0117` train: Just let me know so that I can figure out what to do.
+- `PB-0118` train: Just let me know what you'd prefer and I'll be there...with bells on!
+- `PB-0119` train: Just let me know what works and we can play it by ear!
+- `PB-0120` train: Just let me know when & where to go!
+- `PB-0121` train: Just let me know who appropriate contacts will be, especially for the DPR and MPR, during the dates that you are out.
+- `PB-0122` train: Just let us know if it's a problem.
+- `PB-0123` train: Just let us know whether you trade SHORT or LONG term.
+- `PB-0124` train: Keep in mind that we will be using this data primarily for models, so look for cities you think will be important to your area of concern.
+- `PB-0125` train: Keep in mind the cases including pipe loop used the smallest diameter pipe possible.
+- `PB-0126` train: Keep in mind what would be a reasonble sale value for the asset mid-next year as per our plan.
+- `PB-0127` train: LET ME KNOW IF YOU WOULD LIKE ME TO WORK ANY OTHER SHIFT BEFORE JAN 27TH.
+- `PB-0128` train: Let me know about that weekend.
+- `PB-0129` train: Let me know if there is anything else.
+- `PB-0130` train: Let me know when you have a chance to start working on it.
+- `PB-0131` train: Let me know whether or not you will be at the game.
+- `PB-0132` train: Let me know about the deal #'s.
+- `PB-0133` train: Let me know about this weekend (i.e.
+- `PB-0134` train: Let me know and I will be glad to set something up.
+- `PB-0135` train: Let me know and I will have a Kobra (Reuters) trainer help setup anything you are not able to pull up into the Kobra app.
+- `PB-0136` train: Let me know and thanks again for your help.
+- `PB-0137` train: Let me know and we can coordinate.
+- `PB-0138` train: Let me know asap which date is better for you guys.
+- `PB-0139` train: Let me know asap because I am leaving town around 2pm for the weekend.
+- `PB-0140` train: Let me know at your earliest convenience and I'll finalize a court time over at the Met (6:00ish?).
+- `PB-0141` train: Let me know at your earliest convenience what time tomorrow works well for you.
+- `PB-0142` train: Let me know b/c the pricing is coming across in Unify as $2.29 rather than the $2.22833 you put in for the rest of the month.
+- `PB-0143` train: Let me know because if it is a bargain low.
+- `PB-0144` train: Let me know by January 15 which units you believe will require a CAM plan.
+- `PB-0145` train: Let me know how I can assist in any way in recruiting or transactions.
+- `PB-0146` train: Let me know how I can be specifically helpful to you and/or your colleagues.
+- `PB-0147` train: Let me know how I can help.
+- `PB-0148` train: Let me know how it looks.
+- `PB-0149` train: Let me know how that sounds.
+- `PB-0150` train: Let me know how things are with you these days.
+- `PB-0151` train: Let me know how you are and if you can meet for tea.
+- `PB-0152` train: Let me know how you are and what is happening.
+- `PB-0153` train: Let me know how you think we should proceed.
+- `PB-0154` train: Let me know how you want to proceed.
+- `PB-0155` train: Let me know how you would like to proceed.
+- `PB-0156` train: Let me know how you're doing when you get a chance.
+- `PB-0157` train: Let me know if this is even close to what you have in mind.
+- `PB-0158` train: Let me know if this is not the case.
+- `PB-0159` train: Let me know if you are still interested in playing.
+- `PB-0160` train: Let me know if you think this tone will do more harm than good.
+- `PB-0161` train: Let me know if Credit needs to follow up.
+- `PB-0162` train: Let me know if I am incorrect.
+- `PB-0163` train: Let me know if I can assist.
+- `PB-0164` train: Let me know if I can be of any assistance or if you have a recent English translation of a current deal.
+- `PB-0165` train: Let me know if I can be of any help.
+- `PB-0166` train: Let me know if I can help in any other way.
+- `PB-0167` train: Let me know if I left anything out, or need to do anything else.
+- `PB-0168` train: Let me know if I misstated and of the above issues.
+- `PB-0169` train: Let me know if I need to.
+- `PB-0170` train: Let me know if I'm missing part of a bigger picture or if you have questions.
+- `PB-0171` train: Let me know if I've missed anything.
+- `PB-0172` train: Let me know if acceptable and I will go ahead and execute.
+- `PB-0173` train: Let me know if anything else needs to be rundown quickly.
+- `PB-0174` train: Let me know if dogs or cats bother you so I can put them out(especially the damn cats).
+- `PB-0175` train: Let me know if it would be better to provide this to you in a different way.
+- `PB-0176` train: Let me know if one afternoon this week works for you.
+- `PB-0177` train: Let me know if that will work.
+- `PB-0178` train: Let me know if that is impossible -- I know you all are swamped with zillions
+- `PB-0179` train: Let me know if that meets your understanding.
+- `PB-0180` train: Let me know if that's a problem.
+- `PB-0181` train: Let me know if the counterparty has any further discrepancies with the value I calculated above.
+- `PB-0182` train: Let me know if there is anything else I can do.
+- `PB-0183` train: Let me know if there are any conflicts.
+- `PB-0184` train: Let me know if there is anything else you would like me to do on this.
+- `PB-0185` train: Let me know if there is anything I can do to help on either of these.
+- `PB-0186` train: Let me know if there is anything I can do to help-with RFF or otherwise.
+- `PB-0187` train: Let me know if there is anything else I need to do.
+- `PB-0188` train: Let me know if there is ever anything we can do.
+- `PB-0189` train: Let me know if there's anything I can do to help you.
+- `PB-0190` train: Let me know if there's anything else I can do to assist!
+- `PB-0191` train: Let me know if this is acceptable.
+- `PB-0192` train: Let me know if this doesn't get you what you need.
+- `PB-0193` train: Let me know if this helps?!
+- `PB-0194` train: Let me know if this is OK. You pick the time & place.
+- `PB-0195` train: Let me know if this is helpful for you, and if you'd like it included on the graph sheet.
+- `PB-0196` train: Let me know if this is not correct.
+- `PB-0197` train: Let me know if this is ok with you, thanks!
+- `PB-0198` train: Let me know if this is the deal you were looking for.
+- `PB-0199` train: Let me know if this is what you need.
+- `PB-0200` train: Let me know if this is what you needed or if there are other reports I can pull.
+- `PB-0201` train: Let me know if this is your understanding, as well.
+- `PB-0202` train: Let me know if this makes sense, and as always, thank you so much for your help!
+- `PB-0203` train: Let me know if this presents any problems.
+- `PB-0204` train: Let me know if this satisfies ENA's legal needs.
+- `PB-0205` train: Let me know if this tracks with where we're headed.
+- `PB-0206` train: Let me know if this would be possible.
+- `PB-0207` train: Let me know if we can help in setting up any appointments.
+- `PB-0208` train: Let me know if we get one on the calendar, tks - Bob
+- `PB-0209` train: Let me know if you need any further clarification of what I need, but I think IT should know.
+- `PB-0210` train: Let me know if you and yours will be attending.
+- `PB-0211` train: Let me know if you are OK with everything.
+- `PB-0212` train: Let me know if you are available and we can go hit the ball.
+- `PB-0213` train: Let me know if you are interested in the names on my list.
+- `PB-0214` train: Let me know if you are still in for the season.
+- `PB-0215` train: Let me know if you are still interested in coming and what you think about the fares.
+- `PB-0216` train: Let me know if you can make it.
+- `PB-0217` train: Let me know if you can play or not.
+- `PB-0218` train: Let me know if you can still make lunch this Thursday, 1/24/02.
+- `PB-0219` train: Let me know if you cannot.
+- `PB-0220` train: Let me know if you disagree.
+- `PB-0221` train: Let me know if you don't have it.
+- `PB-0222` train: Let me know if you ever get to Texas.
+- `PB-0223` train: Let me know if you get any other news.
+- `PB-0224` train: Let me know if you have any further questions.
+- `PB-0225` train: Let me know if you have any idea.
+- `PB-0226` train: Let me know if you have any interest in collecting...if not, you can just hold on to your raincheck until another time.
+- `PB-0227` train: Let me know if you have comments.
+- `PB-0228` train: Let me know if you have objections.
+- `PB-0229` train: Let me know if you have a convenient time.
+- `PB-0230` train: Let me know if you have a need, desire , or interest in such a meeting, no agenda on our side except for what we can do for you.
+- `PB-0231` train: Let me know if you have and concerns.
+- `PB-0232` train: Let me know if you have any questions or want to discuss.
+- `PB-0233` train: Let me know if you have any and when it is convenient for me to pick them up.
+- `PB-0234` train: Let me know if you have any comments on the documents or if we can further assist you.
+- `PB-0235` train: Let me know if you have any follow-up questions.
+- `PB-0236` train: Let me know if you have any friends that you think might want to play.
+- `PB-0237` train: Let me know if you have any further questions, or want to visit some more!
+- `PB-0238` train: Let me know if you have any other inquiries.
+- `PB-0239` train: Let me know if you have any questions concerning the above summary.
+- `PB-0240` train: Let me know if you have any questions on either one of these.
+- `PB-0241` train: Let me know if you have any questions on the agreement.
+- `PB-0242` train: Let me know if you have any questions on these issues.
+- `PB-0243` train: Let me know if you have any questions or comments.
+- `PB-0244` train: Let me know if you have any questions or concerns regarding this request.
+- `PB-0245` train: Let me know if you have any questions or if I can help you further.
+- `PB-0246` train: Let me know if you have any questions or if this overlaps with any other requests.
+- `PB-0247` train: Let me know if you have any questions or need anything else.
+- `PB-0248` train: Let me know if you have any questions regarding this.
+- `PB-0249` train: Let me know if you have any questions to the above.
+- `PB-0250` train: Let me know if you have any questions, tks - Bob
+- `PB-0251` train: Let me know if you have any suggestions.
+- `PB-0252` train: Let me know if you have anymore deals.
+- `PB-0253` train: Let me know if you have anymore questions.
+- `PB-0254` train: Let me know if you have other questions.
+- `PB-0255` train: Let me know if you have problems opening the document.
+- `PB-0256` train: Let me know if you have questions... T
+- `PB-0257` train: Let me know if you hear anything.
+- `PB-0258` train: Let me know if you need anything else.
+- `PB-0259` train: Let me know if you need anything further.
+- `PB-0260` train: Let me know if you need aything else.
+- `PB-0261` train: Let me know if you need my help.
+- `PB-0262` train: Let me know if you need one.
+- `PB-0263` train: Let me know if you need something else or if this is not what you are looking for.
+- `PB-0264` train: Let me know if you need the latest version of the language that MMS provided to us with the Relevant Gas day language.
+- `PB-0265` train: Let me know if you need to talk beforehand.
+- `PB-0266` train: Let me know if you prefer to play with Group A, Group B or have no preference.
+- `PB-0267` train: Let me know if you see a flaw in this plan, thanks, Serena Bishop
+- `PB-0268` train: Let me know if you think I really blew it.
+- `PB-0269` train: Let me know if you think this approach works or if you have suggested improvements in the language.
+- `PB-0270` train: Let me know if you think this is a problem.
+- `PB-0271` train: Let me know if you want redlines against the original docs.
+- `PB-0272` train: Let me know if you want another plan.
+- `PB-0273` train: Let me know if you want it redlined against something, and if so, which version.
+- `PB-0274` train: Let me know if you want me to call him back or help in any way.
+- `PB-0275` train: Let me know if you want to play.
+- `PB-0276` train: Let me know if you will be there so we can plan for food and drink.
+- `PB-0277` train: Let me know if you would agree to accept Goldman's agreement "as is" for the limited purpose of allowing Harry to navigate the site, with the intention of terminating the agreement when he is done.
+- `PB-0278` train: Let me know if you would like to grab a drink over the next 2 weeks.
+- `PB-0279` train: Let me know if you would like to join....
+- `PB-0280` train: Let me know if you would like to participate in any way.
+- `PB-0281` train: Let me know if you would like to pursue any of these redeployed employees.
+- `PB-0282` train: Let me know if you would like to sit down this morning and go over it.
+- `PB-0283` train: Let me know if you would like to speak directly of if I can assist in any way.
+- `PB-0284` train: Let me know if you'd like to see it.
+- `PB-0285` train: Let me know if you're going.
+- `PB-0286` train: Let me know if you're interested - they're free.
+- `PB-0287` train: Let me know of any questions/concerns.
+- `PB-0288` train: Let me know please if you can't make it.
+- `PB-0289` train: Let me know so I can get it done.
+- `PB-0290` train: Let me know so our bridging team can continue working on them.
+- `PB-0291` train: Let me know some dates that work for you in the next 1-2 weeks.
+- `PB-0292` train: Let me know that you think.
+- `PB-0293` train: Let me know the best way to reach you now.
+- `PB-0294` train: Let me know the details so we can start planning...
+- `PB-0295` train: Let me know this morning if that will be a major problem for anyone.
+- `PB-0296` train: Let me know waht works for you.
+- `PB-0297` train: Let me know what works (I think we should both go, if possible).
+- `PB-0298` train: Let me know what blanks you can fill in.
+- `PB-0299` train: Let me know what comments, questions or concerns either of you may have.
+- `PB-0300` train: Let me know what dates are good/bad and we can see what we come up with.
+- `PB-0301` train: Let me know what days would work for you.
+- `PB-0302` train: Let me know what else I need to do.
+- `PB-0303` train: Let me know what happens to you, on today.
+- `PB-0304` train: Let me know what is good for you....
+- `PB-0305` train: Let me know what questions you have and I'll do my best to answer them or promptly find an answer.
+- `PB-0306` train: Let me know what responses you receive today on the RFP.
+- `PB-0307` train: Let me know what the game plan is by noon, Friday, September 28, 2001.
+- `PB-0308` train: Let me know what the procedure is (i.e.
+- `PB-0309` train: Let me know what they decide.
+- `PB-0310` train: Let me know what things are going.
+- `PB-0311` train: Let me know what weekends on/after March 8 would work for you and how many people including yourself may like to come.
+- `PB-0312` train: Let me know what would be a good time to talk.
+- `PB-0313` train: Let me know what y'all's plans are for this weekend!
+- `PB-0314` train: Let me know what you would like.
+- `PB-0315` train: Let me know what you find out.
+- `PB-0316` train: Let me know what you thing about it.
+- `PB-0317` train: Let me know what you think about this.
+- `PB-0318` train: Let me know what you think about environmental indemnity language.
+- `PB-0319` train: Let me know what you think about format, detail, etc.
+- `PB-0320` train: Let me know what you think about it.
+- `PB-0321` train: Let me know what you think and I'll help co-ordinate the meeting.
+- `PB-0322` train: Let me know what you think and we will start the process.
+- `PB-0323` train: Let me know what you think, or if you need anything else.
+- `PB-0324` train: Let me know what you think, perhaps we should have our accountants talk.
+- `PB-0325` train: Let me know what you want to do.
+- `PB-0326` train: Let me know what you would like to do about this.
+- `PB-0327` train: Let me know what your thoughts are regarding this language.
+- `PB-0328` train: Let me know what's going on.
+- `PB-0329` train: Let me know when I can spring our plan on Jeff.
+- `PB-0330` train: Let me know when a convenient time would be for you, maybe Tuesday sometime?
+- `PB-0331` train: Let me know when a good time would be.
+- `PB-0332` train: Let me know when and if you talk to him.
+- `PB-0333` train: Let me know when that is done.
+- `PB-0334` train: Let me know when you are coming and I would like my boots.
+- `PB-0335` train: Let me know when you are free for lunch so we can all go out (I guess we will drag Debra along j/k).
+- `PB-0336` train: Let me know when you can get in.
+- `PB-0337` train: Let me know when you can take a breathier.
+- `PB-0338` train: Let me know when you have a few minutes ( any time after 2pm).
+- `PB-0339` train: Let me know when you have plans to be in Houston in the future.
+- `PB-0340` train: Let me know when you have some time.
+- `PB-0341` train: Let me know when you want to discuss the trigger price discrepancies.
+- `PB-0342` train: Let me know when you would like to discuss the "value" that GA brought to our pipeline group.
+- `PB-0343` train: Let me know when you would like to go over it all.
+- `PB-0344` train: Let me know when you would like to meet to review this.
+- `PB-0345` train: Let me know when you would like to sit down and go through them.
+- `PB-0346` train: Let me know when you've got things installed.
+- `PB-0347` train: Let me know where my errors in approach may be.
+- `PB-0348` train: Let me know where we need to go from here.
+- `PB-0349` train: Let me know where we stand.
+- `PB-0350` train: Let me know where you end up.
+- `PB-0351` train: Let me know where you want to go from here.
+- `PB-0352` train: Let me know which dates work best for you in the next few weeks.
+- `PB-0353` train: Let me know which one you are making.
+- `PB-0354` train: Let me know which ones we are waiting on credit to proceed further.
+- `PB-0355` train: Let me know your interest.
+- `PB-0356` train: Let me know your response, please.
+- `PB-0357` train: Let me know your thoughts and I can include anyone else that you would like.
+- `PB-0358` train: Let me know your thoughts (regarding tonight).
+- `PB-0359` train: Let me know your thoughts when possible.
+- `PB-0360` train: Let me know your thoughts.
+- `PB-0361` train: Let me know, Thank you,
+- `PB-0362` train: Let me know, and I'll do the deal.
+- `PB-0363` train: Let me know--I'll be at the office on Mon.
+- `PB-0364` train: Let us know if we can be of any assistance to you.
+- `PB-0365` train: Let us know soon so we can start making plans.
+- `PB-0366` train: Let us know what we can do to help.
+- `PB-0367` train: Let us know what you think.
+- `PB-0368` train: Let us know when you will next be in Houston.
+- `PB-0369` train: Let us know your thoughts.
+- `PB-0370` train: Mark Your Calendars!...Bring Your Child To Work Day will be Friday, June 29th.
+- `PB-0371` train: Mark your calendar: the Second Annual Holiday Ride of Lights and Dinner Celebration will be Sunday, December 9, beginning at 5pm!
+- `PB-0372` train: Mark your calendars and hopefully, most of you will be available to join us.
+- `PB-0373` train: Mark your calendars and tell all your coordinated (and/or good-looking) friends to come along.
+- `PB-0374` train: Note that the language sounds familiar.
+- `PB-0375` train: Note that DA agreements signed within the last three months may still be held under review by the CPUC, though no official word has yet been issued.
+- `PB-0376` train: Note that I need some input on the following: 1.
+- `PB-0377` train: Note that NGPL whined that the unique rules they are subject to place them at a competitve disadvantage to the rest of the industry (i.e., us) on this issue.
+- `PB-0378` train: Note that both our counterparties and creditors place great weight on our consistent rating profile.
+- `PB-0379` train: Note that in Susan's first answer, PG&E has no obligation to Transwestern to accept gas at Topock.
+- `PB-0380` train: Note that the Burlington contract #25025 under the SJ tab really should belong under the EOT tab.
+- `PB-0381` train: Note that the GTC gives us the option to request credit support during the term of the deal.
+- `PB-0382` train: Note that the IT Development group has no part in this business process beyond building the tools.
+- `PB-0383` train: Note that the Sheet 2--drops participation to bare essentials.
+- `PB-0384` train: Note that the assignment for the Wind River Contract No.
+- `PB-0385` train: Note that the date on the prices is 10.02.00 so they're somewhat stale, but arguably still indicative.
+- `PB-0386` train: Note that the letter agreement ties back to Article 6 of the Compression Services Agreement.
+- `PB-0387` train: Note that the service goes on for 10 years (as required by the accountants' 10 year amortization rule) and thus may be vulnerable to scrutiny and potential revenue crediting in TW's 2007 rate case.
+- `PB-0388` train: Note that we do not have September actuals for the MTBE Plant or Storage Facility.
+- `PB-0389` train: Note that we still need to legal entity's name from the South America office.
+- `PB-0390` train: Note,the current president of the Gambia, (President Yaya .A.Jammeh) is a close friend of mine.
+- `PB-0391` train: Otherwise, please let me know if you will not be able take the action requested and I will initiate an alternative plan.
+- `PB-0392` train: PLEASE NOTE THAT THE MASTER NETTING MEETING WILL BE AT 11:00 (CDT) RATHER THAN 10:00 AT ECN 791.
+- `PB-0393` train: PLEASE NOTE THAT WE START AT 8:30 BOTH DAYS.
+- `PB-0394` train: Please Join us this Wednesday night as planned to say Goodbye to Alejandra Chavez and Jeff Royed.
+- `PB-0395` train: Please be advised that Enron policy requires that all outside legal advice be coordinated through an inhouse lawyer, and certainly any legal advice given to Enron employees must be given to Enron counsel as well.
+- `PB-0396` train: Please be advised that Jay Williams will be our credit contact for all master netting agreement credit terms.
+- `PB-0397` train: Please be advised that Les Starck, Director of Federal Regulatory Affairs at Southern California Edison Company, has signed a Non-Disclosure Certificate in Docket No.
+- `PB-0398` train: Please be advised that Mr. Palmer is the appropriate person at Enron with whom to speak regarding this matter.
+- `PB-0399` train: Please be advised that a conference call regarding the above-referenced has been set for Friday, June 23, 2000, 10:30am central time.
+- `PB-0400` train: Please be advised that as of this moment there will not be a conference call for this Friday, June 16th.
+- `PB-0401` train: Please be advised that starting October 29th we will no longer provide meals for the group.
+- `PB-0402` train: Please be advised that the California Power Exchange Corporation has received a deposition subpoena from the California State Senate Select Committee to investigate price manipulation of the wholesale energy market.
+- `PB-0403` train: Please be advised that the KeySpan Energy Delivery deadline for October enrollments is Thursday, September 20, 2001 at 1:30PM (NY time) and the deadline for drops is Saturday, September 15, 2001 at 1:30PM (NY time).
+- `PB-0404` train: Please be advised that the KeySpan Energy Delivery deadline for September enrollments is Tuesday, August 21, 2001 at 1:30PM (NY time) and the deadline for drops is Thursday, August 16, 2001 at 1:30PM (NY time).
+- `PB-0405` train: Please be advised that the vessel is instructed to arrive Lake Charles June 9th 0400lt accordingly.
+- `PB-0406` train: Please be advised that your people and your visitors are most welcome onboard Hoegh Galleon.
+- `PB-0407` train: Please be aware that the confidentiality agreements that we typically sign as part of the acquisition evaluation process preclude any communication by Enron people with employees of the target company.
+- `PB-0408` train: Please be aware that the fate of thousands of people rests in your hands.
+- `PB-0409` train: Please be aware that we will not be having our Monday morning conference call this week.
+- `PB-0410` train: Please be aware that, after discussion with the customer, we are not pursuing this transaction.
+- `PB-0411` train: Please call me in the morning.
+- `PB-0412` train: Please call me when they are activated.
+- `PB-0413` train: Please call me when you are ready to discuss.
+- `PB-0414` train: Please call me after you have had a chance to review this.
+- `PB-0415` train: Please call me after you have had a chance to review the contract.
+- `PB-0416` train: Please call me after you have had the chance to take a look at it.
+- `PB-0417` train: Please call me after you review this to discuss further.
+- `PB-0418` train: Please call me as soon as possible - we are going to move fast.
+- `PB-0419` train: Please call me at Gerald's office if you have any questions.
+- `PB-0420` train: Please call me at your convenience Saludos
+- `PB-0421` train: Please call me at your convenience to discuss this.
+- `PB-0422` train: Please call me at your convenience to discuss the remaining open issues.
+- `PB-0423` train: Please call me at your earliest convenience.
+- `PB-0424` train: Please call me directly with any comments or questions that you may have.
+- `PB-0425` train: Please call me if I can help get these documents signed today.
+- `PB-0426` train: Please call me if there are any questions.
+- `PB-0427` train: Please call me if you have any comments or other items to discuss.
+- `PB-0428` train: Please call me if you have any confusion over which Template to use.
+- `PB-0429` train: Please call me if you have any questions about this.
+- `PB-0430` train: Please call me if you have any questions and please let me know when this is done so I can process it in the back office.
+- `PB-0431` train: Please call me if you have any questions regarding my plans.
+- `PB-0432` train: Please call me if you need anything further.
+- `PB-0433` train: Please call me in the a.m. for other questions you may have.
+- `PB-0434` train: Please call me in the morning and we can discuss.
+- `PB-0435` train: Please call me in the morning so that we can be sure to dot the "i's" and cross the "t's".
+- `PB-0436` train: Please call me no later than than 9:00 with any comments.
+- `PB-0437` train: Please call me once you have located the Metals agreement as Greg indicated to me in a voice mail that he needs an answer this morning.
+- `PB-0438` train: Please call me or Bob with any comments or questions you might have.
+- `PB-0439` train: Please call me or Chris Abel if you have questions.
+- `PB-0440` train: Please call me or Sara with any questions or comments with respect to the enclosed.
+- `PB-0441` train: Please call me or Tana if you have any questions.
+- `PB-0442` train: Please call me or e:mail any comments or suggestions.
+- `PB-0443` train: Please call me so that I can comply with Greg's request..
+- `PB-0444` train: Please call me so that we may discuss.
+- `PB-0445` train: Please call me so we can talk for a few minutes.
+- `PB-0446` train: Please call me to discuss after you have had a chance to decide what you want to do.
+- `PB-0447` train: Please call me to discuss as it would be nice to finalize by April 6.
+- `PB-0448` train: Please call me to discuss.
+- `PB-0449` train: Please call me to resolve.
+- `PB-0450` train: Please call me tomorrow and let's talk about how we can jump start this.
+- `PB-0451` train: Please call me tomorrow when you have a minute, so perhaps we can sit at a conference table and I can point out the differences one by one.
+- `PB-0452` train: Please call me when convenient to discuss further.
+- `PB-0453` train: Please call me when you are back in the Sao Paulo office if you have any questions.
+- `PB-0454` train: Please call me when you are back in the office.
+- `PB-0455` train: Please call me when you have had an opportunity to review the document.
+- `PB-0456` train: Please call me when you want to discuss IMP.
+- `PB-0457` train: Please call me with a suggested time.
+- `PB-0458` train: Please call me with any comments.
+- `PB-0459` train: Please call me with any questions ypu may have.
+- `PB-0460` train: Please call me with questions.
+- `PB-0461` train: Please call me with your comments as soon as possible.
+- `PB-0462` train: Please call me with your comments.
+- `PB-0463` train: Please come by the Rates and Certificates department, EB3990, at 2:00pm Friday for some cake and punch.
+- `PB-0464` train: Please contact me anytime I can assist you towards this goal.
+- `PB-0465` train: Please contact me about the numbers of tickets you will need.
+- `PB-0466` train: Please contact me for detailed interview packets of each candidate.
+- `PB-0467` train: Please contact me if there is any problem opening the electronic version.
+- `PB-0468` train: Please contact me if you have any question regarding last weeks prices.
+- `PB-0469` train: Please contact me if you have any questions on this matter.
+- `PB-0470` train: Please contact me if you have any questions regarding the price list.
+- `PB-0471` train: Please contact me if you have further questions.
+- `PB-0472` train: Please contact me once you have had a chance to review.
+- `PB-0473` train: Please contact me or Julia with any questions.
+- `PB-0474` train: Please contact me to discuss our response to these concerns.
+- `PB-0475` train: Please contact me to discuss.
+- `PB-0476` train: Please contact me upon receipt to discuss and to fill in the blanks.
+- `PB-0477` train: Please contact me with any questions or comments.
+- `PB-0478` train: Please contact me with your comments and suggestions.
+- `PB-0479` train: Please do not hesitate to contact me with any questions you may have regarding this matter.
+- `PB-0480` train: Please do not hesitate to ask if there is any questions.
+- `PB-0481` train: Please do not hesitate to call if we need to discuss this further.
+- `PB-0482` train: Please do not hesitate to call me with ANY questions!!
+- `PB-0483` train: Please do not hesitate to contact me if you have any further questions.
+- `PB-0484` train: Please do not hesitate to contact me should there be any problems.
+- `PB-0485` train: Please do not hesitate to contact me with any questions and or comments regarding this matter.
+- `PB-0486` train: Please do not hesitate to contact me with your questions and or comments regarding the enclosed.
+- `PB-0487` train: Please do not hesitate to contact the Legal affairs dept.
+- `PB-0488` train: Please do not hesitate to give me a call if you have any questions or I can be of further assistance.
+- `PB-0489` train: Please do not hesitate to give me a call to discuss any issues and or concerns you may have regarding this matter.
+- `PB-0490` train: Please do not hesitate to give me a call with any questions and or comments regarding this matter.
+- `PB-0491` train: Please do not hesitate to give me a call with any questions you may have concerning this matter.
+- `PB-0492` train: Please do not hesitate to give me a call with any questions you may have regarding the enclosed.
+- `PB-0493` train: Please don't hesitate to call if you have any questions, or problems, of the work sort, of course.
+- `PB-0494` train: Please don't hesitate to call me if you have any questions or comments.
+- `PB-0495` train: Please feel free to ask questions on the status of the class.
+- `PB-0496` train: Please feel free to attend and give your opinions.
+- `PB-0497` train: Please feel free to call before then.
+- `PB-0498` train: Please feel free to call if you have any questions.
+- `PB-0499` train: Please feel free to call if you need to discuss this matter further.
+- `PB-0500` train: Please feel free to call me at anytime.
+- `PB-0501` train: Please feel free to call me if you have any questions on the latest developments.
+- `PB-0502` train: Please feel free to call me if you should need any assistance.
+- `PB-0503` train: Please feel free to call me to discuss any of the proceedings or to answer any questions.
+- `PB-0504` train: Please feel free to call upon me at any time.
+- `PB-0505` train: Please feel free to contact me at any time to talk on any topic.
+- `PB-0506` train: Please feel free to contact me if you wish to discuss the Xcelerator further.
+- `PB-0507` train: Please feel free to contact me if you have and questions or concerns.
+- `PB-0508` train: Please feel free to contact me if you have any questions or problems getting into the system.
+- `PB-0509` train: Please feel free to contact me if you have any questions.
+- `PB-0510` train: Please feel free to contact me if you wish to discuss this further.
+- `PB-0511` train: Please feel free to contact me should you need any assistance.
+- `PB-0512` train: Please feel free to contact the following individuals in our legal department at Enron to discuss the documents in more detail.
+- `PB-0513` train: Please feel free to contact your HR representative if you have further questions on the programs or recommendations on how they can be improved.
+- `PB-0514` train: Please feel free to customize the various product views and other displays as you see fit.
+- `PB-0515` train: Please feel free to do so, the more, the merrier!
+- `PB-0516` train: Please feel free to give me a call if you have any questions or concerns.
+- `PB-0517` train: Please feel free to join any of the calls to catch up on progress we are making with getting contracts in place.
+- `PB-0518` train: Please feel free to shout with any questions.
+- `PB-0519` train: Please feel free to take some liberties and rearrange or omit some of the things I stated above.
+- `PB-0520` train: Please feel free to use my name when contacting either of them.
+- `PB-0521` train: Please feel free to use those anytime you feel the urge.
+- `PB-0522` train: Please get back to me and Mike with the results of your analysis.
+- `PB-0523` train: Please get back to me as soon as possible (I'm setting up the template in Global Contracts right now).
+- `PB-0524` train: Please get back to me at your earliest convenience.
+- `PB-0525` train: Please get back to me with the selection.
+- `PB-0526` train: Please get in touch with us to discuss how we proceed from here.
+- `PB-0527` train: Please give me a call ASAP on marketing affiliate issue on TW Enron Online deal.
+- `PB-0528` train: Please give me a call after Thanksgiving.
+- `PB-0529` train: Please give me a call after you have had a chance to review same.
+- `PB-0530` train: Please give me a call and suggest some time when we may meet.
+- `PB-0531` train: Please give me a call and we will discuss the issues surrounding this new structure and the best way to communicate it to those involved to make this the most effective.
+- `PB-0532` train: Please give me a call as I am the first point of contact for negotiating the guaranty.
+- `PB-0533` train: Please give me a call at your convenience, to discuss this agreement.
+- `PB-0534` train: Please give me a call at your earliest convenience.
+- `PB-0535` train: Please give me a call if I can be of further assistance.
+- `PB-0536` train: Please give me a call if any questions.
+- `PB-0537` train: Please give me a call if you have an interest.
+- `PB-0538` train: Please give me a call if you have any questions about SoCal's proposal.
+- `PB-0539` train: Please give me a call if you have any questions or want to discuss these matters.
+- `PB-0540` train: Please give me a call if, you are unable to attend.
+- `PB-0541` train: Please give me a call in the morning to discuss.
+- `PB-0542` train: Please give me a call next week and we can discuss this in more detail.
+- `PB-0543` train: Please give me a call on Fri morning.
+- `PB-0544` train: Please give me a call or have Dave call me so that we can handle this as expeditiously as possible.
+- `PB-0545` train: Please give me a call to discuss and please designate your response as "Privileged and Confidential, Attorney Client Privileged."
+- `PB-0546` train: Please give me a call to discuss.
+- `PB-0547` train: Please give me a call upon your review to discuss.
+- `PB-0548` train: Please give me a call when you have a moment so I can fill you in, and we can discuss the feedback we need to provide internally and to VEPCO (they're expecting something by tomorrow - Tuesday, 11/27/01) Please feel free to call me at any time.
+- `PB-0549` train: Please give me a call with any questions you may have regarding the enclosed.
+- `PB-0550` train: Please give me a call with any questions and or comments regarding this matter.
+- `PB-0551` train: Please give me a call with your questions and or comments regarding the enclosed.
+- `PB-0552` train: Please give me a call, and be advised that Jeff and Steve are going to call you.
+- `PB-0553` train: Please give me a call.
+- `PB-0554` train: Please give them my best.
+- `PB-0555` train: Please give us a call tomorrow to discuss briefly.
+- `PB-0556` train: Please give us a call, should you need us.
+- `PB-0557` train: Please join me in congratulating Jeff on his new responsibilities.
+- `PB-0558` train: Please join me in congratulating Paula on her new responsibilities and in wishing Rebecca well in her future endeavors.
+- `PB-0559` train: Please join me in congratulating Terry Thorn on his 20th anniversary at Enron and on his decision to step back from the fray, shift gears and retire on August 1.
+- `PB-0560` train: Please join me in congratulating our colleagues on their promotions.
+- `PB-0561` train: Please join me in congratulating them on their new responsibilities.
+- `PB-0562` train: Please join me in congratulating these individuals on their new assignments.
+- `PB-0563` train: Please join me in giving Jeff your full support, and thank you for all of your continued hard work.
+- `PB-0564` train: Please join me in supporting this management team as it strives to maximize Enron's return on its assets.
+- `PB-0565` train: Please join me in welcoming Angela Cadena and Mike Danielson to Enron North America.
+- `PB-0566` train: Please join me in welcoming Jana to the ETS team.
+- `PB-0567` train: Please join me in working with Traci, Ted and Anna to ensure the success of this important program.
+- `PB-0568` train: Please join us at Teala's (W. Dallas) on Thursday, November 29th, beginning at 5pm.
+- `PB-0569` train: Please join us at the welcome celebration for Baby Patterson!!!!
+- `PB-0570` train: Please join us for a celebration of Energy Operations promotions, hosted by ENA Energy Operations Management Team.
+- `PB-0571` train: Please join us for a cocktail reception and Harvard Club of Houston Town Meeting featuring Dr. Roland Smith, Jr.
+- `PB-0572` train: Please join us in congratulating Billy on his new responsibilities.
+- `PB-0573` train: Please join us in congratulating Fred, Laura and Frank in their new roles.
+- `PB-0574` train: Please join us in congratulating Greg, Mark and Paul on their new roles.
+- `PB-0575` train: Please join us in congratulating Orlando and Brett on their new duties.
+- `PB-0576` train: Please join us in congratulating Sally on her new role.
+- `PB-0577` train: Please join us in supporting the efforts of this new group.
+- `PB-0578` train: Please join us in thanking Philippe for his many years of service to the company and in wishing him the very best.
+- `PB-0579` train: Please join us in welcoming Dave.
+- `PB-0580` train: Please join us this Wednesday night so we can spend time with Alejandra on her last night in Houston and wish her the best of luck on her move to El Paso, TX.
+- `PB-0581` train: Please join us to cheer the Flame Relay and show Houston and the world that we are truly the Heartbeat of America.
+- `PB-0582` train: Please join us to welcome the Olympic Flame to Houston.
+- `PB-0583` train: Please join us to wish Alice well.
+- `PB-0584` train: Please keep in mind that Julie Gomez has not yet had a chance to review this version of the document.
+- `PB-0585` train: Please keep in mind that your "est_" account will only be valid until UBSWE Day 1, and you will have to request an extension of these rights should you need them beyond that date.
+- `PB-0586` train: Please keep in mind, she loves her job, these are just ideas to make it that much better.
+- `PB-0587` train: Please keep in mind, this memo should be kept confidential.
+- `PB-0588` train: Please let me know if it looks alright to you.
+- `PB-0589` train: Please let me know if there are other things that may cause the waiver period to expire early.
+- `PB-0590` train: Please let me know if this is okay with you.
+- `PB-0591` train: Please let me know if you can or cannot attend the meeting.
+- `PB-0592` train: Please let me know if you do not find them.
+- `PB-0593` train: Please let me know if you would like to participate.
+- `PB-0594` train: Please let me know ASAP as the lawyers are headed to San Antonio tomorrow.
+- `PB-0595` train: Please let me know ASAP if you have any comments.
+- `PB-0596` train: Please let me know a convenient time for you.
+- `PB-0597` train: Please let me know a good phone number and time to contact you.
+- `PB-0598` train: Please let me know also if there are no issues.
+- `PB-0599` train: Please let me know and I will set up a conference room if you can do it.
+- `PB-0600` train: Please let me know and I'll alert the swap group.
+- `PB-0601` train: Please let me know and I'll chat with Mara.
+- `PB-0602` train: Please let me know any FUMC members that work at Enron.
+- `PB-0603` train: Please let me know as I would like to call Joe back.
+- `PB-0604` train: Please let me know as issues develop and I will assist as necessary.
+- `PB-0605` train: Please let me know as soon as possible & I will let Paige know.
+- `PB-0606` train: Please let me know as soon as possible if you have a conflict that will keep you from attending the meeting.
+- `PB-0607` train: Please let me know as soon as possible the session that you would be interested in conducting for the NABA Conference.
+- `PB-0608` train: Please let me know as soon as possible whether you have any problems with this counterparty.
+- `PB-0609` train: Please let me know as soon as you can if you are not going to be able to make it.
+- `PB-0610` train: Please let me know as we are comparing this to another product.
+- `PB-0611` train: Please let me know as we have not made our airline reservations.
+- `PB-0612` train: Please let me know because I need to get back to her.
+- `PB-0613` train: Please let me know by Wednesday morning if you need anything done.
+- `PB-0614` train: Please let me know by return e:mail if you will be able to attend the lunch.
+- `PB-0615` train: Please let me know by the end of the day Wednesday.
+- `PB-0616` train: Please let me know for planning purposes.
+- `PB-0617` train: Please let me know how I can be of assistance with your efforts.
+- `PB-0618` train: Please let me know how I can get on a list to talk with potential candidates.
+- `PB-0619` train: Please let me know how I can help in getting everything done.
+- `PB-0620` train: Please let me know how it looks as soon as possible so we can resolve variances before the system is shut down.
+- `PB-0621` train: Please let me know how this can be resolved.
+- `PB-0622` train: Please let me know how this works for you.
+- `PB-0623` train: Please let me know how to handle this issue.
+- `PB-0624` train: Please let me know how to proceed.
+- `PB-0625` train: Please let me know how we can proceed.
+- `PB-0626` train: Please let me know how we should proceed.
+- `PB-0627` train: Please let me know how you want to handle defaults.
+- `PB-0628` train: Please let me know how you wish to handle this and I will proceed.
+- `PB-0629` train: Please let me know how you would like me to handle this.
+- `PB-0630` train: Please let me know how you would like me to proceed regarding this matter.
+- `PB-0631` train: Please let me know how you'd like to proceed and how I can be of assistance.
+- `PB-0632` train: Please let me know how you'd like to proceed.
+- `PB-0633` train: Please let me know if they charge you guys anything.
+- `PB-0634` train: Please let me know if this does not work for you.
+- `PB-0635` train: Please let me know if this is the kind of thing I can get by Friday since I leave for London Friday afternoon and would like to take the computer (complete with modem) with me.
+- `PB-0636` train: Please let me know if you have any comments to the letter.
+- `PB-0637` train: Please let me know if you have any problem with the transaction and I will pursue it.
+- `PB-0638` train: Please let me know if you have any question and or comments regarding the enclosed.
+- `PB-0639` train: Please let me know if I can be of further assistance.
+- `PB-0640` train: Please let me know if I can help you further.
+- `PB-0641` train: Please let me know if I have left out any items.
+- `PB-0642` train: Please let me know if I misunderstood or if in fact the ball is in my court.
+- `PB-0643` train: Please let me know if I should contact somebody else.
+- `PB-0644` train: Please let me know if I've misconstrued anything.
+- `PB-0645` train: Please let me know if I've contacted the correct people, and if I've contacted the incorrect people.
+- `PB-0646` train: Please let me know if Ted has any comments.
+- `PB-0647` train: Please let me know if and when you would like to meet.
+- `PB-0648` train: Please let me know if any disussions take place concering the CommodityLogic amendments with Sempra.
+- `PB-0649` train: Please let me know if anyone is familiar with this item.
+- `PB-0650` train: Please let me know if anything comes up, and also if we need to meet.
+- `PB-0651` train: Please let me know if anything looks different, other than that, on your end.
+- `PB-0652` train: Please let me know if either of the above are necessary.
+- `PB-0653` train: Please let me know if either of you hear any info that would be of help.
+- `PB-0654` train: Please let me know if it acceptable.
+- `PB-0655` train: Please let me know if that is the case.
+- `PB-0656` train: Please let me know if the brokers are not accomodating your requests; we may need to ask John or Louise to place calls into the brokers to move this process along.
+- `PB-0657` train: Please let me know if the notes don't correctly reflect your memory of the conversations.
+- `PB-0658` train: Please let me know if the positions we are reporting for the Canadian traders are correct.
+- `PB-0659` train: Please let me know if the pricing is acceptable.
+- `PB-0660` train: Please let me know if the timing works for our group in Houston and if you have other thoughts.
+- `PB-0661` train: Please let me know if there are any days that week that won't work for you.
+- `PB-0662` train: Please let me know if there are any errors, and I have one question about what Mr. Lay's indirect holdings of Compaq are.
+- `PB-0663` train: Please let me know if there is a one hour slot that will work for you.
+- `PB-0664` train: Please let me know if there is any other detail you need.
+- `PB-0665` train: Please let me know if there is any way that I can help you.
+- `PB-0666` train: Please let me know if there is anyone else who needs to be in the loop on this.
+- `PB-0667` train: Please let me know if there is anything I need to do to help.
+- `PB-0668` train: Please let me know if there is anything I can do to keep the process running smoothly or assist you in any way.
+- `PB-0669` train: Please let me know if there is anything I can do, because I'll be more than happy to help out again.
+- `PB-0670` train: Please let me know if there is anything I'm missing.
+- `PB-0671` train: Please let me know if there is anything else you need from me.
+- `PB-0672` train: Please let me know if there is anything elso you need form me.
+- `PB-0673` train: Please let me know if there will be any problems getting those to me.
+- `PB-0674` train: Please let me know if these are okay, and I will get my secretary to deliver to you originals on ENA stationary.
+- `PB-0675` train: Please let me know if this is a problem.
+- `PB-0676` train: Please let me know if this agrees with your view.
+- `PB-0677` train: Please let me know if this could potentially work.
+- `PB-0678` train: Please let me know if this date does not work.
+- `PB-0679` train: Please let me know if this doesn't work for you.
+- `PB-0680` train: Please let me know if this format is accessible and useful for you.
+- `PB-0681` train: Please let me know if this is acceptable to you?
+- `PB-0682` train: Please let me know if this is possible.
+- `PB-0683` train: Please let me know if this is incorrect.
+- `PB-0684` train: Please let me know if this issue has been resolved.
+- `PB-0685` train: Please let me know if this presents a problem for any of you.
+- `PB-0686` train: Please let me know if this presents any problem.
+- `PB-0687` train: Please let me know if this time is convenient for you.
+- `PB-0688` train: Please let me know if this was ever done.
+- `PB-0689` train: Please let me know if this works for you, and I'll get us a conference room.
+- `PB-0690` train: Please let me know if this works for you, and if it doesn't, please let me know if there's a time after 1 PM PDT that works for you.
+- `PB-0691` train: Please let me know if we are going to go back to those months that we underbilled them so that NNG can recoup that money.
+- `PB-0692` train: Please let me know if we got close.
+- `PB-0693` train: Please let me know if we need any others.
+- `PB-0694` train: Please let me know if we will be able to roll out a similar voluntary separation program in Montreal.
+- `PB-0695` train: Please let me know if you are aware of any others.
+- `PB-0696` train: Please let me know if you and Mrs. Lay are able to attend.
+- `PB-0697` train: Please let me know if you are able to attend.
+- `PB-0698` train: Please let me know if you are able to join him.
+- `PB-0699` train: Please let me know if you are able to play, we may be short tonight.
+- `PB-0700` train: Please let me know if you are available.
+- `PB-0701` train: Please let me know if you are interested in participating in the build, and whether you want to assist in the planning.
+- `PB-0702` train: Please let me know if you are interested in renewing for the year 2002.
+- `PB-0703` train: Please let me know if you are not going to be able to move these today by 3:30.
+- `PB-0704` train: Please let me know if you are okay with these amendments.
+- `PB-0705` train: Please let me know if you are planning to attend by Monday, October 22, 2001.
+- `PB-0706` train: Please let me know if you are still interested in playing and whether you will be available Monday or not.
+- `PB-0707` train: Please let me know if you are still having issues reporting and/or when to expect the year end data.
+- `PB-0708` train: Please let me know if you aren't available.
+- `PB-0709` train: Please let me know if you can be available on Tuesday, May 15th, 2:00 cst for a conference call re the above-referenced.
+- `PB-0710` train: Please let me know if you can deliver primary firm into these market areas.
+- `PB-0711` train: Please let me know if you can make your calendar available for these meetings.
+- `PB-0712` train: Please let me know if you can't make this new time.
+- `PB-0713` train: Please let me know if you cannot attend.
+- `PB-0714` train: Please let me know if you cannot log in.
+- `PB-0715` train: Please let me know if you have any idea where they can be found.
+- `PB-0716` train: Please let me know if you have any problems opening the document or reading it.
+- `PB-0717` train: Please let me know if you have an questions or comments.
+- `PB-0718` train: Please let me know if you have any adjustments and I will correct prior to this afternoon's meeting.
+- `PB-0719` train: Please let me know if you have any comments on this form or any concerns about implementing this process.
+- `PB-0720` train: Please let me know if you have any comments or questions on the list.
+- `PB-0721` train: Please let me know if you have any comments or suggestions.
+- `PB-0722` train: Please let me know if you have any comments regarding these procedures and how you would like to proceed.
+- `PB-0723` train: Please let me know if you have any concerns.
+- `PB-0724` train: Please let me know if you have any more questions, this deal is a real pain in the butt.
+- `PB-0725` train: Please let me know if you have any problems with this assignment.
+- `PB-0726` train: Please let me know if you have any question regarding same.
+- `PB-0727` train: Please let me know if you have any question regarding the enclosed letter.
+- `PB-0728` train: Please let me know if you have any questions after reading it.
+- `PB-0729` train: Please let me know if you have any questions in this regard.
+- `PB-0730` train: Please let me know if you have any questions or what I can do to help.
+- `PB-0731` train: Please let me know if you have any questions, Naveen
+- `PB-0732` train: Please let me know if you have any questions, or I can be of further assistance.
+- `PB-0733` train: Please let me know if you have any suggestions for a spot for dinner.
+- `PB-0734` train: Please let me know if you have not received this yet.
+- `PB-0735` train: Please let me know if you have questions or would like me to summarize this for you in a more useful format for your reference.
+- `PB-0736` train: Please let me know if you have time to stop by beginning at around 5:30p.m.
+- `PB-0737` train: Please let me know if you like its functionality, and provide me some input on how you might want to fiddle with it when doing real time pricing.
+- `PB-0738` train: Please let me know if you need any help packing and I will be more than happy to help you.
+- `PB-0739` train: Please let me know if you need further help.
+- `PB-0740` train: Please let me know if you or the counterparty have any further questions or comments.
+- `PB-0741` train: Please let me know if you plan on attending.
+- `PB-0742` train: Please let me know if you should need anything further -- phone calls are okay.
+- `PB-0743` train: Please let me know if you want more details.
+- `PB-0744` train: Please let me know if you want me to participate in any gas panels.
+- `PB-0745` train: Please let me know if you want the spot GTC's as well.
+- `PB-0746` train: Please let me know if you want to meet to talk about the details.
+- `PB-0747` train: Please let me know if you would like to attend this meeting.
+- `PB-0748` train: Please let me know if you would agree that these would be worthwhile and, if you wish, you can suggest some that you have had experience with.
+- `PB-0749` train: Please let me know if you would like for me to conference you in.
+- `PB-0750` train: Please let me know if you would like them to attend for career development purposes.
+- `PB-0751` train: Please let me know if you would like to discuss this.
+- `PB-0752` train: Please let me know if you'd like me to run the report and under what terms.
+- `PB-0753` train: Please let me know of anything else you need.
+- `PB-0754` train: Please let me know of some days/time-slots that are open to you in the next couple of weeks, and we will try and firm up the visit.
+- `PB-0755` train: Please let me know of the GD physical deal of 92 mmbtu/d.
+- `PB-0756` train: Please let me know so I can include.
+- `PB-0757` train: Please let me know so that we can go ahead and set this up in production.
+- `PB-0758` train: Please let me know the status.
+- `PB-0759` train: Please let me know the time and location for dinner on Wednesday night.
+- `PB-0760` train: Please let me know what steps we need to take at the West Desk to help complete this process.
+- `PB-0761` train: Please let me know what Credit wants to do.
+- `PB-0762` train: Please let me know what I can do to help.
+- `PB-0763` train: Please let me know what I need to do to complete this task.
+- `PB-0764` train: Please let me know what I should do to follow up.
+- `PB-0765` train: Please let me know what else I need to do to expedite this process.
+- `PB-0766` train: Please let me know what else we need to discuss or if anyone disagrees.
+- `PB-0767` train: Please let me know what other info you need to tee this up.
+- `PB-0768` train: Please let me know what time works for you on Monday.
+- `PB-0769` train: Please let me know what you can do.
+- `PB-0770` train: Please let me know what you find.
+- `PB-0771` train: Please let me know what you need from us to facilitate your business.
+- `PB-0772` train: Please let me know what you need to finish this.
+- `PB-0773` train: Please let me know what you need.
+- `PB-0774` train: Please let me know what you think about my proposal.
+- `PB-0775` train: Please let me know what you think, and we'll go from there.
+- `PB-0776` train: Please let me know what you think.
+- `PB-0777` train: Please let me know what you would like to bring so that I can make sure that we don't end up with 8 dozen brownies or 6 pecan pies and no salad or appetizers!
+- `PB-0778` train: Please let me know what you would like to do.
+- `PB-0779` train: Please let me know what your availability is during this time period, and I'll be back in touch to nail down an exact time or to suggest an alternative date/time.
+- `PB-0780` train: Please let me know what your view on this would be and we will work on what steps we need to take to make it happen.
+- `PB-0781` train: Please let me know whatever we know about that deal--points, term, etc.
+- `PB-0782` train: Please let me know when I can come up and discuss this with you.
+- `PB-0783` train: Please let me know when it would be most convenient to stop by.
+- `PB-0784` train: Please let me know when our new socal and pg&e index descriptions are available.
+- `PB-0785` train: Please let me know when this has been fixed.
+- `PB-0786` train: Please let me know when this is complete.
+- `PB-0787` train: Please let me know when this is done.
+- `PB-0788` train: Please let me know when we can expect to receive the executed documents for final processing.
+- `PB-0789` train: Please let me know when we can expect to see these adjustments in your DPR.
+- `PB-0790` train: Please let me know when would be a good time to come by.
+- `PB-0791` train: Please let me know when you are available for the call this week.
+- `PB-0792` train: Please let me know when you are available.
+- `PB-0793` train: Please let me know when you can talk.
+- `PB-0794` train: Please let me know when you can where you stand on the above.
+- `PB-0795` train: Please let me know when you get a chance.
+- `PB-0796` train: Please let me know when you guys are available and I will set that time aside for you.
+- `PB-0797` train: Please let me know when you have some time so that we can talk about Brazil.
+- `PB-0798` train: Please let me know when you have time to do another trial.
+- `PB-0799` train: Please let me know when you would like Brad to sign for our side.
+- `PB-0800` train: Please let me know whenever you have a free moment - this is certainly not an urgent request, and I completely understand if the list needs to stay as is.
+- `PB-0801` train: Please let me know whether or not you agree or can offer any suggestions.
+- `PB-0802` train: Please let me know whether or not this service would be of value to you.
+- `PB-0803` train: Please let me know which of these dates works best for you.
+- `PB-0804` train: Please let me know who will be working on this from your group or call to discuss any questions.
+- `PB-0805` train: Please let me know who I need to work with to make each of these things happen.
+- `PB-0806` train: Please let me know who I should be speaking with about these transactions.
+- `PB-0807` train: Please let me know who handles this one.
+- `PB-0808` train: Please let me know who will be available from the Risk side.
+- `PB-0809` train: Please let me know who will handle.
+- `PB-0810` train: Please let me know who will replace Messrs. Derrick and Whalley, so I can paper all of the above for the entities listed below.
+- `PB-0811` train: Please let me know why my VAR is $2.2 million.
+- `PB-0812` train: Please let me know your comments, frequency of review, whether any other group should monitor, etc.
+- `PB-0813` train: Please let me know your availability with regard to this meeting.
+- `PB-0814` train: Please let me know your availability.
+- `PB-0815` train: Please let me know your comments before noon tomorrow if possible.
+- `PB-0816` train: Please let me know your comments by C.O.B.
+- `PB-0817` train: Please let me know your decision.
+- `PB-0818` train: Please let me know your exception time.
+- `PB-0819` train: Please let me know your level of interest.
+- `PB-0820` train: Please let me know your preference.
+- `PB-0821` train: Please let me know your thoughts as soon as possible.
+- `PB-0822` train: Please let me know your thoughts asap.
+- `PB-0823` train: Please let me know your thoughts on the proposed program, because obviously we need to get started ASAP.
+- `PB-0824` train: Please let me know your thoughts on these and any other issues.
+- `PB-0825` train: Please let me know your thoughts on this date.
+- `PB-0826` train: Please let me know your views on the tone and message as well.
+- `PB-0827` train: Please let me know, if we need to discuss further.
+- `PB-0828` train: Please let me know, when you want us to pull the trigger on the contractors....!
+- `PB-0829` train: Please let us know any concerns you may have so that we can share them with her.
+- `PB-0830` train: Please let us know if there is any problem..
+- `PB-0831` train: Please let us know if there is any problems, and if there is any delay in PortCalc or Excel ( Database related) processing.
+- `PB-0832` train: Please let us know if there is any questions or concerns.
+- `PB-0833` train: Please let us know if there is anything we can do to assist you with your future visits to Houston.
+- `PB-0834` train: Please let us know if you have any questions or need anything else.
+- `PB-0835` train: Please let us know if you have any questions.
+- `PB-0836` train: Please let us know if you need any details for the valuation - we would greatly appreciate your advice, as soon as possible, regarding the "form of settlement offer" we should use to approach MCV.
+- `PB-0837` train: Please let us know if you're at all interested.
+- `PB-0838` train: Please let us know right away if you want the spot.
+- `PB-0839` train: Please let us know what is really going on.
+- `PB-0840` train: Please let us know when we do not perform to your expectation.
+- `PB-0841` train: Please let us know when we will receive the remaining documentation so that we can finalize our negotiations.
+- `PB-0842` train: Please let us know when you have determined the appropriate counterparty.
+- `PB-0843` train: Please let us know when you'd like to "regroup".
+- `PB-0844` train: Please let us know where would be convenient for you - if it works, we have offices downtown on Pine Street and Mr. Casey has an apartment at Essex House on Central Park South.
+- `PB-0845` train: Please let us know who should attend.
+- `PB-0846` train: Please mark your calendar and plan to attend.
+- `PB-0847` train: Please mark your calendar for January 17, 2002 for this important event.
+- `PB-0848` train: Please mark your calendar for the following weekly meeting: Mid Market/Trader Mtg.
+- `PB-0849` train: Please mark your calendars accordingly.
+- `PB-0850` train: Please mark your calendars for October 15th for the regular monthly meeting.
+- `PB-0851` train: Please mark your calendars if you are interested in attending.
+- `PB-0852` train: Please mark your calendars: Tuesday, December 18th, from 6:30 to 9:00, EMCA will host its first December holiday party.
+- `PB-0853` train: Please note that we are anticipating a Monday meeting.
+- `PB-0854` train: Please note that Bethlehem Steel Corporation was placed on "NO TRADES".
+- `PB-0855` train: Please note that Calpine needs to execute the following documents: 1.
+- `PB-0856` train: Please note that Co-Steel, Inc. was placed on "Call Credit" this week.
+- `PB-0857` train: Please note that Enron Corp. previously provided a guaranty.
+- `PB-0858` train: Please note that Federal-Mogul Corp. was placed on "NO TRADES".
+- `PB-0859` train: Please note that I did leave an open question on the fee structure.
+- `PB-0860` train: Please note that I frequently see credit derivative deals between ECT Investments, Inc. and DB (unclear where EnronCredit.com Limited fits into thiis Houston picture!)
+- `PB-0861` train: Please note that I have based my response on the recently executed ISDA Agreement between CSFBi and Enron Credit Limited.
+- `PB-0862` train: Please note that I have reinserted sections 10.4.1 and 10.4.3 as well as the defined terms that go with them.
+- `PB-0863` train: Please note that I will be in Aspen all next week, and in Canada until the 21st.
+- `PB-0864` train: Please note that I will need to discuss with our credit the proposed threshold amounts.
+- `PB-0865` train: Please note that Imperial Sugar Company, Beaumont Methanol Limited Partnership, Terra Industries, Terra International, Terra Nitrogen Corp. (and LP) and Terra Resources were all placed on NO TRADES.
+- `PB-0866` train: Please note that NUI Utilities, Inc. has been placed on "No Trades".
+- `PB-0867` train: Please note that Nevada Power Company, Sierra Pacific Power Company and Upstream Energy Services Company, LLC were all placed on Credit Watch this week for "CALL CREDIT".
+- `PB-0868` train: Please note that Nevada Power Company, Sierra Pacific Resources and Sierra Pacific Power Company were all placed on NO TRADES and Select Energy, Inc. was placed on Call Credit.
+- `PB-0869` train: Please note that Upstream Energy Services, LLC (& Upstream Energy Company) were placed on NO TRADES.
+- `PB-0870` train: Please note that Wall 2 Wall has been delayed and will be in tomorrow instead of today.
+- `PB-0871` train: Please note that all deals done with this counterparty need to be fully secured.
+- `PB-0872` train: Please note that as we discussed, two of the gentlemen listed in Mexicana de Cobre's power of attorney must execute.
+- `PB-0873` train: Please note that bids are due on Monday, October 29th at 3:00pm EST.
+- `PB-0874` train: Please note that for Shell it is important that we verify and perhaps correct the exact entity name.
+- `PB-0875` train: Please note that for the City of Farmington Power Supply Agreement (Bloomfield), a deposit will be required by the new assignee.
+- `PB-0876` train: Please note that for the two structures we just discussed, the capacity needs to be both recallable and reputtable.
+- `PB-0877` train: Please note that losses were applied to our delivery obligations assuming that they are a pass-through function, along with all other delivery costs to SWECI's borders.
+- `PB-0878` train: Please note that no other dates have been adjusted.
+- `PB-0879` train: Please note that on 10/29, the West Power made approximately $17.7 MM today (prelim), of which $17.8 MM was from Curve Shift.
+- `PB-0880` train: Please note that the 9/26/2001 balance is based on the new method of calculating the discounting amount.
+- `PB-0881` train: Please note that the Enron Cash Balance Plan has retained Smith Graham, Gerald Smith's firm, to manage $15 million of pension assets.
+- `PB-0882` train: Please note that the User ID and password will need to be in upper case.
+- `PB-0883` train: Please note that the final section, that proposes the Enron solution, requires substantial redrafting which will be done if the consensus is to propose such a solution.
+- `PB-0884` train: Please note that the numbers for "De Stefano", "Di Stefano" and "Pastega" (maiden name) have been combined into one number for Cyntia Di Stefano.
+- `PB-0885` train: Please note that the penalties described in this Technical Bulletin are effective as of October 1, 2001.
+- `PB-0886` train: Please note that there are 3 sheets in each files which report different volumes.
+- `PB-0887` train: Please note that there are still several deals that I am trying to reconcile back to Sitara numbers.
+- `PB-0888` train: Please note that there are two scenarios provided, based on a best case and worst case pipeline demand charge scenario.
+- `PB-0889` train: Please note that there are two versions of the Communication org chart, one illustrating the current budget and one illustrating the potential organization under Beth Tilney.
+- `PB-0890` train: Please note that there will be ONLY a few people who have authorization to use their Amex Cards while the group is out in the evenings.
+- `PB-0891` train: Please note that there will be shift work involved.
+- `PB-0892` train: Please note that this includes not only the salaries and bonuses, but also the overhead and other expenses as well.
+- `PB-0893` train: Please note that this is not available to those users still on Lotus Notes but will be available once they are migrated to Outlook.
+- `PB-0894` train: Please note that this letter needs to be received by OGE by the 1st.
+- `PB-0895` train: Please note that this will be issued in French, so this English translation is not perfect...but it least it gets the main message across.
+- `PB-0896` train: Please note that we agreed to use Enron Corp. as the swap counterparty.
+- `PB-0897` train: Please note that, as a result, we may "only" have a couple of more weeks to play with in terms of studying up and refreshing ourselves on the fundamentals in our respective regions.
+- `PB-0898` train: Please note that: (a) the second paragraph purports to incorporate the 1991 ISDA Definitions but the master overrides this language because it incorporates the 1991 Definitions "as amended, modified, superceded or replaced from time to time" (i.e., the 2000 ISDA Definitions).
+- `PB-0899` train: Please plan on attending a meeting Monday, February 4 at 10:30 AM in ECS 05075in to pick up your launch packets and discuss the procedure and timeline for contacting customers.
+- `PB-0900` train: Please plan on attending this important meeting.
+- `PB-0901` train: Please plan to attend a reception and dinner for those Analysts and Associates due to rotate in the near future who have made significant contributions to Enron North America.
+- `PB-0902` train: Please plan to attend a discussion concerning the Enron Corp exposure to ETS, Tuesday, November 27, 8:30 a.m. to 9:30 a.m.
+- `PB-0903` train: Please plan to attend a meeting at 5:00 p.m. TODAY, regarding the gas and power price situation in California.
+- `PB-0904` train: Please plan to attend a meeting on Wednesday, October 17, 1:30 - 5:00p in EB-1336 to discuss Transwestern's West Texas Leg Strategy and Northern's Southend Strategy.
+- `PB-0905` train: Please plan to attend a meeting today at 9:00 a.m. with Louise in ECS 06736.
+- `PB-0906` train: Please plan to attend a meeting today with Louise at 10:30 a.m.(Houston time) in her office-06748.
+- `PB-0907` train: Please plan to attend an Origination Strategy meeting on Thursday 8/17 at 2:30pm.
+- `PB-0908` train: Please plan to attend an STP meeting tomorrow morning at 10:30 am.
+- `PB-0909` train: Please plan to attend and we apologize for any inconvenience.
+- `PB-0910` train: Please plan to attend or use the call in number shown below:
+- `PB-0911` train: Please plan to attend the above meeting in 3AC 21C2 from 1:30 - 3:00 on Thursday, October 25th.
+- `PB-0912` train: Please plan to attend the local UBS HR Presentation given by Gabrielle Hagele and Chris Lue tomorrow, Thursday, 1/24/02 at 2:00 PM in the Mt.
+- `PB-0913` train: Please say hello to Pat, Joanne and Juan Carlos for me.
+- `PB-0914` train: Please say hello to Rebecca .
+- `PB-0915` train: Please stop by Anne's house after work on Friday, December 7, anytime between 1730 hours and 1930 hours for a little R&R.
+- `PB-0916` train: Please stop by and introduce yourself to both.
+- `PB-0917` train: Please stop by as soon as you have pictures.
+- `PB-0918` train: Please stop by the registration table at the Enron tent to pick up your ticket that may be redeemed at the JDRF tent for your T-shirt.
+- `PB-0919` train: Please stop by when you can.
+- `PB-0920` train: Please tell me if you agree, marketing folks, but I think a more logical approach would risk-weight the apparent arb opportunites.
+- `PB-0921` train: Please tell me if you prefer 9/2 ( the day before the season starts) or 8/20.
+- `PB-0922` train: Please tell me that I am.
+- `PB-0923` train: Please, call me and leave a message on my voice mail if there is any question.
+- `PB-0924` train: Please, feel free to ask him for technical details in support of this recommendation.
+- `PB-0925` train: Please, feel free to call me.
+- `PB-0926` train: Please, feel free to suggest modifications to the abstract.
+- `PB-0927` train: Please, give me a call if you have any other question.
+- `PB-0928` train: Please, let me know if any name is missing.
+- `PB-0929` train: Please, let me know if you are personally interested and who else in your respective organizations would like to attend.
+- `PB-0930` train: Please, let me know if you interested in introducing Peter to executives in your organization.
+- `PB-0931` train: Please, let me know if you want somebody from your organization at the meeting.
+- `PB-0932` train: Please, let me know if you want to participate and what topic would you like to talk about.
+- `PB-0933` train: Please, let me know if you will be free for lunch after the meeting.
+- `PB-0934` train: Please, let me know if your program can accommodate him.
+- `PB-0935` train: Please, let me know more about this option.
+- `PB-0936` train: Please, let me know the details of the dinners.
+- `PB-0937` train: Please, let me know what your thoughts are.
+- `PB-0938` train: Say hello to Kathrin, Mary and Nicolas.
+- `PB-0939` train: Say hello to Sukran for us and tell her we love her.
+- `PB-0940` train: Say hello to your mum and dad and Paul, if you are in the Uk at the same time as me let me know as I would love to see you all.
+- `PB-0941` train: Say hi to Mike for me and if he ever wants to play some tennis, please call us.
+- `PB-0942` train: See me and I'll show you how to do a sort on Lotus Notes to figure out what executed masters we show Canada has in place, vs. the masters they think they have in place.
+- `PB-0943` train: So come by drop off a resume and maybe we can get some drinks.
+- `PB-0944` train: Stop by if any of this is not do-able Tahnks.
+- `PB-0945` train: Stop by in the a.m regarding exercise of your swaption.
+- `PB-0946` train: Stop by our booth at Club Night this Thursday 9/5 from 5pm to 8pm to get more involved with any of these fantastic events!
+- `PB-0947` train: Stop by the Idea Vault at the ThinkBank and find out!
+- `PB-0948` train: Tell me if this is ok.
+- `PB-0949` train: Tell me the dancing one doesn't bring back memories of early 70's Beta parties.
+- `PB-0950` train: come by tomorrow (Fri) and i'll show you what the h i'm talking about.
+- `PB-0951` train: let me know how it went, and i hope things are going well on the whole "looking for a job" front.
+- `PB-0952` train: let me know if you want to go.
+- `PB-0953` train: let me know what you think bonnie price is: 299 Canadian a night times 4 nights so total is 1200 Canadian divided by 4 (if you came, there would be 4) is 300 canadian each, which is about 212.00 US... NOt bad for 3 night stay
+- `PB-0954` train: let me know, I would be happy to assist you in your search.
+- `PB-0955` train: note that different in remaining dist.
+- `PB-0956` train: note that the vessel now is on Atlantic West satelitte.
+- `PB-0957` train: please call me in the am, i want to know again the term, and the basis quotes for the weekend put that you are asking for.
+- `PB-0958` train: please feel free to check around if you'd like, but i will need an answer today if you want be to start pulling gas on the 4th.
+- `PB-0959` train: please give me a call with any questions.
+- `PB-0960` train: please let me know if you have 30/45 minutes in the next week or so.
+- `PB-0961` val: Anyway, let me know how it's going.
+- `PB-0962` val: As always, let me know if you have questions.
+- `PB-0963` val: Call me or Debra if you have any questions.
+- `PB-0964` val: Call me when you get a chance ok?
+- `PB-0965` val: Feel free to call me if there are any questions.
+- `PB-0966` val: Feel free to call with any questions or concerns.
+- `PB-0967` val: Feel free to introduce yourself to Tim, Gordon, and David so they can become more familiar with the different groups on the floor.
+- `PB-0968` val: Feel free to wake Clint up for any reason.
+- `PB-0969` val: Give me a call if you have questions, preferrably before 10 pm.
+- `PB-0970` val: Give me a call if you have questions.
+- `PB-0971` val: If not just let me know.
+- `PB-0972` val: Join us during the 3:00 p.m.
+- `PB-0973` val: Keep in mind that about 5 weeks after closing you will receive a check from your current lender for the existing escrow account.
+- `PB-0974` val: Let me know what works best for you.
+- `PB-0975` val: Let me know if you have any quesitons.
+- `PB-0976` val: Let me know if I need to talk to others in the organization.
+- `PB-0977` val: Let me know if that works for you.
+- `PB-0978` val: Let me know if there are other items we should put on the list.
+- `PB-0979` val: Let me know if you are interested in running w/ the Enron Hood To Coast Team August 2002.
+- `PB-0980` val: Let me know if you don't see this happening.
+- `PB-0981` val: Let me know if you have any questions on my list of accomplishments.
+- `PB-0982` val: Let me know if you have any issues with this.
+- `PB-0983` val: Let me know if you have questions about either of these reminders.
+- `PB-0984` val: Let me know if you need a ride or directions!
+- `PB-0985` val: Let me know if you need further clarification on this or any of the options.
+- `PB-0986` val: Let me know if you would like a quick walk through the site.
+- `PB-0987` val: Let me know if you're interested.
+- `PB-0988` val: Let me know sometime this week if you're serious about going and what weekend you vote for and I'll get some prices together... Peace, Chris
+- `PB-0989` val: Let me know the relevant deal & tag numbers, and I will convey these to APS.
+- `PB-0990` val: Let me know what there is and who I should talk to.
+- `PB-0991` val: Let me know what you find in MOPS.
+- `PB-0992` val: Let me know when you want to meet.
+- `PB-0993` val: Let me know your feedback.
+- `PB-0994` val: Let me know your status so we can get a better handle on costs.
+- `PB-0995` val: Let us know if you will be unable to attend.
+- `PB-0996` val: Note that for the first loss protection the increased correlation has reduced the likelihood that the protection is invoked, and therefore reduced the fair price of this protection.
+- `PB-0997` val: Note that, in this particular example the cost of second loss protection behaves like senior as an increasing function of correlation.
+- `PB-0998` val: Please also be aware of any colleagues who may require assistance during this time and may not be able to seek help for themselves.
+- `PB-0999` val: Please be advised that Mr. Adam Overfield will attend the meeting via video conference.
+- `PB-1000` val: Please call me if you need to discuss this further.
+- `PB-1001` val: Please call me on my cell phone if you have time to talk.
+- `PB-1002` val: Please call me should you have questions regarding any of the above.
+- `PB-1003` val: Please contact me if you have any questions or concerns.
+- `PB-1004` val: Please contact me with any questions you may have.
+- `PB-1005` val: Please don't hesitate to let us know what we can do to improve the publication.
+- `PB-1006` val: Please drop by and say "Hello" to Josie.
+- `PB-1007` val: Please feel free to contact me with any questions you might have.
+- `PB-1008` val: Please feel free to contcat us if there is anything we can help you with.
+- `PB-1009` val: Please feel free to get Chip or myself if you need any assistance.
+- `PB-1010` val: Please feel free to vent your annoyance with me about this at the December 19 meeting.
+- `PB-1011` val: Please give me a call if you disagree with my calculations.
+- `PB-1012` val: Please give me a call if you get the chance.
+- `PB-1013` val: Please join me in congratulating Jim on his new opportunity.
+- `PB-1014` val: Please join me in congratulating Jim, Chris and John on their new roles.
+- `PB-1015` val: Please join me in supporting Stan in his expanded role and in wishing Ken and Kevin the very best of success in their new endeavors.
+- `PB-1016` val: Please join me in thanking David for his effort in the real-time group over the past year (especially the 24-hour long shift), and wishing him good luck in his new position.
+- `PB-1017` val: Please join me in welcoming Alexandra Gage, who will join the ISDA New York office on Tuesday, December 4.
+- `PB-1018` val: Please join me in welcoming Julie Kearney to the Human Resources department in Portland.
+- `PB-1019` val: Please join me in welcoming Katherine to our staff.
+- `PB-1020` val: Please join me in welcoming him back from his European vacation.
+- `PB-1021` val: Please join me in wishing Glenn the best of luck in his future career.
+- `PB-1022` val: Please join me in wishing Greg well in his future endeavors.
+- `PB-1023` val: Please join me in wishing Sean the best in his future endeavors.
+- `PB-1024` val: Please join us at Bossa on Wednesday from 5:30 PM - 9:00 PM and take the opportunity to touch the life of someone directly affected by this tragedy.
+- `PB-1025` val: Please join us at the Salmon Street fountain steps at 1 pm.
+- `PB-1026` val: Please join us for a Consensus Meeting regarding Ryan Slinger.
+- `PB-1027` val: Please join us in congratulating all of these individuals on their new responsibilities.
+- `PB-1028` val: Please join us in congratulating everyone on their new roles.
+- `PB-1029` val: Please join us in congratulating the following individuals who were promoted from Manager to Director: Tom Alonso Bob Badeer Mike Etringer Mark Fischer John Malowney Diana Scholtes Regards,
+- `PB-1030` val: Please join us in our Halloween costume contest on October 31st.
+- `PB-1031` val: Please join us in thanking him for his many contributions and in wishing him the best in his new role.
+- `PB-1032` val: Please join us in welcoming David to ENA!
+- `PB-1033` val: Please join us in welcoming Julie Kearney to the Human Resources department in Portland effective September 17, 2001.
+- `PB-1034` val: Please join us in welcoming Kara to ENA!
+- `PB-1035` val: Please join us in welcoming Mike to our Portland office!!
+- `PB-1036` val: Please join us in wishing Rick well for the future, and congratulating Eric, Doug, Clay, and Greg on their new and expanded roles.
+- `PB-1037` val: Please join us is welcoming Patty to ENA!
+- `PB-1038` val: Please keep in mind that you may only carry over 40 hours vacation.
+- `PB-1039` val: Please let me know if you can help with this.
+- `PB-1040` val: Please let me know ASAP if you have opinions about other candidates.
+- `PB-1041` val: Please let me know as soon as possible if you are aware of any such contracts as described below by Sharon Butcher.
+- `PB-1042` val: Please let me know by 1:00 p.m. on Wednesday, December 12, 2001 if there is any reason not to dissolve these limited liability companies.
+- `PB-1043` val: Please let me know how far down you would like to go on the review table.
+- `PB-1044` val: Please let me know if I left anyone off.
+- `PB-1045` val: Please let me know if that will work for you.
+- `PB-1046` val: Please let me know if there is anything further I can do.
+- `PB-1047` val: Please let me know if you are interested.
+- `PB-1048` val: Please let me know if you can make the game.
+- `PB-1049` val: Please let me know if you can't attend.
+- `PB-1050` val: Please let me know if you have any questions about this.
+- `PB-1051` val: Please let me know if you have any questions regarding Bloomberg trading and/or fees.
+- `PB-1052` val: Please let me know if you want to have formal training sessions, and I will work up a series of them for January and February.
+- `PB-1053` val: Please let me know if you want to participate in that meeting.
+- `PB-1054` val: Please let me know if you will be able to attend.
+- `PB-1055` val: Please let me know if you will be attending.
+- `PB-1056` val: Please let me know if you wish to renew this before it expires on February 11, 2002?
+- `PB-1057` val: Please let me know if you would be interested in attending a Derivatives III course in Portland (next year).
+- `PB-1058` val: Please let me know this afternoon when we might be able to talk.
+- `PB-1059` val: Please let me know what day and time you will be available to meet with Amy.
+- `PB-1060` val: Please let me know what works for you.
+- `PB-1061` val: Please let me know your thoughts/suggestions over the next few weeks.
+- `PB-1062` val: Please let me know your timeline on this and if you have any questions.
+- `PB-1063` val: Please let me know, Thanks,
+- `PB-1064` val: Please note that Chris Calger is in a meeting with a customer in Mt.
+- `PB-1065` val: Please note that I will be out of the office Monday, November 12th, as a vacation day.
+- `PB-1066` val: Please note that both your login and passwords are case sensitive.
+- `PB-1067` val: Please note that the percentages currently in the spreadsheet are from last month.
+- `PB-1068` val: Please note that the spreadsheet is located on O:/logistics/management/time allocation/OPM November Totals Thank you so much for your cooperation in this matter.
+- `PB-1069` val: Please note that this offer only applies to US citizens.
+- `PB-1070` val: Please plan on attending a training session over lunch on Tuesday, Feb 15th.
+- `PB-1071` val: Please plan to attend a meeting today at 1 PM to discuss our strategy for lining up transmission and commodity agreements for Newco.
+- `PB-1072` val: Please see me if you are interested.
+- `PB-1073` val: Please see me if you don't get your ticket before leaving today.
+- `PB-1074` val: Please see me if you have any questions regarding these deals.
+- `PB-1075` val: Please see me if you have any questions.
+- `PB-1076` val: Please stop by if you can and let me know your thoughts.
+- `PB-1077` val: See me if you have any questions regarding this expectation.
+- `PB-1078` val: So please let us know how we can help you help us get the job done.
+- `PB-1079` val: let me know when you get a second.
+- `PB-1080` val: let me know your thoughts, on a confidential basis, and i will act accordingly.
+- `PB-1081` familiar: Also note that I have not heard from Iain regarding options on the table top desk copier.
+- `PB-1082` familiar: Also, keep in mind that for the 900 Forms before year 2001, the values are in Kwh and not Mwh.
+- `PB-1083` familiar: Also, please note that I gave my and John's passwords to a lady that stopped by my desk today (she is with the migration group).
+- `PB-1084` familiar: Also, please note that there will be an off-site meeting at The Woodlands on September 6 and 7, beginning with a dinner meeting on September 6 with an all day meeting on September 7.
+- `PB-1085` familiar: And don't hesitate to call me if you have any questions or concerns about this meeting.
+- `PB-1086` familiar: Call me at home or on the cell tomorrow if you need anything.
+- `PB-1087` familiar: Call me if you have any questions/requests.
+- `PB-1088` familiar: Call me if you have questions.
+- `PB-1089` familiar: Call me so that we can discuss.
+- `PB-1090` familiar: Call me with any questions
+- `PB-1091` familiar: Come by EB1644B to get your Open Enrollment 2002 packet.
+- `PB-1092` familiar: Contact me if you have any questions.
+- `PB-1093` familiar: Feel free to bring along your friends and family to volunteer, too!
+- `PB-1094` familiar: Feel free to contact me should you have any questions.
+- `PB-1095` familiar: Feel free to extend this invitation to other senior members of your team.
+- `PB-1096` familiar: Give me a call if there are any issues.
+- `PB-1097` familiar: Give me a call once you get these.
+- `PB-1098` familiar: In the meantime, please do not hesitate to contact me.
+- `PB-1099` familiar: In the meantime, please don't hesitate to call me if you need to.
+- `PB-1100` familiar: Join us at Greenspoint Mall for a basketball-crazed atmosphere.
+- `PB-1101` familiar: Let me know a good time for you.
+- `PB-1102` familiar: Let me know how to launch this program.
+- `PB-1103` familiar: Let me know if I can do anything else for you!
+- `PB-1104` familiar: Let me know if anyone has any questions.
+- `PB-1105` familiar: Let me know if there are any problems.
+- `PB-1106` familiar: Let me know if this will cause any issues.
+- `PB-1107` familiar: Let me know if this would be doable and what I need to do on my side to help out.
+- `PB-1108` familiar: Let me know if you are interested in doing anything.
+- `PB-1109` familiar: Let me know if you are down and when you can go.
+- `PB-1110` familiar: Let me know if you have question.
+- `PB-1111` familiar: Let me know if you need me to do anything, or if you'd just rather me stay down there cuz ya miss me!!
+- `PB-1112` familiar: Let me know if you need more.
+- `PB-1113` familiar: Let me know if you see something different.
+- `PB-1114` familiar: Let me know if you want me to audit Sitara.
+- `PB-1115` familiar: Let me know if you want us to approach this differently.
+- `PB-1116` familiar: Let me know one way or another, I'm just eager to learn.
+- `PB-1117` familiar: Let me know or just give me a call.
+- `PB-1118` familiar: Let me know what further thoughts you have.
+- `PB-1119` familiar: Let me know what you all think.
+- `PB-1120` familiar: Let me know what you guys think.
+- `PB-1121` familiar: Let me know when you want to chat about NYPA.
+- `PB-1122` familiar: Let me know who you wish to participate.
+- `PB-1123` familiar: Let me know your thoughts on the above.
+- `PB-1124` familiar: Let us know how we can.
+- `PB-1125` familiar: Otherwise let me know and we'll refine this process to get you what you need.
+- `PB-1126` familiar: PLEASE NOTE THAT THE DATES WE WERE CONSIDERING, JANUARY 10 & JANUARY 17, ARE NOT GOING TO WORK.
+- `PB-1127` familiar: Please be advised that responsive documents are due by February 1, 2002.
+- `PB-1128` familiar: Please be advised that this contract is setup between Enron North America Corp. and Northern Natural Gas Company.
+- `PB-1129` familiar: Please be aware that some of our Directors will be joining the meeting via teleconference and we will therefore need to do all mail outs at least one week in advance.
+- `PB-1130` familiar: Please call me if any of you come accross it.
+- `PB-1131` familiar: Please call me if you have any questions, or if we are in error regarding this matter.
+- `PB-1132` familiar: Please call me if you still have questions.
+- `PB-1133` familiar: Please call me if you would like to discuss.
+- `PB-1134` familiar: Please call me only if you are unable to attend.
+- `PB-1135` familiar: Please call me when this is completed.
+- `PB-1136` familiar: Please call me with comments or questions.
+- `PB-1137` familiar: Please come by EB1756 anytime to pick yours up.
+- `PB-1138` familiar: Please contact me if there are particular companies or sectors that you are interested in hearing from.
+- `PB-1139` familiar: Please contact me if you would like to hear about a certain company, or sector, and I will get right on it!
+- `PB-1140` familiar: Please do not hesitate to call me if you have any questions.
+- `PB-1141` familiar: Please don't hesitate to contact me if you have any questions.
+- `PB-1142` familiar: Please don't hesitate to contact me should you have any questions or concerns.
+- `PB-1143` familiar: Please feel free to call either of them with any questions you may have.
+- `PB-1144` familiar: Please feel free to call me if you need anything.
+- `PB-1145` familiar: Please feel free to call me with any questions,
+- `PB-1146` familiar: Please get back to me if you have an interest or if you know someone who might be intrigued by this opportunity.
+- `PB-1147` familiar: Please give us a call so we can discuss a course of action, if any, you would like us to take.
+- `PB-1148` familiar: Please join me at this year's conference to plan our strategy and success for the new year and beyond.
+- `PB-1149` familiar: Please join me in congratulating Ken on his move and in wishing him success in this new assignment.
+- `PB-1150` familiar: Please join me in congratulating Ted, David and Steve on their new assignments.
+- `PB-1151` familiar: Please join me in supporting the efforts of Enron Principal Investments.
+- `PB-1152` familiar: Please join us in congratulating Don and Stuart in their new roles.
+- `PB-1153` familiar: Please keep in mind that the nominee should have been in his or her current role for at least a year and received a 3 or better rating during the mid-year PRC process.
+- `PB-1154` familiar: Please let me know ASAP.
+- `PB-1155` familiar: Please let me know as soon as possible if you can attend this meeting in person or if you want to call-in.
+- `PB-1156` familiar: Please let me know as soon as possible.
+- `PB-1157` familiar: Please let me know by Wednesday, December 5, 2001, if there is any reason not to terminate.
+- `PB-1158` familiar: Please let me know how you sourced the gas.
+- `PB-1159` familiar: Please let me know if we are still using any of the contracts listed below.
+- `PB-1160` familiar: Please let me know if any have any questions or concerns.
+- `PB-1161` familiar: Please let me know if anyone needs help.
+- `PB-1162` familiar: Please let me know if there are any questions.
+- `PB-1163` familiar: Please let me know if this language will be OK for our needs.
+- `PB-1164` familiar: Please let me know if you can attend.
+- `PB-1165` familiar: Please let me know if you can meet tomorrow afternoon around 2:30 pm.
+- `PB-1166` familiar: Please let me know if you have any suggestions for topics for the following week's meeting.
+- `PB-1167` familiar: Please let me know if you have anyone else for which you would like to demo PortRAC.
+- `PB-1168` familiar: Please let me know if you hear anything from Greg Bafalis.
+- `PB-1169` familiar: Please let me know if you need a room for Wednesday evening.
+- `PB-1170` familiar: Please let me know if you need other info.
+- `PB-1171` familiar: Please let me know if you should have any questions on the above.
+- `PB-1172` familiar: Please let me know if you will be able to attend and whether in person or by audio or video conference.
+- `PB-1173` familiar: Please let me know when you would like me to deliver your pottery.
+- `PB-1174` familiar: Please let me know whether you plan to attend in person or via conference call.
+- `PB-1175` familiar: Please let me know your availability for the following date: January 18 at 8:00 a.m. to approximately 1:00 p.m.
+- `PB-1176` familiar: Please let me know your opinion.
+- `PB-1177` familiar: Please let us know as soon as possible,
+- `PB-1178` familiar: Please let us know how much time you will require for your respective committee meeting.
+- `PB-1179` familiar: Please let us know your thoughts on these issues and any others you feel relevant.
+- `PB-1180` familiar: Please mark your calendar accordingly.
+- `PB-1181` familiar: Please mark your calendars for the first annual ENW All-Employee Meeting at Jillian's on Thursday, July 19th.
+- `PB-1182` familiar: Please note that John has a laptop computer that is at his home.
+- `PB-1183` familiar: Please note that the application deadline is December 7th., 2001.
+- `PB-1184` familiar: Please note that US Steel Corporation was placed on "Call Credit" this week.
+- `PB-1185` familiar: Please note that a feedback report can only be generated for you when you use the questionnaire that I have assigned to you.
+- `PB-1186` familiar: Please note that reaffirming a Conditional Offer does not guarantee an allocation of shares.
+- `PB-1187` familiar: Please note that the application deadline is February 1, 2002.
+- `PB-1188` familiar: Please note that the next meeting of the Enron Advisory Council is October 30-31 in London.
+- `PB-1189` familiar: Please note that there will not be a call-in number or video-conference for this meeting.
+- `PB-1190` familiar: Please note that this feature will be released in a disabled mode and will be turned on sometime next week after determining which business units want to roll this out.
+- `PB-1191` familiar: Please note that we have switched the positions of the suspend and inactivate buttons in Stack Manager.
+- `PB-1192` familiar: Please plan to attend a meeting on Tuesday, September 11 from 3 - 4 PM in EB3321.
+- `PB-1193` familiar: Please plan to attend the Enron Americas Staff Meeting with Louise and John on Tuesday, October 16th.
+- `PB-1194` familiar: Pls give me a call, so that we can discuss this further.
+- `PB-1195` familiar: Say hello to Nancy and your kids.
+- `PB-1196` familiar: let me know if there is anything you need from me or anything I should be thinking about.
+- `PB-1197` familiar: let me know if you agree.
+- `PB-1198` familiar: note that the Board and Committee meetings will be held in NYC.
+- `PB-1199` familiar: please do not hesitate to ask Aurora.
+- `PB-1200` familiar: please let me know when you validate these or what else you need.

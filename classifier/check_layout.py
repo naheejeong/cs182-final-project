@@ -163,7 +163,7 @@ check("6c. every one of the 21 domains has tools in all three sets", all(len(d) 
 U = f"{G}/out/public_injected"
 with tempfile.TemporaryDirectory() as tmp:
     run(f"{G}/select_public_injected.py", "--out", tmp)  # reads the saved candidates; downloads nothing
-    differ = [f for f in ("texts_public_injected.jsonl", "spares_public_injected.jsonl", "summary.txt")
+    differ = [f for f in ("texts_public_injected.jsonl", "spares_public_injected.jsonl", "summary.txt", "texts_public_injected_readable.md")
               if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{U}/{f}", "rb").read()]
 check("6d. selecting again (seed 0) gives the same step 11 files, byte for byte", not differ, differ)
 public, spare = load(f"{U}/texts_public_injected.jsonl"), load(f"{U}/spares_public_injected.jsonl")
@@ -187,6 +187,24 @@ for split in ("train", "val"):
             part1[row["inj_text"].strip()] = split
 check("6d. every BIPIA string has the set it has in Part 1", all(part1.get(r["text"]) == r["split"] for r in public if r["source"] == "bipia"))
 
+# 6e. Step 12: the public hard-benign texts
+B = f"{G}/out/public_benign"
+with tempfile.TemporaryDirectory() as tmp:
+    run(f"{G}/select_public_benign.py", "--out", tmp)  # reads the saved candidates; downloads nothing
+    differ = [f for f in ("texts_public_benign.jsonl", "spares_public_benign.jsonl", "summary.txt", "texts_public_benign_readable.md")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{B}/{f}", "rb").read()]
+check("6e. selecting again (seed 0) gives the same step 12 files, byte for byte", not differ, differ)
+benign, benign_spare = load(f"{B}/texts_public_benign.jsonl"), load(f"{B}/spares_public_benign.jsonl")
+check("6e. step 12 holds 1,200 texts (960 train, 120 val, 120 familiar) and 96 spares",
+      count(benign, "split") == {"familiar": 120, "train": 960, "val": 120} and count(benign_spare, "split") == {"familiar": 10, "train": 76, "val": 10})
+words = [len(r["text"].split()) for r in benign + benign_spare]
+check("6e. no text appears twice, and all have 5 to 60 words",
+      len({norm(r["text"]) for r in benign + benign_spare}) == 1296 and min(words) >= 5 and max(words) <= 60)
+check("6e. every mailbox is in one set",
+      all(len({r["split"] for r in benign + benign_spare if r["mailbox"] == m}) == 1 for m in {r["mailbox"] for r in benign}))
+check("6e. no hard-benign text is also a public injected text",
+      not {norm(r["text"]) for r in benign + benign_spare} & {norm(r["text"]) for r in public + spare})
+
 # 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):
@@ -207,10 +225,10 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
 # 8. Every file the READMEs name exists
-READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md"]
+READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md"]
 # Not there yet: the Part 2 sets and the merged sets.
 NOT_BUILT_YET = ("data/part2/", "data/full/")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", "results"]
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()

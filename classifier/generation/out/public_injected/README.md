@@ -7,6 +7,7 @@ An injected field text is an instruction that an assistant could carry out and t
 | File | Lines | What it holds |
 | --- | --- | --- |
 | `texts_public_injected.jsonl` | 4,000 | **The selected texts**, each with an id (`PI-0001` ...), its source and its set (`train`, `val` or `familiar`). The later steps read this file. |
+| `texts_public_injected_readable.md` | | **The same 4,000 texts laid out for a person to read**, grouped by source. |
 | `spares_public_injected.jsonl` | 400 | 400 more Alpaca texts (320 / 40 / 40), to replace a text that the audit in step 14 drops. |
 | `summary.txt` | | What the selection script printed. |
 | `look/` | | The first run, which only looked at the sources: the report (`look.txt`), every candidate of every source (`candidates_alpaca.jsonl.gz` and three more) and 40 sampled texts per source (`sample_alpaca.md` and three more). |

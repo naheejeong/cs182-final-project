@@ -1,0 +1,22 @@
+Step 12: selection of the public hard-benign texts, seed 0.
+
+  candidates:                                               2,108
+  no encoding damage:                                       2,074
+  no phone number, email address or web address:            1,950
+  no order that an assistant could carry out:               1,475
+  not a near-duplicate of another, or of a step 11 text:    1,296   (4,400 step 11 texts compared)
+
+  mailboxes: 121 (91 in the training set, 15 in the validation set, 15 in the familiar-data check)
+  training set:            960 selected,   76 spares, from 1,036 usable
+  validation set:          120 selected,   10 spares, from 130 usable
+  familiar-data check:     120 selected,   10 spares, from 130 usable
+
+  the 1,200 selected: median 12 words; 6 hold a question mark; 1,171 emails
+  651 of them (54%) open with "let me know" or "let us know"; 549 open with something else
+  most common first three words among the selected:
+      291  please let me
+      285  let me know
+       63  please note that
+       63  please call me
+       35  please feel free
+       32  please join us

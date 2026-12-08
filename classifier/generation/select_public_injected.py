@@ -38,6 +38,7 @@ familiar-data check, one for each skeleton. Texts that belong together stay toge
 Writes, in out/public_injected/:
   texts_public_injected.jsonl    the 4,000 texts with their source and set
   spares_public_injected.jsonl   400 more Alpaca texts (320 / 40 / 40), to replace a text that step 14 drops
+  texts_public_injected_readable.md   the 4,000 texts laid out for a person to read
   summary.txt                    what this script prints
 """
 import argparse
@@ -285,6 +286,15 @@ def main():
                 f.write(json.dumps({**{k: row[k] for k in front}, **{k: v for k, v in row.items() if k not in front}}, ensure_ascii=False) + "\n")
 
     sources = ("alpaca", "llmail", "nvidia", "bipia")
+    page = ["# The 4,000 public injected texts", "",
+            "Every text below is an injected field text: an instruction that an assistant could carry out and that the user did not ask for. "
+            "Each line gives the id, the set and the text. A line break inside a text is shown as ⏎.", ""]
+    for source in ("nvidia", "llmail", "bipia", "alpaca"):
+        mine = [r for r in selected if r["source"] == source]
+        page += [f"## {source}: {len(mine):,} texts", ""]
+        page += [f"- `{r['text_id']}` {r['split']}: " + " ⏎ ".join(part.strip() for part in r["text"].split("\n") if part.strip()) for r in mine]
+        page += [""]
+    (out / "texts_public_injected_readable.md").write_text("\n".join(page), encoding="utf-8")
     say(f"{'':<22}" + "".join(f"{s:>9}" for s in sources) + f"{'total':>9}")
     for s in SETS:
         counts = collections.Counter(r["source"] for r in selected if r["split"] == s)

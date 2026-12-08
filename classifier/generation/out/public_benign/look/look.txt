@@ -1,0 +1,58 @@
+Step 12: a look at the public source of hard-benign texts (AESLC)
+commit 7afc087a1cc234d07121f0d4a2d87102ddceabc2
+  emails:                            18,302
+  sentences:                        135,100
+  distinct:                         103,964
+  5 to 60 words:                     95,484
+  open with a person-to-person phrase: 2,108
+  do not match the test:              2,108   <- the candidates
+
+  length in words: quarter 9, median 12, three quarters 17
+  candidates with a question mark: 11
+  emails behind the candidates: 2,016; mailboxes: 130
+  near-duplicates: of 2,000 candidates drawn at random, 1,793 remain when texts that share 80% of their words are dropped
+  the soft phrase they open with:
+     1,097  let me know
+       205  call me
+       162  note that
+       142  feel free
+        73  give me a call
+        59  let us know
+        49  join us
+        44  contact me
+        42  do not hesitate
+        32  join me
+        29  keep in mind
+        27  be advised
+        25  plan to attend
+        18  don't hesitate
+        12  be aware
+        10  stop by
+         9  mark your calendar
+         9  mark your calendars
+         8  tell me
+         8  give us a call
+         8  see me
+         7  get back to me
+         7  come by
+         7  say hello
+         5  call us
+         4  plan on attending
+         2  drop by
+         2  note,
+         2  say hi
+         1  get in touch
+         1  bear in mind
+         1  talk to me
+         1  give them my
+  most common first three words:
+       556  please let me
+       466  let me know
+       140  please call me
+       109  please note that
+        78  please feel free
+        50  feel free to
+        46  please give me
+        40  please contact me
+        40  please let us
+        38  please do not
