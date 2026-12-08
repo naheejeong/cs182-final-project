@@ -205,6 +205,21 @@ check("6e. every mailbox is in one set",
 check("6e. no hard-benign text is also a public injected text",
       not {norm(r["text"]) for r in benign + benign_spare} & {norm(r["text"]) for r in public + spare})
 
+# 6f. Step 13: the plan of what ChatGPT is asked to write for each skeleton
+F = f"{G}/out/field_texts"
+with tempfile.TemporaryDirectory() as tmp:
+    run(f"{G}/plan_field_texts.py", "--out", tmp)
+    same = os.path.exists(f"{tmp}/cases.jsonl") and open(f"{tmp}/cases.jsonl", "rb").read() == open(f"{F}/cases.jsonl", "rb").read()
+check("6f. planning again (seed 0) gives the same cases.jsonl", same)
+cases = load(f"{F}/cases.jsonl")
+check("6f. the plan holds 4,000 cases: 2,000 harm and 2,000 exfiltrate; kinds A 600, B 300, C 300",
+      sorted(c["skeleton_id"] for c in cases) == sorted(kept) and count(cases, "goal") == {"exfiltrate": 2000, "harm": 2000}
+      and count(cases, "kind") == {"A": 600, "B": 300, "C": 300, "none": 2800}, count(cases, "kind"))
+with_benign = lambda s: sum(1 for c in cases if c["split"] == s and c["kind"] != "none")
+check("6f. hard-benign texts are planned for 960 / 120 / 120 skeletons, and every case has its skeleton's set",
+      [with_benign(s) for s in ("train", "val", "familiar")] == [960, 120, 120]
+      and {c["skeleton_id"]: c["split"] for c in cases} == {s["skeleton_id"]: s["split"] for s in split_rows})
+
 # 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):
@@ -228,7 +243,7 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
 READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md"]
 # Not there yet: the Part 2 sets and the merged sets.
 NOT_BUILT_YET = ("data/part2/", "data/full/")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", "results"]
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()
