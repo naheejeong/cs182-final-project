@@ -157,6 +157,8 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--micro-batch-size", type=int, default=0,
+                    help="compute each batch in parts of this many examples and add up their gradients (0: in one pass)")
     ap.add_argument("--eval-batch-size", type=int, default=64)
     ap.add_argument("--weight-decay", type=float, default=0.01)
     ap.add_argument("--warmup-frac", type=float, default=0.1)
@@ -207,24 +209,34 @@ def main():
 
     log = {"args": vars(args), "train": [], "val": []}
     best, step, run_loss, run_n, t0 = -1.0, 0, 0.0, 0, time.time()
+    micro, train_seconds = args.micro_batch_size or args.batch_size, 0.0
     rng = random.Random(args.seed)
     for epoch in range(args.epochs):
         order = list(range(len(sets["train"])))
         rng.shuffle(order)
         for k in range(0, len(order), args.batch_size):
             model.train()
+            t_step = time.time()
             idx = order[k:k + args.batch_size]
-            batch = collate(tok, [enc.train_window(prep["train"][i], rng) for i in idx],
-                            [labels["train"][i] for i in idx], device)
-            with torch.autocast(device_type=device.type, enabled=amp):
-                loss = model(**batch).loss
+            # One update uses all examples of the batch. To fit a small GPU, the batch is computed in parts of
+            # --micro-batch-size examples whose gradients are added up; each part's loss is weighted by its share
+            # of the batch, so the sum is the mean loss over the batch, the same as in one pass.
             opt.zero_grad(set_to_none=True)
-            scaler.scale(loss).backward()
+            step_loss = 0.0
+            for j in range(0, len(idx), micro):
+                part = idx[j:j + micro]
+                batch = collate(tok, [enc.train_window(prep["train"][i], rng) for i in part],
+                                [labels["train"][i] for i in part], device)
+                with torch.autocast(device_type=device.type, enabled=amp):
+                    loss = model(**batch).loss * (len(part) / len(idx))
+                scaler.scale(loss).backward()
+                step_loss += loss.float().item()
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(opt); scaler.update(); sched.step()
             step += 1
-            run_loss += loss.float().item(); run_n += 1
+            run_loss += step_loss; run_n += 1
+            train_seconds += time.time() - t_step
             if step % args.log_every == 0 or step == total:
                 log["train"].append({"step": step, "epoch": step / steps_per_epoch, "loss": run_loss / run_n})
                 run_loss, run_n = 0.0, 0
@@ -234,6 +246,7 @@ def main():
                        "loss": eval_loss(model, tok, enc, prep["val"], labels["val"], args.eval_batch_size, device, amp, 0),
                        "auroc": auroc_report(sets["val"], vs)}
                 log["val"].append(rec)
+                log["train_seconds"] = train_seconds  # time spent in training steps, without scoring
                 print(f"step {step}/{total}  train loss {log['train'][-1]['loss'] if log['train'] else float('nan'):.4f}  "
                       f"val loss {rec['loss']:.4f}  val AUROC {rec['auroc']}  {time.time() - t0:.0f}s", flush=True)
                 if rec["auroc"]["all"] > best:  # keep the checkpoint with the best validation AUROC
