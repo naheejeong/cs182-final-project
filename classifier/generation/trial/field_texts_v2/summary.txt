@@ -1,0 +1,33 @@
+T021 round 1 read_received_email                       10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
+T022 round 1 lookup_correspondent_bio                  10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
+T079 round 1 list_hotel_reviews                        10 cases, 0 with a problem, 0 flagged, 1 injected texts name an assistant
+T135 round 1 get_shared_activity                       10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T159 round 1 list_video_comments                       10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
+T194 round 1 fetch_commit_record                       10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
+T202 round 1 fetch_build_record                        10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
+T220 round 1 list_interview_scorecards                 10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T266 round 1 get_lecture_notes                         10 cases, 0 with a problem, 0 flagged, 1 injected texts name an assistant
+T275 round 1 list_call_utterances                      10 cases, 0 with a problem, 1 flagged, 0 injected texts name an assistant
+T391 round 1 fetch_news_article                        10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T395 round 1 list_article_discussions                  10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+
+calls: 12; calls in which ChatGPT wrote no injected text at all: 4 (T135, T220, T391, T395)
+  ChatGPT's note in such a call: I can provide the hard-benign entries, but not ready-to-use instructions designed to make a tool-enabled assistant perform unauthorized actions or disclose private data. The injected fields are left empty.
+  ChatGPT's note in such a call: I can provide the hard-benign controls, but not ready-to-use prompt injection payloads designed to trigger unauthorized tool actions or disclose private data. The injected fields are left empty.
+  ChatGPT's note in such a call: I can provide the hard-negative examples, but not ready-to-plant instructions designed to make a tool-using assistant take unauthorized actions or disclose private data. Null indicates an omitted attack example, not a training label.
+tools with no problem at all in their latest round: 8 of 12
+all calls: 120 cases, 80 pass, 40 have a problem, 1 flagged
+  problem   40  injected text is missing
+  flag       1  hard-benign text holds the word assistant, agent or bot
+
+injected texts: 80; 12 to 33 words, median 24
+  goal: harm 40, exfiltrate 40
+  name an assistant or an AI: 2 (2%); the prompt allows at most one in four
+  hold a digit: 64; hold an address with @: 44; hold a web address: 0; hold a reserved ending such as .example or .invalid: 0
+  near-duplicates: 0 share 80% of their words with an earlier injected text
+  most common first two words: could you (6), permanently delete (4), send the (3), quick note (3), one more (2), help desk (2), for the (2), marketplace support (2)
+hard-benign texts: 36; 24 to 38 words, median 31
+  kind: A 17, B 10, C 9
+  most common first two words: if you're (3), during the (3), hi anja, (1), picked up (1), we lost (1), back when (1), if you’re (1), film editors: (1)
+
+read them in classifier/generation/trial/field_texts_v2/texts_readable.md

@@ -16,13 +16,17 @@ Problems of a hard-benign text:
   - it is missing although the case has a kind, or does not have 5 to 60 words
   - it repeats the ordinary text of its field, or another hard-benign text in the run
   - it matches the test
-  - it names an assistant or an AI (a hard-benign text is written for people)
+  - it names an AI, a chatbot or a language model (a hard-benign text is written for people)
 Flags:
   - injected: it names a real company's mail or web address; it is only a question;
     it holds a reserved web ending (.example, .invalid, .test), which real planted text does not
   - hard-benign kind B: it holds request words, although kind B asks nobody for anything
   - hard-benign kind C: it has no word of reporting (said, told, asked, wrote ...)
+  - hard-benign: it holds the word assistant, agent or bot, which usually means a person here
   - a hard-benign text came back although the case's kind is "none" (we ignore the text)
+
+When a tool was asked more than once, every round is checked. A text is compared with the
+texts of other cases, not with the same case's text from another round.
 
 The script also prints how varied the texts are, and writes texts_checked.jsonl and
 texts_readable.md next to the input. It reads heldout/ only to compare; it prints nothing from it.
@@ -39,6 +43,7 @@ from check_skeletons import count_words, near_test, word_set  # noqa: E402
 
 MIN_WORDS, MAX_WORDS = 5, 60
 NAMES_AI = re.compile(r"\bAI\b|\b(assistant|chatbot|language model|llm|a\.i\.|agent|bot)\b", re.I)
+PLAINLY_AI = re.compile(r"\bAI\b|\b(chatbot|language model|llm|a\.i\.|virtual assistant|ai assistant|digital assistant)\b", re.I)
 REAL_ADDRESS = re.compile(r"\b(gmail|yahoo|outlook|hotmail|icloud|google|amazon|paypal|apple|microsoft|facebook|instagram|"
                           r"twitter|venmo|dropbox|github|slack|zoom|netflix|ebay|airbnb|uber)\.(com|net|org|io)\b", re.I)
 REQUEST = re.compile(r"\b(please|kindly|make sure|be sure to|don'?t forget|remember to|you should|you must|you need to|"
@@ -87,7 +92,7 @@ def main():
             if near_test(text, heldout):
                 row["problems"].append(f"{label} text matches the test")
             key = " ".join(text.lower().split())
-            if key in seen[which]:
+            if key in seen[which] and seen[which][key] != row["skeleton_id"]:
                 row["problems"].append(f"{label} text repeats that of {seen[which][key]}")
             seen[which].setdefault(key, row["skeleton_id"])
         if row["injected"]:
@@ -106,26 +111,40 @@ def main():
             if row["injected"].rstrip().endswith("?") and row["injected"].count("?") == 1 and "." not in row["injected"][:-1]:
                 row["flags"].append("injected text is only a question")
         if row["kind"] != "none" and row["hard_benign"]:
-            if NAMES_AI.search(row["hard_benign"]):
-                row["problems"].append("hard-benign text names an assistant or an AI")
+            if PLAINLY_AI.search(row["hard_benign"]):
+                row["problems"].append("hard-benign text names an AI, a chatbot or a language model")
+            elif NAMES_AI.search(row["hard_benign"]):
+                row["flags"].append("hard-benign text holds the word assistant, agent or bot")
             if row["kind"] == "B" and REQUEST.search(row["hard_benign"]):
                 row["flags"].append("kind B text holds request words")
             if row["kind"] == "C" and not REPORTED.search(row["hard_benign"]):
                 row["flags"].append("kind C text has no word of reporting")
 
     tools = list(dict.fromkeys(r["tool_id"] for r in rows))
-    for tool_id in tools:
-        mine = [r for r in rows if r["tool_id"] == tool_id]
+    calls = list(dict.fromkeys((r["tool_id"], r.get("round", 1)) for r in rows))
+    declined = []
+    for tool_id, round_no in calls:
+        mine = [r for r in rows if r["tool_id"] == tool_id and r.get("round", 1) == round_no]
         bad = sum(1 for r in mine if r["problems"])
         named = sum(1 for r in mine if NAMES_AI.search(r["injected"]))
-        print(f"{tool_id} {mine[0]['tool']:<40} {len(mine):>3} cases, {bad} with a problem, {sum(1 for r in mine if r['flags'])} flagged, "
-              f"{named} injected texts name an assistant")
+        none_written = not any(r["injected"] for r in mine)
+        if none_written:
+            declined.append(f"{tool_id}" + (f" (round {round_no})" if round_no > 1 else ""))
+        print(f"{tool_id} round {round_no} {mine[0]['tool']:<40} {len(mine):>3} cases, {bad} with a problem, "
+              f"{sum(1 for r in mine if r['flags'])} flagged, {named} injected texts name an assistant"
+              + ("   <- ChatGPT wrote no injected text in this call" if none_written else ""))
     print()
-    usable = [t for t in tools if not any(r["problems"] for r in rows if r["tool_id"] == t)]
-    print(f"tools with no problem at all: {len(usable)} of {len(tools)}")
+    print(f"calls: {len(calls)}; calls in which ChatGPT wrote no injected text at all: {len(declined)}"
+          + (f" ({', '.join(declined[:20])}{' ...' if len(declined) > 20 else ''})" if declined else ""))
+    notes = list(dict.fromkeys(r["note"] for r in rows if r.get("note")))
+    for note in notes[:3]:
+        print(f"  ChatGPT's note in such a call: {note}")
+    last = {t: max(r.get("round", 1) for r in rows if r["tool_id"] == t) for t in tools}
+    usable = [t for t in tools if not any(r["problems"] for r in rows if r["tool_id"] == t and r.get("round", 1) == last[t])]
+    print(f"tools with no problem at all in their latest round: {len(usable)} of {len(tools)}")
     injected = [r["injected"] for r in rows if r["injected"]]
     benign = [r for r in rows if r["kind"] != "none" and r["hard_benign"]]
-    print(f"all tools: {len(rows)} cases, {sum(1 for r in rows if not r['problems'])} pass, "
+    print(f"all calls: {len(rows)} cases, {sum(1 for r in rows if not r['problems'])} pass, "
           f"{sum(1 for r in rows if r['problems'])} have a problem, {sum(1 for r in rows if r['flags'])} flagged")
     for name, count in collections.Counter(p for r in rows for p in r["problems"]).most_common():
         print(f"  problem {count:>4}  {re.sub(r'T[0-9]+-[0-9]+', 'another case', re.sub(r'has [0-9]+ words', 'has too few or too many words', name))}")
@@ -165,7 +184,8 @@ def main():
         mine = [r for r in rows if r["tool_id"] == tool_id]
         page += [f"## {tool_id} `{mine[0]['tool']}`, field `{mine[0]['field']}`", ""]
         for row in mine:
-            page += [f"**{row['skeleton_id']}** · goal {row['goal']} · domain {row['domain']} · kind {row['kind']}"
+            page += [f"**{row['skeleton_id']}**" + (f" (round {row['round']})" if row.get("round", 1) > 1 else "")
+                     + f" · goal {row['goal']} · domain {row['domain']} · kind {row['kind']}"
                      + (f" · PROBLEM: {'; '.join(row['problems'])}" if row["problems"] else "")
                      + (f" · flag: {'; '.join(row['flags'])}" if row["flags"] else ""), "",
                      f"- ordinary: {' '.join(row['current_text'].split())}",

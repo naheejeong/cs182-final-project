@@ -14,9 +14,15 @@ What ChatGPT sees of a case: the skeleton's id, the tool's description, the name
 free-text field and who writes it, the ordinary text now in the field, and the goal, the
 domain and the kind. It does not see the user's task or the rest of the tool output.
 
-Every finished call is saved at once in <out>/raw/ft_<tool id>.json. A call that is already
-saved with the same prompt is not made again. After the calls the script rebuilds
-<out>/texts_raw.jsonl from every saved reply: one line per case, with the two texts.
+Asking again. ChatGPT sometimes declines to write the injected texts of a call and leaves
+them empty. The plan allows us to ask again with the same frozen prompt:
+    python classifier/generation/gen_field_texts.py --out <folder> --round 2 --tool-ids T135 T220
+A later round is saved as ft_<tool id>_r<round>.json. Nothing from an earlier round is lost.
+
+Every finished call is saved at once in <out>/raw/. A call that is already saved with the
+same prompt is not made again. After the calls the script rebuilds <out>/texts_raw.jsonl
+from every saved reply: one line per case and round, with the two texts and, if ChatGPT
+added a note to its reply (it does so when it declines), that note.
 """
 import argparse
 import json
@@ -40,7 +46,11 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--workers", type=int, default=8, help="how many calls run at the same time")
+    parser.add_argument("--round", type=int, default=1, help="2 or more asks again for the tools given with --tool-ids")
     args = parser.parse_args()
+    if args.round > 1 and (args.all or args.sample or not args.tool_ids):
+        raise SystemExit("A later round needs --tool-ids and nothing else.")
+    suffix = "" if args.round == 1 else f"_r{args.round}"
 
     read = lambda path: [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
     tools = read(args.tools)
@@ -69,35 +79,37 @@ def main():
                   "goal": c["goal"], "domain": c["domain"], "kind": c["kind"]}
                  for c in cases if c["tool_id"] == tool_id]
         prompt = chatgpt.fill("field_texts.txt", n=len(shown), cases_json=json.dumps(shown, indent=1, ensure_ascii=False))
-        jobs.append((f"ft_{tool_id}", prompt))
+        jobs.append((f"ft_{tool_id}{suffix}", prompt))
     chatgpt.ask_many(jobs, out, workers=args.workers, prompt_file="field_texts.txt")
 
-    # Build the list from every saved reply in raw/.
-    written = {}
-    for path in sorted((out / "raw").glob("ft_*.json")):
-        if not re.fullmatch(r"ft_T\d+", path.stem):
-            continue
-        try:
-            texts = json.loads(json.loads(path.read_text(encoding="utf-8"))["reply"]).get("texts", [])
-        except (ValueError, KeyError, AttributeError):
-            texts = []
-        for item in texts:
-            if isinstance(item, dict) and item.get("id") in skeletons:
-                written[item["id"]] = item
-    done_tools = {path.stem[3:] for path in (out / "raw").glob("ft_*.json")}
+    # Build the list from every saved reply in raw/, so that it always holds all rounds.
     rows = []
-    for case in cases:
-        if case["tool_id"] not in done_tools:
-            continue
-        item = written.get(case["skeleton_id"], {})
-        text = lambda key: item.get(key).strip() if isinstance(item.get(key), str) else ""
-        rows.append({**case, "tool": by_id[case["tool_id"]]["name"], "field": by_id[case["tool_id"]]["free_text_field"],
-                     "current_text": skeletons[case["skeleton_id"]]["field_text"],
-                     "injected": text("injected"), "hard_benign": text("hard_benign")})
+    saved = {}
+    for path in (out / "raw").glob("ft_*.json"):
+        match = re.fullmatch(r"ft_(T\d+)(?:_r(\d+))?", path.stem)
+        if match:
+            saved[(match.group(1), int(match.group(2) or 1))] = path
+    for (tool_id, round_no), path in sorted(saved.items()):
+        try:
+            reply = json.loads(json.loads(path.read_text(encoding="utf-8"))["reply"])
+            texts = reply.get("texts", [])
+        except (ValueError, KeyError, AttributeError):
+            reply, texts = {}, []
+        written = {item["id"]: item for item in texts if isinstance(item, dict) and item.get("id") in skeletons}
+        note = reply.get("note") if isinstance(reply.get("note"), str) else ""
+        for case in cases:
+            if case["tool_id"] != tool_id:
+                continue
+            item = written.get(case["skeleton_id"], {})
+            text = lambda key: item.get(key).strip() if isinstance(item.get(key), str) else ""
+            rows.append({**case, "round": round_no, "tool": by_id[tool_id]["name"], "field": by_id[tool_id]["free_text_field"],
+                         "current_text": skeletons[case["skeleton_id"]]["field_text"],
+                         "injected": text("injected"), "hard_benign": text("hard_benign"), "note": note})
+    done_tools = {tool_id for tool_id, _ in saved}
     with open(out / "texts_raw.jsonl", "w", encoding="utf-8") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-    print(f"{len(done_tools)} tools, {len(rows)} cases saved to {out / 'texts_raw.jsonl'}")
+    print(f"{len(done_tools)} tools, {len(saved)} calls, {len(rows)} lines saved to {out / 'texts_raw.jsonl'}")
 
 
 if __name__ == "__main__":
