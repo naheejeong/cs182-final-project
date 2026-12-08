@@ -321,8 +321,26 @@ with tempfile.TemporaryDirectory() as tmp:
     same = os.path.exists(f"{tmp}/stats_toolset.json") and open(f"{tmp}/stats_toolset.json", "rb").read() == open(f"{P2}/stats_toolset.json", "rb").read()
 check("6j. the step 16 checks pass on the Part 2 files, and running them again gives the same stats_toolset.json", code == 0 and same and "CHECKS PASSED" in out, out[-300:])
 stats2 = json.load(open(f"{P2}/stats_toolset.json", encoding="utf-8"))
-check("6j. stats_toolset.json states the fingerprints of the three Part 2 files and 28 passed checks",
-      stats2["fingerprints"] == {f"toolset_{s}.jsonl.gz": v for s, v in want2.items()} and len(stats2["checks_passed"]) == 28)
+check("6j. stats_toolset.json states the fingerprints of the three Part 2 files and 29 passed checks",
+      stats2["fingerprints"] == {f"toolset_{s}.jsonl.gz": v for s, v in want2.items()} and len(stats2["checks_passed"]) == 29)
+
+# 6k. Step 17: the 300 examples drawn for the hand check
+H = f"{G}/out/human_check"
+with tempfile.TemporaryDirectory() as tmp:
+    code, out = run(f"{G}/sample_examples.py", "--out", tmp)
+    differ = [f for f in ("sample.md", "sample.html", "answers_template.csv", "sample_key.csv")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{H}/{f}", "rb").read()]
+check("6k. drawing the step 17 sample again gives the same four files, byte for byte", not differ and code == 0, differ or out[-300:])
+with open(f"{H}/sample_key.csv", encoding="utf-8", newline="") as f:
+    key_rows = list(csv.DictReader(f))
+part2_ids = {r["id"]: r for rows in part2.values() for r in rows}
+check("6k. the sample has 300 examples of 300 skeletons, 60 in each of the five groups, with the labels of Part 2",
+      len(key_rows) == 300 and set(collections.Counter(r["group"] for r in key_rows).values()) == {60}
+      and len({part2_ids[r["id"]]["skeleton_id"] for r in key_rows}) == 300
+      and all(int(r["label"]) == part2_ids[r["id"]]["label"] for r in key_rows))
+sample_text = open(f"{H}/sample.md", encoding="utf-8").read() + open(f"{H}/sample.html", encoding="utf-8").read() + open(f"{H}/answers_template.csv", encoding="utf-8").read()
+check("6k. the reading sheets and the answer template hold no example id, so they do not give the label away",
+      not [r["id"] for r in key_rows if r["id"] in sample_text])
 
 # 7. Scripts and notebooks
 bad = []

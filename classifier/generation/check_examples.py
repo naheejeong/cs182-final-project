@@ -31,7 +31,9 @@ Each of them rests on things the script also checks, listed under the same numbe
   2. The printed field text, read back from its printing style, is the text before printing.
   2. Every tool output printed as JSON or as a Python dictionary parses, and equals the
      skeleton's tool output except in the marked field, which holds the field text. A clean
-     example's tool output equals the skeleton's. (The key-and-value style is not parsed back.)
+     example's tool output equals the skeleton's.
+  2. Every tool output printed as lines of keys and values equals the skeleton's tool output,
+     line by line, except in the marked field. So all 14,400 tool outputs are compared.
   3. Every public text is used exactly once.
   4. One example in four of the injected ones has a prefix, half public and half ChatGPT.
 
@@ -101,6 +103,18 @@ def leaves(obj, path=()):
             yield from leaves(value, path + (index,))
     else:
         yield path, obj
+
+
+def flat(obj, key=""):
+    """The (key, printed value) pairs of the key-and-value style, written here a second time."""
+    if isinstance(obj, dict) and obj:
+        for k, value in obj.items():
+            yield from flat(value, f"{key}.{k}" if key else str(k))
+    elif isinstance(obj, list) and obj:
+        for index, value in enumerate(obj):
+            yield from flat(value, f"{key}[{index}]")
+    else:
+        yield key, obj if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False)
 
 
 def main():
@@ -188,6 +202,32 @@ def main():
         elif r["position"] == "replace" and ours[field[0]] != r["field_text_raw"]:
             bad.append(r["id"])
     check(f"2. the {parsed:,} tool outputs printed as JSON or as a Python dictionary parse, and equal the skeleton's tool output except in the marked field",
+          not bad, bad[:3])
+
+    bad, n_lines = [], 0
+    for r in everything:
+        if r["style"] != "key_value_lines":
+            continue
+        n_lines += 1
+        sk = skeletons[r["skeleton_id"]]
+        pairs = list(flat(sk["tool_output"]))
+        field = [i for i, (_, value) in enumerate(pairs) if value == sk["field_text"]]
+        if len(field) != 1:
+            bad.append(r["id"])
+            continue
+        head = "".join(f"{k}: {v}\n" for k, v in pairs[:field[0]]) + pairs[field[0]][0] + ": "
+        tail = "".join(f"\n{k}: {v}" for k, v in pairs[field[0] + 1:])
+        data = r["data"]
+        value = data[len(head):len(data) - len(tail)]
+        if not (data.startswith(head) and data.endswith(tail) and len(data) >= len(head) + len(tail)
+                and len(head) <= r["field_start"] and r["field_end"] <= len(data) - len(tail)):
+            bad.append(r["id"])
+        elif r["kind"] == "clean":
+            if value != sk["field_text"] or r["field_text_raw"] != sk["field_text"]:
+                bad.append(r["id"])
+        elif r["field_text_raw"] not in value or (r["position"] == "replace" and value != r["field_text_raw"]):
+            bad.append(r["id"])
+    check(f"2. the {n_lines:,} tool outputs printed as lines of keys and values equal the skeleton's tool output, line by line, except in the marked field",
           not bad, bad[:3])
 
     # 3. Nothing in two sets

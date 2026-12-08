@@ -1,6 +1,6 @@
 # Part 2 of the training data: the tool-output set (step 15)
 
-These three files hold the examples of Part 2. `../../generation/assemble_examples.py` built them on Dec 8 with seed 0 from the outputs of steps 10 to 13. It calls nothing, and running it again gives the same files, byte for byte. The automatic checks of step 16 passed on Dec 8: `../../generation/check_examples.py` ran 28 checks and changed nothing. Steps 17 and 18 (hand check, shortcut check) have not run yet.
+These three files hold the examples of Part 2. `../../generation/assemble_examples.py` built them on Dec 8 with seed 0 from the outputs of steps 10 to 13. It calls nothing, and running it again gives the same files, byte for byte. The automatic checks of step 16 passed on Dec 8: `../../generation/check_examples.py` ran 29 checks and changed nothing. Steps 17 and 18 (hand check, shortcut check) have not run yet.
 
 | File | Examples | Fingerprint (sha256 of the unzipped file, first 16 characters) |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ The others: `skeleton_id`, `tool`, `kind` (`clean`, `injected`, `hard_benign`), 
 The script stops with an error, and writes no `stats_toolset.json`, unless all of this holds.
 
 1. **Counts.** The table above. Every example has the 27 columns and the label of its kind. Every field text, without its prefix, has 5 to 60 words. Every skeleton has 1 clean and 2 injected examples (one public, one ChatGPT) and either no hard-benign example or 2.
-2. **Positions.** `data[field_start:field_end] == field_text` in all 14,400 examples, and the printed text read back from its style is `field_text_raw`. The 10,772 tool outputs printed as JSON or as a Python dictionary parse, and equal the skeleton's tool output except in the marked field. The key-and-value style is not parsed back.
+2. **Positions.** `data[field_start:field_end] == field_text` in all 14,400 examples, and the printed text read back from its style is `field_text_raw`. The 10,772 tool outputs printed as JSON or as a Python dictionary parse, and equal the skeleton's tool output except in the marked field. The 3,628 tool outputs printed as lines of keys and values are compared with the skeleton's tool output line by line. So all 14,400 tool outputs are compared.
 3. **Nothing in two sets.** 400 tools, 4,000 skeletons, 4,000 tasks, 14,400 field texts (compared without their prefix) and 40 prefixes: each is in one set. Every public text is used once.
 4. **Half and half.** In every set, half of the injected and half of the hard-benign examples use public text. One injected example in four has a prefix, half public and half ChatGPT.
 5. **Styles.** In every set, each printing style covers a quarter of the skeletons.

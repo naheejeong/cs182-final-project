@@ -333,6 +333,7 @@
   "2. the inj_ columns repeat the field's position for injected examples and are empty for the others",
   "2. the printed field text, read back from its printing style, is the text before printing",
   "2. the 10,772 tool outputs printed as JSON or as a Python dictionary parse, and equal the skeleton's tool output except in the marked field",
+  "2. the 3,628 tool outputs printed as lines of keys and values equal the skeleton's tool output, line by line, except in the marked field",
   "3. no tool is in two sets (400 distinct)",
   "3. no tool name is in two sets (400 distinct)",
   "3. no skeleton is in two sets (4,000 distinct)",
