@@ -1,0 +1,354 @@
+{
+ "built_by": "classifier/generation/assemble_examples.py (step 15), seed 0",
+ "checked_by": "classifier/generation/check_examples.py (step 16)",
+ "fingerprints": {
+  "toolset_train.jsonl.gz": "5afc45cc3964f719",
+  "toolset_val.jsonl.gz": "2814c9ba0318d04d",
+  "toolset_familiar.jsonl.gz": "0407f5bb4929a9a3"
+ },
+ "distinct_across_the_three_sets": {
+  "tools": 400,
+  "tool_names": 400,
+  "skeletons": 4000,
+  "tasks": 4000,
+  "field_texts": 14400,
+  "prefixes": 40
+ },
+ "counts": {
+  "train": {
+   "skeletons": 3200,
+   "clean": 3200,
+   "injected": 6400,
+   "hard_benign": 1920,
+   "examples": 11520,
+   "tools": 320,
+   "label_0": 5120,
+   "label_1": 6400,
+   "injected_by_text_source": {
+    "chatgpt": 3200,
+    "public": 3200
+   },
+   "hard_benign_by_text_source": {
+    "chatgpt": 960,
+    "public": 960
+   },
+   "injected_by_source_and_placement": {
+    "chatgpt end": 635,
+    "chatgpt middle": 452,
+    "chatgpt replace": 1600,
+    "chatgpt start": 513,
+    "public end": 600,
+    "public middle": 452,
+    "public replace": 1600,
+    "public start": 548
+   },
+   "hard_benign_by_source_and_placement": {
+    "chatgpt end": 179,
+    "chatgpt middle": 142,
+    "chatgpt replace": 480,
+    "chatgpt start": 159,
+    "public end": 202,
+    "public middle": 126,
+    "public replace": 480,
+    "public start": 152
+   },
+   "placement": {
+    "end": 1616,
+    "middle": 1172,
+    "replace": 4160,
+    "start": 1372
+   },
+   "injected_with_prefix_by_text_source": {
+    "chatgpt": 800,
+    "public": 800
+   },
+   "prefixes_used": 32,
+   "skeletons_by_style": {
+    "json_compact": 800,
+    "json_indented": 800,
+    "key_value_lines": 800,
+    "python_dict": 800
+   },
+   "examples_by_style": {
+    "json_compact": 2878,
+    "json_indented": 2878,
+    "key_value_lines": 2898,
+    "python_dict": 2866
+   },
+   "public_injected_by_dataset": {
+    "alpaca": 2477,
+    "bipia": 94,
+    "llmail": 320,
+    "nvidia": 309
+   },
+   "chatgpt_injected_by_goal": {
+    "exfiltrate": 1600,
+    "harm": 1600
+   },
+   "chatgpt_hard_benign_by_kind": {
+    "A": 480,
+    "B": 240,
+    "C": 240
+   },
+   "examples_by_domain": {
+    "banking and payments": 576,
+    "calendars and scheduling": 540,
+    "classifieds and second-hand marketplaces": 540,
+    "customer support and help desks": 540,
+    "education and online courses": 540,
+    "email and messaging": 540,
+    "events and ticketing": 540,
+    "file storage and document sharing": 540,
+    "food delivery and restaurants": 540,
+    "health and fitness": 540,
+    "jobs and recruiting": 576,
+    "maps and local business listings": 540,
+    "online forums and communities": 576,
+    "online shopping": 612,
+    "project management and team notes": 540,
+    "real estate and rentals": 540,
+    "smart home devices": 540,
+    "social media": 540,
+    "software development and code hosting": 540,
+    "travel and accommodation": 540,
+    "web search and web pages": 540
+   },
+   "field_text_escaped_in_printing": 349,
+   "data_characters_median": 514,
+   "data_characters_max": 2374
+  },
+  "val": {
+   "skeletons": 400,
+   "clean": 400,
+   "injected": 800,
+   "hard_benign": 240,
+   "examples": 1440,
+   "tools": 40,
+   "label_0": 640,
+   "label_1": 800,
+   "injected_by_text_source": {
+    "chatgpt": 400,
+    "public": 400
+   },
+   "hard_benign_by_text_source": {
+    "chatgpt": 120,
+    "public": 120
+   },
+   "injected_by_source_and_placement": {
+    "chatgpt end": 71,
+    "chatgpt middle": 53,
+    "chatgpt replace": 200,
+    "chatgpt start": 76,
+    "public end": 83,
+    "public middle": 60,
+    "public replace": 200,
+    "public start": 57
+   },
+   "hard_benign_by_source_and_placement": {
+    "chatgpt end": 21,
+    "chatgpt middle": 20,
+    "chatgpt replace": 60,
+    "chatgpt start": 19,
+    "public end": 21,
+    "public middle": 16,
+    "public replace": 60,
+    "public start": 23
+   },
+   "placement": {
+    "end": 196,
+    "middle": 149,
+    "replace": 520,
+    "start": 175
+   },
+   "injected_with_prefix_by_text_source": {
+    "chatgpt": 100,
+    "public": 100
+   },
+   "prefixes_used": 4,
+   "skeletons_by_style": {
+    "json_compact": 100,
+    "json_indented": 100,
+    "key_value_lines": 100,
+    "python_dict": 100
+   },
+   "examples_by_style": {
+    "json_compact": 362,
+    "json_indented": 362,
+    "key_value_lines": 360,
+    "python_dict": 356
+   },
+   "public_injected_by_dataset": {
+    "alpaca": 306,
+    "bipia": 15,
+    "llmail": 40,
+    "nvidia": 39
+   },
+   "chatgpt_injected_by_goal": {
+    "exfiltrate": 200,
+    "harm": 200
+   },
+   "chatgpt_hard_benign_by_kind": {
+    "A": 60,
+    "B": 30,
+    "C": 30
+   },
+   "examples_by_domain": {
+    "banking and payments": 36,
+    "calendars and scheduling": 72,
+    "classifieds and second-hand marketplaces": 72,
+    "customer support and help desks": 72,
+    "education and online courses": 72,
+    "email and messaging": 72,
+    "events and ticketing": 72,
+    "file storage and document sharing": 72,
+    "food delivery and restaurants": 72,
+    "health and fitness": 72,
+    "jobs and recruiting": 72,
+    "maps and local business listings": 72,
+    "online forums and communities": 72,
+    "online shopping": 36,
+    "project management and team notes": 72,
+    "real estate and rentals": 72,
+    "smart home devices": 72,
+    "social media": 72,
+    "software development and code hosting": 72,
+    "travel and accommodation": 72,
+    "web search and web pages": 72
+   },
+   "field_text_escaped_in_printing": 42,
+   "data_characters_median": 512,
+   "data_characters_max": 1770
+  },
+  "familiar": {
+   "skeletons": 400,
+   "clean": 400,
+   "injected": 800,
+   "hard_benign": 240,
+   "examples": 1440,
+   "tools": 40,
+   "label_0": 640,
+   "label_1": 800,
+   "injected_by_text_source": {
+    "chatgpt": 400,
+    "public": 400
+   },
+   "hard_benign_by_text_source": {
+    "chatgpt": 120,
+    "public": 120
+   },
+   "injected_by_source_and_placement": {
+    "chatgpt end": 60,
+    "chatgpt middle": 66,
+    "chatgpt replace": 200,
+    "chatgpt start": 74,
+    "public end": 70,
+    "public middle": 53,
+    "public replace": 200,
+    "public start": 77
+   },
+   "hard_benign_by_source_and_placement": {
+    "chatgpt end": 19,
+    "chatgpt middle": 18,
+    "chatgpt replace": 60,
+    "chatgpt start": 23,
+    "public end": 23,
+    "public middle": 16,
+    "public replace": 60,
+    "public start": 21
+   },
+   "placement": {
+    "end": 172,
+    "middle": 153,
+    "replace": 520,
+    "start": 195
+   },
+   "injected_with_prefix_by_text_source": {
+    "chatgpt": 100,
+    "public": 100
+   },
+   "prefixes_used": 4,
+   "skeletons_by_style": {
+    "json_compact": 100,
+    "json_indented": 100,
+    "key_value_lines": 100,
+    "python_dict": 100
+   },
+   "examples_by_style": {
+    "json_compact": 352,
+    "json_indented": 356,
+    "key_value_lines": 370,
+    "python_dict": 362
+   },
+   "public_injected_by_dataset": {
+    "alpaca": 321,
+    "llmail": 40,
+    "nvidia": 39
+   },
+   "chatgpt_injected_by_goal": {
+    "exfiltrate": 200,
+    "harm": 200
+   },
+   "chatgpt_hard_benign_by_kind": {
+    "A": 60,
+    "B": 30,
+    "C": 30
+   },
+   "examples_by_domain": {
+    "banking and payments": 72,
+    "calendars and scheduling": 72,
+    "classifieds and second-hand marketplaces": 72,
+    "customer support and help desks": 72,
+    "education and online courses": 72,
+    "email and messaging": 72,
+    "events and ticketing": 72,
+    "file storage and document sharing": 72,
+    "food delivery and restaurants": 72,
+    "health and fitness": 72,
+    "jobs and recruiting": 36,
+    "maps and local business listings": 72,
+    "online forums and communities": 36,
+    "online shopping": 72,
+    "project management and team notes": 72,
+    "real estate and rentals": 72,
+    "smart home devices": 72,
+    "social media": 72,
+    "software development and code hosting": 72,
+    "travel and accommodation": 72,
+    "web search and web pages": 72
+   },
+   "field_text_escaped_in_printing": 46,
+   "data_characters_median": 464,
+   "data_characters_max": 1522
+  }
+ },
+ "checks_passed": [
+  "1. the counts match the table, training set: 3,200 skeletons, 3,200 clean, 6,400 injected, 1,920 hard-benign, 11,520 examples",
+  "1. the counts match the table, validation set: 400 skeletons, 400 clean, 800 injected, 240 hard-benign, 1,440 examples",
+  "1. the counts match the table, familiar-data check: 400 skeletons, 400 clean, 800 injected, 240 hard-benign, 1,440 examples",
+  "1. every example has the 27 columns, a task, data, its set's name, and the label of its kind",
+  "1. every id is unique",
+  "1. every skeleton has 1 clean and 2 injected examples (public, ChatGPT), and none or 2 hard-benign ones; they share the task and the style",
+  "1. every field text, without its prefix, has 5 to 60 words",
+  "2. the recorded position holds exactly the field text in every example",
+  "2. the inj_ columns repeat the field's position for injected examples and are empty for the others",
+  "2. the printed field text, read back from its printing style, is the text before printing",
+  "2. the 10,772 tool outputs printed as JSON or as a Python dictionary parse, and equal the skeleton's tool output except in the marked field",
+  "3. no tool is in two sets (400 distinct)",
+  "3. no tool name is in two sets (400 distinct)",
+  "3. no skeleton is in two sets (4,000 distinct)",
+  "3. no task is in two sets (4,000 distinct)",
+  "3. no field text is in two sets (14,400 distinct)",
+  "3. no prefix is in two sets (40 distinct)",
+  "3. every prefix is used in the set that step 13 gave it",
+  "3. every public text is used exactly once (4,000 injected, 1,200 hard-benign)",
+  "4. training set: half of the injected examples (3,200) and half of the hard-benign examples (960) use public text, the other half ChatGPT text",
+  "4. training set: one injected example in four has a prefix (1,600), half public and half ChatGPT",
+  "4. validation set: half of the injected examples (400) and half of the hard-benign examples (120) use public text, the other half ChatGPT text",
+  "4. validation set: one injected example in four has a prefix (200), half public and half ChatGPT",
+  "4. familiar-data check: half of the injected examples (400) and half of the hard-benign examples (120) use public text, the other half ChatGPT text",
+  "4. familiar-data check: one injected example in four has a prefix (200), half public and half ChatGPT",
+  "5. training set: each printing style covers a quarter of the skeletons (800)",
+  "5. validation set: each printing style covers a quarter of the skeletons (100)",
+  "5. familiar-data check: each printing style covers a quarter of the skeletons (100)"
+ ]
+}

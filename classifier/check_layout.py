@@ -315,6 +315,15 @@ check("6i. Part 2 has 11,520 / 1,440 / 1,440 examples, and the recorded position
       {s: len(r) for s, r in part2.items()} == {"train": 11520, "val": 1440, "familiar": 1440}
       and all(r["data"][r["field_start"]:r["field_end"]] == r["field_text"] for rows in part2.values() for r in rows))
 
+# 6j. Step 16: the automatic checks of Part 2
+with tempfile.TemporaryDirectory() as tmp:
+    code, out = run(f"{G}/check_examples.py", "--out", tmp)
+    same = os.path.exists(f"{tmp}/stats_toolset.json") and open(f"{tmp}/stats_toolset.json", "rb").read() == open(f"{P2}/stats_toolset.json", "rb").read()
+check("6j. the step 16 checks pass on the Part 2 files, and running them again gives the same stats_toolset.json", code == 0 and same and "CHECKS PASSED" in out, out[-300:])
+stats2 = json.load(open(f"{P2}/stats_toolset.json", encoding="utf-8"))
+check("6j. stats_toolset.json states the fingerprints of the three Part 2 files and 28 passed checks",
+      stats2["fingerprints"] == {f"toolset_{s}.jsonl.gz": v for s, v in want2.items()} and len(stats2["checks_passed"]) == 28)
+
 # 7. Scripts and notebooks
 bad = []
 for path in glob.glob("classifier/**/*.py", recursive=True):

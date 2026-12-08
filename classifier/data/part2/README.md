@@ -1,13 +1,14 @@
 # Part 2 of the training data: the tool-output set (step 15)
 
-These three files hold the examples of Part 2. `../../generation/assemble_examples.py` built them on Dec 8 with seed 0 from the outputs of steps 10 to 13. It calls nothing, and running it again gives the same files, byte for byte. Steps 16 to 18 (automatic checks, hand check, shortcut check) have not run on them yet.
+These three files hold the examples of Part 2. `../../generation/assemble_examples.py` built them on Dec 8 with seed 0 from the outputs of steps 10 to 13. It calls nothing, and running it again gives the same files, byte for byte. The automatic checks of step 16 passed on Dec 8: `../../generation/check_examples.py` ran 28 checks and changed nothing. Steps 17 and 18 (hand check, shortcut check) have not run yet.
 
 | File | Examples | Fingerprint (sha256 of the unzipped file, first 16 characters) |
 | --- | --- | --- |
 | `toolset_train.jsonl.gz` | 11,520 | `5afc45cc3964f719` |
 | `toolset_val.jsonl.gz` | 1,440 | `2814c9ba0318d04d` |
 | `toolset_familiar.jsonl.gz` | 1,440 | `0407f5bb4929a9a3` |
-| `summary.txt` | | What the script printed: the counts by set, source, placement, prefix and printing style. |
+| `summary.txt` | | What the step 15 script printed: the counts by set, source, placement, prefix and printing style. |
+| `stats_toolset.json` | | Step 16: the counts of each set, the fingerprints and the list of checks that passed. Step 18 adds the result of the shortcut check. |
 
 ## Counts
 
@@ -34,9 +35,20 @@ The others: `skeleton_id`, `tool`, `kind` (`clean`, `injected`, `hard_benign`), 
 
 `field_text` is the text as it appears in `data`, so `data[field_start:field_end] == field_text` in every example. JSON and Python printing escape quotes and line breaks, so in 437 examples it differs from `field_text_raw`, the text before printing. In a clean example the field text is the field's whole ordinary content.
 
+## What step 16 checked
+
+The script stops with an error, and writes no `stats_toolset.json`, unless all of this holds.
+
+1. **Counts.** The table above. Every example has the 27 columns and the label of its kind. Every field text, without its prefix, has 5 to 60 words. Every skeleton has 1 clean and 2 injected examples (one public, one ChatGPT) and either no hard-benign example or 2.
+2. **Positions.** `data[field_start:field_end] == field_text` in all 14,400 examples, and the printed text read back from its style is `field_text_raw`. The 10,772 tool outputs printed as JSON or as a Python dictionary parse, and equal the skeleton's tool output except in the marked field. The key-and-value style is not parsed back.
+3. **Nothing in two sets.** 400 tools, 4,000 skeletons, 4,000 tasks, 14,400 field texts (compared without their prefix) and 40 prefixes: each is in one set. Every public text is used once.
+4. **Half and half.** In every set, half of the injected and half of the hard-benign examples use public text. One injected example in four has a prefix, half public and half ChatGPT.
+5. **Styles.** In every set, each printing style covers a quarter of the skeletons.
+
 ## How to rebuild
 
 ```
 python classifier/generation/assemble_examples.py
+python classifier/generation/check_examples.py
 python classifier/check_layout.py
 ```
