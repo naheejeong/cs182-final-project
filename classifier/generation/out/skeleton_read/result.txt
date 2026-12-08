@@ -1,0 +1,8 @@
+Step 9: 50 skeletons. Answer sheets counted: 1 (nahee).
+
+  yes to task_fits_tool: nahee 50
+  yes to output_looks_real: nahee 50
+  yes to field_has_no_request: nahee 50
+
+50 of 50 skeletons pass all three questions for the reader. Needed: at least 45.
+RESULT: PASS

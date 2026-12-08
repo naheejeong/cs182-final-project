@@ -11,12 +11,13 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | `prompts/` | The prompts, the 21 domains, and `README.md` with the table of trials and the record of each run. |
 | `heldout/` | Everything from the test that must stay out of the training data. Only check scripts read it. No prompt contains it. |
 | `trial/` | The output of every trial run made before a prompt was frozen. Nothing in it goes into the training data. |
-| `out/` | The output of the full runs: `out/tools/` (step 7), `out/names/` (the frozen name pool for step 8: 400 people and 200 places) `out/skeletons/` (step 8) and `out/skeleton_read/` (step 9: the 50 skeletons two team members read, and their answers). `out/tools/`, `out/skeletons/` and `out/skeleton_read/` each have their own `README.md`. |
+| `out/` | The output of the full runs: `out/tools/` (step 7), `out/names/` (the frozen name pool for step 8: 400 people and 200 places), `out/skeletons/` (step 8), `out/skeleton_read/` (step 9: the 50 skeletons that were read, and the answers) and `out/split/` (step 10: which set each tool and skeleton belongs to). Each of these folders except `out/names/` has its own `README.md`. |
 | `chatgpt.py` | The one place that calls ChatGPT. It runs calls in parallel, prints progress, saves a record of every call at once, and skips calls that are already saved. |
 | `build_heldout.py`, `check_prompts.py` | Steps 5 and 6: collect the held-out texts and verify that no prompt contains them. |
 | `gen_tools.py`, `check_tools.py`, `select_tools.py` | Step 7: generate, check and select the tools. |
 | `gen_names.py`, `gen_skeletons.py`, `check_skeletons.py`, `select_skeletons.py` | Step 8: make the name pool, then generate, check and select the skeletons. |
-| `sample_skeletons.py`, `check_skeleton_read.py` | Step 9: draw the 50 skeletons that two team members read, then count their answers. |
+| `sample_skeletons.py`, `check_skeleton_read.py` | Step 9: draw the 50 skeletons that team members read, then count the answers. |
+| `split_skeletons.py` | Step 10: split the 400 tools, and with them the 4,000 skeletons, into the three sets. |
 
 ## Progress
 
@@ -24,7 +25,9 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | --- | --- | --- | --- | --- | --- |
 | 7. Tools | Done, Dec 7 | 504 | 400 | 104 (11 failed a check, 93 beyond the first 19 of their domain) | `out/tools/` |
 | 8. Skeletons | Done, Dec 7 | 4,422 | 4,000 (10 per tool) | 422 (none failed a check: 412 because the tool already had 10, 10 because they carry a flag) | `out/skeletons/` |
-| 9. Read a sample of the skeletons | The sample of 50 is drawn. The read by two team members is next. | | | | `out/skeleton_read/` |
+| 9. Read a sample of the skeletons | Done, Dec 7. 50 of 50 pass on the one answer sheet that was filled in, and all four team members agreed. | | | | `out/skeleton_read/` |
+| 10. Split by tool | Done, Dec 7. 320 tools (3,200 skeletons) in the training set, 40 (400) in the validation set, 40 (400) in the familiar-data check. | | | | `out/split/` |
+| 11. Public injected texts | Next | | | | |
 
 Step 8 note: the notebook's own output ends with 3,990 kept, because the check script misread the field name of one tool (`T209`) and asked ChatGPT for that tool twice more. We fixed the check and ran it again on the saved replies. The numbers above are the result after the fix. `out/skeletons/README.md` has the details.
 

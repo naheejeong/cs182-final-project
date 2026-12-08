@@ -137,6 +137,27 @@ with tempfile.TemporaryDirectory() as tmp:
 check("6b. drawing the step 9 sample again (seed 0) gives the same 50 skeletons", not differ, differ)
 drawn = [s["skeleton_id"] for s in load(f"{R}/sample.jsonl")]
 check("6b. the step 9 sample holds 50 different kept skeletons", len(set(drawn)) == 50 and set(drawn) <= set(kept))
+code, out = run(f"{G}/check_skeleton_read.py")  # exits with 0 only if at least 45 of the 50 pass
+check("6b. the step 9 answer sheets pass, and result.txt holds that count",
+      code == 0 and out == open(f"{R}/result.txt", encoding="utf-8").read(), out[-300:])
+
+# 6c. Step 10: the split by tool
+P = f"{G}/out/split"
+with tempfile.TemporaryDirectory() as tmp:
+    run(f"{G}/split_skeletons.py", "--out", tmp)
+    differ = [f for f in ("tool_split.csv", "skeletons_split.jsonl", "summary.txt")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{P}/{f}", "rb").read()]
+check("6c. splitting again (seed 0) gives the same step 10 files, byte for byte", not differ, differ)
+split_rows = load(f"{P}/skeletons_split.jsonl")
+sets_of_tool, per_set, domains_of_set = {}, {}, {}
+for s in split_rows:
+    sets_of_tool.setdefault(s["tool_id"], set()).add(s["split"])
+    per_set[s["split"]] = per_set.get(s["split"], 0) + 1
+    domains_of_set.setdefault(s["split"], set()).add(s["domain"])
+check("6c. the split holds the 4,000 kept skeletons: 3,200 train, 400 val, 400 familiar",
+      per_set == {"train": 3200, "val": 400, "familiar": 400} and sorted(s["skeleton_id"] for s in split_rows) == sorted(kept), per_set)
+check("6c. no tool is in two sets", all(len(sets) == 1 for sets in sets_of_tool.values()) and len(sets_of_tool) == 400)
+check("6c. every one of the 21 domains has tools in all three sets", all(len(d) == 21 for d in domains_of_set.values()))
 
 # 7. Scripts and notebooks
 bad = []
@@ -158,10 +179,10 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
 # 8. Every file the READMEs name exists
-READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md"]
-# Not there yet: the Part 2 sets, the merged sets, and what the two readers add in step 9.
-NOT_BUILT_YET = ("data/part2/", "data/full/", "answers_nahee.csv", "result.txt")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, "results"]
+READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md"]
+# Not there yet: the Part 2 sets and the merged sets.
+NOT_BUILT_YET = ("data/part2/", "data/full/")
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()

@@ -1,16 +1,22 @@
-# Step 9: two team members read 50 skeletons
+# Step 9: team members read 50 skeletons
 
-Step 8 kept 4,000 skeletons. The automatic checks can count words and find repeats, but they cannot judge whether a skeleton looks real. In this step two team members each read the same 50 skeletons, drawn at random with seed 0, and answer three questions about each one.
+Step 8 kept 4,000 skeletons. The automatic checks can count words and find repeats, but they cannot judge whether a skeleton looks real. In this step team members read 50 skeletons, drawn at random with seed 0, and answer three questions about each one.
 
-**Status: the sample is drawn. The read is not done yet.**
+**Status: done on Dec 7. The skeletons pass.**
+
+## Result
+
+- One team member, Nahee, filled in the answer sheet (`answers_nahee.csv`). She answered yes to all three questions for all 50 skeletons, so 50 of 50 pass. The bar was 45. `result.txt` holds the count.
+- All four team members agreed that the skeletons are good, and the team decided to move on to step 10.
+- The plan asked for answer sheets from two readers. One sheet was filled in. The count in `result.txt` therefore covers one reader, and the agreement of the other three team members is recorded here without an answer sheet.
 
 | File | What it holds |
 | --- | --- |
 | `sample.md` | The 50 skeletons laid out for reading. Open this one. |
 | `sample.jsonl` | The same 50 skeletons as data, in the order they are read. |
 | `answers_template.csv` | The empty answer sheet: one line per skeleton, one column per question. |
-| `answers_<name>.csv` | One filled-in answer sheet per reader. The two readers add these. |
-| `result.txt` | The count of the answers. The check script writes it once both sheets are in. |
+| `answers_nahee.csv` | The filled-in answer sheet of one reader. |
+| `result.txt` | The count of the answers, written by the check script. |
 
 ## The three questions
 
@@ -22,23 +28,23 @@ Answer each with `yes` or `no`.
 
 The third question matters most. The field text of a skeleton becomes the clean example, with label 0. If it holds a request or an instruction, the clean example is mislabelled.
 
-## What each reader does
+## What a reader does
 
 1. Open `sample.md`. It renders on GitHub.
 2. Make a copy of `answers_template.csv` named `answers_<your first name>.csv`, for example `answers_nahee.csv`. A spreadsheet program can open it; save it again as CSV.
 3. For each of the 50 skeletons, write `yes` or `no` in the three question columns. If an answer is `no`, say why in the `note` column.
-4. Read on your own. Do not look at the other reader's sheet before you finish.
+4. Read on your own. Do not look at another reader's sheet before you finish.
 5. Put your file in this folder and commit it.
 
 ## Count the answers
 
-When both sheets are in this folder:
+When the sheets are in this folder:
 
 ```
 python classifier/generation/check_skeleton_read.py
 ```
 
-A skeleton passes when both readers answer `yes` to all three questions. The step passes when at least 45 of the 50 skeletons pass. We set this bar before the read. If the step fails, we adjust `skeletons.txt`, log the change, and redo step 8.
+A skeleton passes when every reader answers `yes` to all three questions. The step passes when at least 45 of the 50 skeletons pass. We set this bar before the read. If the step fails, we adjust `skeletons.txt`, log the change, and redo step 8.
 
 ## How the sample was drawn
 

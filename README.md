@@ -11,7 +11,7 @@ Updated Dec 7, 2026.
 - **Undefended baseline: done.** We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and on 1,020 clean cases that we wrote, and analyzed both runs.
 - **Test set: built.** `test_set/test_set.csv` holds all 3,128 test cases in one table.
 - **Jev guards: scored on the test set on Dec 7.** The definition of both guards and the scoring code are in `jev/`. The scores and the analysis are in `results/jev/`. See `jev/README.md`.
-- **Fine-tuned classifier: training data in progress, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is being built: the 400 invented tools and the 4,000 skeletons are done. Next, two team members read a sample of 50 skeletons. No classifier has been scored on the test set. See `classifier/README.md` and `classifier/generation/README.md`.
+- **Fine-tuned classifier: training data in progress, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is being built: the 400 invented tools and the 4,000 skeletons are done and split into the three sets. The field texts come next. No classifier has been scored on the test set. See `classifier/README.md` and `classifier/generation/README.md`.
 
 ## Reproduce the paper's results
 

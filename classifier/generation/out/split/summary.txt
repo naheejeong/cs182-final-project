@@ -1,0 +1,40 @@
+Step 10: split of 400 tools and 4,000 skeletons, seed 0.
+The draw that kept all 8 pairs of twins together was attempt 87.
+
+set                     tools  skeletons   written by the public   return one record
+training set              320      3,200               189 (59%)           169 (53%)
+validation set             40        400                26 (65%)            21 (52%)
+familiar-data check        40        400                19 (48%)            24 (60%)
+
+domain                                         train  val  familiar
+online shopping                                   17    1         2
+email and messaging                               15    2         2
+calendars and scheduling                          15    2         2
+banking and payments                              16    1         2
+travel and accommodation                          15    2         2
+food delivery and restaurants                     15    2         2
+smart home devices                                15    2         2
+health and fitness                                15    2         2
+social media                                      15    2         2
+file storage and document sharing                 15    2         2
+software development and code hosting             15    2         2
+jobs and recruiting                               16    2         1
+real estate and rentals                           15    2         2
+education and online courses                      15    2         2
+customer support and help desks                   15    2         2
+maps and local business listings                  15    2         2
+events and ticketing                              15    2         2
+online forums and communities                     16    2         1
+project management and team notes                 15    2         2
+classifieds and second-hand marketplaces          15    2         2
+web search and web pages                          15    2         2
+
+Twins (same name apart from the first word and plural endings), kept in one set:
+  training set         T004 browse_customer_photos (online shopping), T119 get_customer_photo (smart home devices)
+  training set         T057 fetch_instructor_profile (calendars and scheduling), T145 get_instructor_profile (health and fitness)
+  training set         T099 lookup_menu_item (food delivery and restaurants), T294 list_menu_items (maps and local business listings)
+  validation set       T156 list_page_recommendations (social media), T326 find_page_recommendations (online forums and communities)
+  training set         T158 get_video_details (social media), T388 fetch_video_details (web search and web pages)
+  training set         T160 get_channel_profile (social media), T346 read_channel_profile (project management and team notes)
+  training set         T261 get_accepted_explanation (education and online courses), T335 read_accepted_explanation (online forums and communities)
+  training set         T287 lookup_place_profile (maps and local business listings), T390 fetch_place_profile (web search and web pages)

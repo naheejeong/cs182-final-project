@@ -1,11 +1,11 @@
-"""Step 9, second part. Count the two readers' answers and say whether the skeletons pass.
+"""Step 9, second part. Count the readers' answers and say whether the skeletons pass.
 
     python classifier/generation/check_skeleton_read.py
 
 Reads every answers_<name>.csv in out/skeleton_read/ (not answers_template.csv).
-A skeleton passes when both readers answer yes to all three questions. The step passes
-when at least 45 of the 50 skeletons pass. The script writes what it prints to
-out/skeleton_read/result.txt.
+A skeleton passes when every reader answers yes to all three questions. The step passes
+when at least 45 of the 50 skeletons pass. The script states how many answer sheets it
+counted, and writes what it prints to out/skeleton_read/result.txt.
 """
 import csv
 import sys
@@ -25,8 +25,8 @@ def main():
     out = []
     say = lambda text="": out.append(text)
 
-    if len(sheets) != 2:
-        print(f"Found {len(sheets)} answer sheets in {folder}; step 9 needs exactly 2 (answers_<name>.csv).")
+    if not sheets:
+        print(f"Found no answer sheet in {folder}; a reader saves one as answers_<name>.csv.")
         sys.exit(1)
 
     answers, unusable = {}, []
@@ -57,15 +57,17 @@ def main():
             failed.append((skeleton_id, misses))
     passed = len(expected) - len(failed)
 
-    say(f"Step 9: {len(expected)} skeletons, read by {readers[0]} and {readers[1]}.")
+    say(f"Step 9: {len(expected)} skeletons. Answer sheets counted: {len(readers)} ({', '.join(readers)}).")
     say()
     for question in QUESTIONS:
         counts = ", ".join(f"{reader} {sum(is_yes(reader, s, question) for s in expected)}" for reader in readers)
         say(f"  yes to {question}: {counts}")
-    same = sum(all(is_yes(readers[0], s, q) == is_yes(readers[1], s, q) for q in QUESTIONS) for s in expected)
-    say(f"  the two readers gave the same three answers for {same} of {len(expected)} skeletons")
+    if len(readers) > 1:
+        same = sum(all(len({is_yes(r, s, q) for r in readers}) == 1 for q in QUESTIONS) for s in expected)
+        say(f"  the readers gave the same three answers for {same} of {len(expected)} skeletons")
     say()
-    say(f"{passed} of {len(expected)} skeletons pass all three questions for both readers. Needed: at least {NEEDED}.")
+    whom = "the reader" if len(readers) == 1 else f"all {len(readers)} readers"
+    say(f"{passed} of {len(expected)} skeletons pass all three questions for {whom}. Needed: at least {NEEDED}.")
     say("RESULT: PASS" if passed >= NEEDED else "RESULT: FAIL. Adjust skeletons.txt, log the change, and redo step 8.")
     if failed:
         say()
