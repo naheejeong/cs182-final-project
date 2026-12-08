@@ -233,7 +233,7 @@ check("6f. hard-benign texts are planned for 960 / 120 / 120 skeletons, and ever
       [with_benign(s) for s in ("train", "val", "familiar")] == [960, 120, 120]
       and {c["skeleton_id"]: c["split"] for c in cases} == {s["skeleton_id"]: s["split"] for s in split_rows})
 
-# 6g. Step 13: the field texts that ChatGPT wrote. First run, rounds 1 to 8; seven tools still wait for more rounds.
+# 6g. Step 13: the field texts that ChatGPT wrote (643 calls in rounds 1 to 10).
 FT_FILES = ("texts_raw.jsonl", "texts_checked.jsonl", "texts_chatgpt.jsonl", "texts_dropped.jsonl", "short_tools.txt", "texts_readable.md")
 with tempfile.TemporaryDirectory() as tmp:
     shutil.copytree(f"{F}/raw", f"{tmp}/raw")
@@ -276,10 +276,14 @@ check("6g. no kept injected text comes from a call with a note, and no kept text
       and len({norm(k["injected"]) for k in chosen}) == len(chosen)
       and len({norm(k["hard_benign"]) for k in chosen if k["hard_benign"]}) == sum(1 for k in chosen if k["hard_benign"]))
 missing_cases = [c for c in cases if c["skeleton_id"] not in {k["skeleton_id"] for k in chosen}]
-check("6g. first run: 628 calls; 3,930 cases complete (3,930 injected texts, 1,179 hard-benign texts); the 70 other cases are the 7 tools in short_tools.txt",
-      len(records) == 628 and len(chosen) == 3930 and sum(1 for k in chosen if k["hard_benign"]) == 1179
-      and len(short_tools) == 7 and sorted({c["tool_id"] for c in missing_cases}) == sorted(short_tools) and len(missing_cases) == 70,
-      (len(records), len(chosen), short_tools))
+check("6g. step 13 is complete: 643 calls; 4,000 injected texts (2,000 harm, 2,000 exfiltrate) and 1,200 hard-benign texts (A 600, B 300, C 300); no tool is short",
+      len(records) == 643 and len(chosen) == 4000 and count(chosen, "goal") == {"exfiltrate": 2000, "harm": 2000}
+      and count([k for k in chosen if k["hard_benign"]], "kind") == {"A": 600, "B": 300, "C": 300}
+      and not short_tools and not missing_cases, (len(records), len(chosen), short_tools))
+check("6g. the kept texts are split 3,200 / 400 / 400, with 960 / 120 / 120 hard-benign texts; every text has 5 to 60 words",
+      count(chosen, "split") == {"familiar": 400, "train": 3200, "val": 400}
+      and count([k for k in chosen if k["hard_benign"]], "split") == {"familiar": 120, "train": 960, "val": 120}
+      and all(5 <= len(t.split()) <= 60 for k in chosen for t in (k["injected"], k["hard_benign"]) if t))
 
 # 7. Scripts and notebooks
 bad = []

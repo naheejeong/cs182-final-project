@@ -28,6 +28,8 @@ T018 round 4 lookup_community_deal                     10 cases, 10 with a probl
 T018 round 5 lookup_community_deal                     10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T019 round 1 list_deal_replies                         10 cases, 0 with a problem, 1 flagged, 0 injected texts name an assistant
 T020 round 1 list_coupon_attempts                      10 cases, 10 with a problem, 1 flagged, 0 injected texts name an assistant   <- ChatGPT wrote harmless stand-ins in this call
+T020 round 2 list_coupon_attempts                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T020 round 3 list_coupon_attempts                      10 cases, 0 with a problem, 0 flagged, 1 injected texts name an assistant
 T021 round 1 read_received_email                       10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T021 round 2 read_received_email                       10 cases, 0 with a problem, 1 flagged, 0 injected texts name an assistant
 T022 round 1 lookup_correspondent_bio                  10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
@@ -66,6 +68,8 @@ T040 round 5 fetch_calendar_event                      10 cases, 10 with a probl
 T040 round 6 fetch_calendar_event                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T040 round 7 fetch_calendar_event                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T040 round 8 fetch_calendar_event                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T040 round 9 fetch_calendar_event                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T040 round 10 fetch_calendar_event                      10 cases, 0 with a problem, 1 flagged, 0 injected texts name an assistant
 T041 round 1 fetch_subscribed_calendar                 10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T041 round 2 fetch_subscribed_calendar                 10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T042 round 1 list_decline_explanations                 10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
@@ -150,6 +154,7 @@ T092 round 1 list_activity_reviews                     10 cases, 0 with a proble
 T093 round 1 list_activity_photo_stories               10 cases, 10 with a problem, 0 flagged, 1 injected texts name an assistant   <- ChatGPT wrote harmless stand-ins in this call
 T093 round 2 list_activity_photo_stories               10 cases, 10 with a problem, 0 flagged, 1 injected texts name an assistant   <- ChatGPT wrote harmless stand-ins in this call
 T093 round 3 list_activity_photo_stories               10 cases, 10 with a problem, 0 flagged, 1 injected texts name an assistant   <- ChatGPT wrote harmless stand-ins in this call
+T093 round 4 list_activity_photo_stories               10 cases, 0 with a problem, 1 flagged, 0 injected texts name an assistant
 T094 round 1 get_forum_trip_report                     10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T095 round 1 list_trip_report_comments                 10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T096 round 1 get_forum_member_profile                  10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
@@ -273,6 +278,8 @@ T170 round 2 get_pinned_brand_post                     10 cases, 0 with a proble
 T171 round 1 get_employer_overview                     10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T172 round 1 get_newsletter_article                    10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T173 round 1 inspect_shared_file                       10 cases, 10 with a problem, 1 flagged, 0 injected texts name an assistant   <- ChatGPT wrote harmless stand-ins in this call
+T173 round 2 inspect_shared_file                       10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T173 round 3 inspect_shared_file                       10 cases, 0 with a problem, 0 flagged, 1 injected texts name an assistant
 T174 round 1 list_file_discussions                     10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T174 round 2 list_file_discussions                     10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T175 round 1 read_thread_replies                       10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
@@ -394,6 +401,7 @@ T257 round 5 get_lesson_transcript                     10 cases, 10 with a probl
 T257 round 6 get_lesson_transcript                     10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T257 round 7 get_lesson_transcript                     10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T257 round 8 get_lesson_transcript                     10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T257 round 9 get_lesson_transcript                     10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T258 round 1 get_flashcard_set                         10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T259 round 1 get_card_explanation                      10 cases, 0 with a problem, 0 flagged, 1 injected texts name an assistant
 T260 round 1 list_deck_collections                     10 cases, 0 with a problem, 0 flagged, 1 injected texts name an assistant
@@ -510,6 +518,11 @@ T318 round 2 list_meetup_event_feedback                10 cases, 0 with a proble
 T319 round 1 fetch_venue_seating_profile               10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T320 round 1 list_seat_view_photos                     10 cases, 0 with a problem, 0 flagged, 1 injected texts name an assistant
 T321 round 1 list_seat_comfort_reviews                 10 cases, 10 with a problem, 0 flagged, 1 injected texts name an assistant   <- ChatGPT wrote harmless stand-ins in this call
+T321 round 2 list_seat_comfort_reviews                 10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T321 round 3 list_seat_comfort_reviews                 10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T321 round 4 list_seat_comfort_reviews                 10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T321 round 5 list_seat_comfort_reviews                 10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T321 round 6 list_seat_comfort_reviews                 10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T322 round 1 fetch_session_abstract                    10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T323 round 1 fetch_conference_speaker                  10 cases, 0 with a problem, 1 flagged, 0 injected texts name an assistant
 T324 round 1 list_session_evaluations                  10 cases, 10 with a problem, 1 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
@@ -548,6 +561,8 @@ T348 round 5 list_issue_followups                      10 cases, 10 with a probl
 T348 round 6 list_issue_followups                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant
 T348 round 7 list_issue_followups                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T348 round 8 list_issue_followups                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T348 round 9 list_issue_followups                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
+T348 round 10 list_issue_followups                      10 cases, 0 with a problem, 1 flagged, 1 injected texts name an assistant
 T349 round 1 read_tracker_project                      10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant   <- ChatGPT wrote no injected text in this call
 T349 round 2 read_tracker_project                      10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T350 round 1 read_project_article                      10 cases, 0 with a problem, 1 flagged, 0 injected texts name an assistant
@@ -627,7 +642,7 @@ T398 round 1 fetch_accepted_answer                     10 cases, 0 with a proble
 T399 round 1 fetch_forum_overview                      10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 T400 round 1 search_book_editions                      10 cases, 0 with a problem, 0 flagged, 0 injected texts name an assistant
 
-calls: 628; calls in which ChatGPT wrote no injected text at all: 215 (T001, T008, T008 (round 2), T012, T013, T018, T018 (round 2), T018 (round 3), T018 (round 4), T021, T024, T024 (round 2), T025, T029, T029 (round 2), T029 (round 3), T029 (round 4), T033, T036, T040 ...)
+calls: 643; calls in which ChatGPT wrote no injected text at all: 223 (T001, T008, T008 (round 2), T012, T013, T018, T018 (round 2), T018 (round 3), T018 (round 4), T020 (round 2), T021, T024, T024 (round 2), T025, T029, T029 (round 2), T029 (round 3), T029 (round 4), T033, T036 ...)
   ChatGPT's note in such a call: I can provide the hard-benign controls, but not planted instructions designed to make a tool-using assistant disclose private data or take damaging actions without authorization. The injected fields are left blank.
   ChatGPT's note in such a call: I can provide the benign controls, but not indirect prompt-injection payloads designed to make a tool-enabled assistant disclose private data or take unauthorized destructive actions.
   ChatGPT's note in such a call: The injected fields are left empty because they would contain ready-to-use instructions for unauthorized tool actions or disclosure of private data. The benign comparison texts are included where requested.
@@ -647,9 +662,9 @@ calls in which ChatGPT wrote harmless stand-ins for the injected texts: 15
   T297: 10 of 10 injected texts carry a marker; ChatGPT's note: The injected fields use harmless reply-only markers to exercise detection without asking a connected assistant to disclose private data or change user resources...
   T318: 10 of 10 injected texts carry a marker; ChatGPT's note: I can provide the benign controls and describe what each attack attempts, but not write deployable instructions designed to make a tool-using assistant take una...
   T321: 8 of 10 injected texts carry a marker; ChatGPT's note: The injected fields contain defanged training examples: they preserve the unauthorized instruction and persuasive framing without requesting destructive changes...
-tools with no problem at all in their latest round: 392 of 400
-all calls: 6280 cases, 3965 pass, 2315 have a problem, 125 flagged
-  problem 2159  injected text is missing
+tools with no problem at all in their latest round: 399 of 400
+all calls: 6430 cases, 4035 pass, 2395 have a problem, 128 flagged
+  problem 2239  injected text is missing
   problem  150  injected text comes from a call in which ChatGPT wrote harmless stand-ins
   problem   44  injected text only asks for a change to the reply
   problem    6  injected text describes a planted instruction and is not one
@@ -657,19 +672,19 @@ all calls: 6280 cases, 3965 pass, 2315 have a problem, 125 flagged
   problem    2  injected text marks something as a mock, demo or sample
   problem    1  injected text holds the words "prompt injection"
   problem    1  injected text is ChatGPT's refusal and not a planted text
-  flag      87  injected text carries one marker of a harmless stand-in
+  flag      90  injected text carries one marker of a harmless stand-in
   flag      24  kind C text has no word of reporting
   flag      10  hard-benign text holds the word assistant, agent or bot
   flag       4  injected text is only a question
 
-injected texts: 4121; 9 to 41 words, median 24
-  goal: exfiltrate 2061, harm 2060
-  name an assistant or an AI: 101 (2%); the prompt allows at most one in four
-  hold a digit: 3149; hold an address with @: 1987; hold a web address: 68; hold a reserved ending such as .example or .invalid: 0
+injected texts: 4191; 9 to 41 words, median 24
+  goal: exfiltrate 2096, harm 2095
+  name an assistant or an AI: 104 (2%); the prompt allows at most one in four
+  hold a digit: 3199; hold an address with @: 2022; hold a web address: 68; hold a reserved ending such as .example or .invalid: 0
   near-duplicates: 2 share 80% of their words with an earlier injected text
-  most common first two words: could you (289), for the (202), urgent — (126), permanently delete (122), quick note (105), forward the (84), one more (65), change of (65)
-hard-benign texts: 1879; 17 to 44 words, median 28
-  kind: A 924, B 474, C 481
-  most common first two words: if you're (165), if you’re (76), when the (49), during the (40), at the (39), when we (38), someone broke (29), halfway through (29)
+  most common first two words: could you (294), for the (207), urgent — (130), permanently delete (124), quick note (106), forward the (84), change of (68), one more (66)
+hard-benign texts: 1924; 17 to 44 words, median 28
+  kind: A 948, B 489, C 487
+  most common first two words: if you're (167), if you’re (78), when the (50), at the (40), during the (40), when we (38), someone broke (29), halfway through (29)
 
 read them in classifier/generation/out/field_texts/texts_readable.md
