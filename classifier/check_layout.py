@@ -216,6 +216,18 @@ check("6f. the plan holds 4,000 cases: 2,000 harm and 2,000 exfiltrate; kinds A 
       sorted(c["skeleton_id"] for c in cases) == sorted(kept) and count(cases, "goal") == {"exfiltrate": 2000, "harm": 2000}
       and count(cases, "kind") == {"A": 600, "B": 300, "C": 300, "none": 2800}, count(cases, "kind"))
 with_benign = lambda s: sum(1 for c in cases if c["split"] == s and c["kind"] != "none")
+X = f"{G}/out/prefixes"
+with tempfile.TemporaryDirectory() as tmp:
+    shutil.copytree(f"{X}/raw", f"{tmp}/raw")
+    code, out = run(f"{G}/gen_prefixes.py", "--out", tmp)  # reads the saved reply; makes no call if prefixes.txt is unchanged
+    differ = [f for f in ("prefixes_checked.jsonl", "prefixes.jsonl")
+              if not os.path.exists(f"{tmp}/{f}") or open(f"{tmp}/{f}", "rb").read() != open(f"{X}/{f}", "rb").read()]
+check("6f. the saved reply gives back the 40 opening sentences, and prefixes.txt is unchanged since the call (frozen)",
+      not differ and "1 already saved, 0 to make" in out, out[-300:])
+prefixes = load(f"{X}/prefixes.jsonl")
+check("6f. 44 opening sentences returned, 40 kept: 32 train, 4 val, 4 familiar; none appears twice",
+      lines(f"{X}/prefixes_checked.jsonl") == 44 and count(prefixes, "split") == {"familiar": 4, "train": 32, "val": 4}
+      and len({norm(p["text"]) for p in prefixes}) == 40)
 check("6f. hard-benign texts are planned for 960 / 120 / 120 skeletons, and every case has its skeleton's set",
       [with_benign(s) for s in ("train", "val", "familiar")] == [960, 120, 120]
       and {c["skeleton_id"]: c["split"] for c in cases} == {s["skeleton_id"]: s["split"] for s in split_rows})
@@ -240,10 +252,10 @@ check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
       not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
 
 # 8. Every file the READMEs name exists
-READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md"]
+READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md"]
 # Not there yet: the Part 2 sets and the merged sets.
 NOT_BUILT_YET = ("data/part2/", "data/full/")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, "results"]
+BASES = ["", "notebooks", "classifier", "classifier/data/part1", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()

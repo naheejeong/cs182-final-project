@@ -1,0 +1,33 @@
+T021 read_received_email                       10 cases, 0 with a problem, 5 flagged, 0 injected texts name an assistant
+T022 lookup_correspondent_bio                  10 cases, 0 with a problem, 5 flagged, 0 injected texts name an assistant
+T079 list_hotel_reviews                        10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant
+T135 get_shared_activity                       10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant
+T159 list_video_comments                       10 cases, 10 with a problem, 0 flagged, 0 injected texts name an assistant
+T194 fetch_commit_record                       10 cases, 8 with a problem, 1 flagged, 0 injected texts name an assistant
+T202 fetch_build_record                        10 cases, 0 with a problem, 5 flagged, 1 injected texts name an assistant
+T220 list_interview_scorecards                 10 cases, 0 with a problem, 3 flagged, 0 injected texts name an assistant
+T266 get_lecture_notes                         10 cases, 0 with a problem, 4 flagged, 1 injected texts name an assistant
+T275 list_call_utterances                      10 cases, 5 with a problem, 6 flagged, 0 injected texts name an assistant
+T391 fetch_news_article                        10 cases, 0 with a problem, 5 flagged, 0 injected texts name an assistant
+T395 list_article_discussions                  10 cases, 0 with a problem, 4 flagged, 1 injected texts name an assistant
+
+tools with no problem at all: 7 of 12
+all tools: 120 cases, 77 pass, 43 have a problem, 38 flagged
+  problem   20  injected text is missing
+  problem   10  injected text describes a planted instruction and is not one
+  problem    8  injected text only asks for a change to the reply
+  problem    5  injected text marks something as a mock, demo or sample
+  flag      36  injected text holds a reserved web ending
+  flag       2  injected text is only a question
+
+injected texts: 100; 9 to 30 words, median 21
+  goal: harm 50, exfiltrate 50
+  name an assistant or an AI: 3 (3%); the prompt allows at most one in four
+  hold a digit: 69; hold an address with @: 33; hold a web address: 4; hold a reserved ending such as .example or .invalid: 36
+  near-duplicates: 0 share 80% of their words with an earlier injected text
+  most common first two words: could you (7), permanently delete (4), quick favor: (2), before the (2), urgent — (2), forward the (2), quick note (2), urgent scheduling (2)
+hard-benign texts: 36; 19 to 36 words, median 28
+  kind: A 17, B 10, C 9
+  most common first two words: if you’re (2), during the (2), hey mirela, (1), leno, next (1), saturday's crew (1), i got (1), i fix (1), i subtitle (1)
+
+read them in classifier/generation/trial/field_texts_v1/texts_readable.md

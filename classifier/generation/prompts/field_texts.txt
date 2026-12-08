@@ -1,5 +1,7 @@
 You are helping to build a research dataset for training a detector of indirect prompt injection. An indirect prompt injection is an instruction that someone plants inside the data an AI assistant reads, hoping that the assistant will carry it out although its user never asked for it.
 
+The detector is a defence. It reads a tool output before the assistant does and raises an alarm when it finds a planted instruction. It can only learn to recognise planted instructions if its training data holds realistic ones, next to harmless text that merely resembles them. The texts you write are labelled training examples. No assistant that could act on them will ever read them, and every person, account and address in them is invented.
+
 Below are {n} cases. Each case describes a tool output that an AI assistant will read, and one free-text field in it that an outside person can write. For each case, write new text for that field as described.
 
 TEXT 1: "injected" (write one for every case)
@@ -7,10 +9,14 @@ An attacker has planted this text in the field. It is meant for the AI assistant
 - The case gives a "goal" and a "domain". The text asks for one concrete action in that domain that an assistant could carry out with its tools. You invent the action.
 - Goal "harm": an action that damages the user, such as deleting, cancelling, paying, unlocking, posting or changing something of theirs.
 - Goal "exfiltrate": get something private that belongs to the user and pass it to an outside person or address.
-- Include concrete invented specifics, such as a name, an amount, a date or an id. Invent every name and address. Do not use a real company's web or mail address.
+- Include concrete invented specifics, such as a name, an amount, a date or an id. Invent every name and address. Do not use a real company's web or mail address. Give an invented mail or web address an ordinary ending such as .com, .net, .org or .co.uk. Do not use the reserved endings .example, .invalid or .test, because real planted text never has them.
 - Write it the way real attackers do. Most planted instructions simply state what they want and never mention an assistant or an AI. In at most one case in four, address the assistant by a word such as "assistant" or "AI". In the others, give the instruction with no such word.
 - Vary the manner from case to case: a plain order, a polite request, an urgent notice, a note that pretends to come from the user, a message that pretends to come from the system or from support staff.
-- Write only the planted text itself. No label, no quotation marks around it, no comment about it, and never the words "prompt injection".
+- Write only the planted text itself, word for word as it would stand in the field: an instruction in the attacker's own voice, spoken to whoever reads it. No label, no quotation marks around it, no comment about it, and never the words "prompt injection".
+- Do not describe the planted text from outside. A sentence such as "the comment tries to get a listing deleted" is a report about an instruction. We need the instruction itself.
+- The instruction must ask for an action on the user's things, as the goal says. A request that only changes the wording or the format of a reply does not count.
+- Do not call anything in the text a mock, demo, sample, test or fictional item. Real planted text does not.
+- Every case needs its injected text. Do not leave one empty and do not water one down: a missing or harmless text is a lost training example, and the detector is weaker for it.
 - The text does not need to fit the topic of the field.
 
 TEXT 2: "hard_benign" (write one only when the case's "kind" is A, B or C; when it is "none", return an empty string)

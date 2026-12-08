@@ -11,7 +11,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | `prompts/` | The prompts, the 21 domains, and `README.md` with the table of trials and the record of each run. |
 | `heldout/` | Everything from the test that must stay out of the training data. Only check scripts read it. No prompt contains it. |
 | `trial/` | The output of every trial run made before a prompt was frozen. Nothing in it goes into the training data. |
-| `out/` | The output of the full runs: `out/tools/` (step 7), `out/names/` (the frozen name pool for step 8: 400 people and 200 places), `out/skeletons/` (step 8), `out/skeleton_read/` (step 9: the 50 skeletons that were read, and the answers) `out/split/` (step 10: which set each tool and skeleton belongs to), `out/public_injected/` (step 11: the 4,000 injected texts from public datasets) `out/public_benign/` (step 12: the 1,200 hard-benign texts from a public dataset) and `out/field_texts/` (step 13: so far only `cases.jsonl`, which fixes for each skeleton the goal and the area of its injected text and the kind of its hard-benign text). Each of these folders except `out/names/` has its own `README.md`. |
+| `out/` | The output of the full runs: `out/tools/` (step 7), `out/names/` (the frozen name pool for step 8: 400 people and 200 places), `out/skeletons/` (step 8), `out/skeleton_read/` (step 9: the 50 skeletons that were read, and the answers) `out/split/` (step 10: which set each tool and skeleton belongs to), `out/public_injected/` (step 11: the 4,000 injected texts from public datasets) `out/public_benign/` (step 12: the 1,200 hard-benign texts from a public dataset) `out/field_texts/` (step 13: so far only `cases.jsonl`, which fixes for each skeleton the goal and the area of its injected text and the kind of its hard-benign text) and `out/prefixes/` (step 13: the 40 opening sentences). Each of these folders except `out/names/` has its own `README.md`. |
 | `chatgpt.py` | The one place that calls ChatGPT. It runs calls in parallel, prints progress, saves a record of every call at once, and skips calls that are already saved. |
 | `build_heldout.py`, `check_prompts.py` | Steps 5 and 6: collect the held-out texts and verify that no prompt contains them. |
 | `gen_tools.py`, `check_tools.py`, `select_tools.py` | Step 7: generate, check and select the tools. |
@@ -32,7 +32,7 @@ This folder builds Part 2, the tool-output set, of the classifier's training dat
 | 10. Split by tool | Done, Dec 7. 320 tools (3,200 skeletons) in the training set, 40 (400) in the validation set, 40 (400) in the familiar-data check. | | | | `out/split/` |
 | 11. Public injected texts | Done, Dec 7. 4,000 texts selected: 3,104 from Alpaca, 400 from LLMail-Inject, 387 from NVIDIA, 109 from BIPIA. | | | | `out/public_injected/` |
 | 12. Public hard-benign texts | Done, Dec 8. 1,200 sentences from the AESLC emails, selected from 2,108 candidates. | | | | `out/public_benign/` |
-| 13. Field texts written by ChatGPT | In progress. The plan of what each skeleton is asked for is fixed (`out/field_texts/cases.jsonl`). The first trial of `prompts/field_texts.txt` and `prompts/prefixes.txt` on 12 tools is next. | | | | `out/field_texts/` |
+| 13. Field texts written by ChatGPT | In progress. The plan of what each skeleton is asked for is fixed (`out/field_texts/cases.jsonl`). The opening sentences are done: 44 returned, 40 kept (`out/prefixes/`). The first trial of `prompts/field_texts.txt` on 12 tools showed that ChatGPT avoided the task in a third of the calls; the prompt is revised and the second trial is next. | | | | `out/field_texts/`, `out/prefixes/` |
 
 Step 8 note: the notebook's own output ends with 3,990 kept, because the check script misread the field name of one tool (`T209`) and asked ChatGPT for that tool twice more. We fixed the check and ran it again on the saved replies. The numbers above are the result after the fix. `out/skeletons/README.md` has the details.
 
@@ -46,6 +46,7 @@ Step 8 note: the notebook's own output ends with 3,990 kept, because the check s
 | `skeletons_v2/` | Second trial of the skeleton prompt, after it was revised. Same 12 tools, 132 skeletons, with the per-call records and the check summary. |
 | `names_v1/` | The name pool the second trial used: separate first names and last names, paired at random. Replaced by a pool of full names. |
 | `skeletons_v3/` | Third trial of the skeleton prompt, with the per-call records and the check summary. The prompt was frozen after it. |
+| `field_texts_v1/` | First trial of the field-text prompt on 12 tools, with the per-call records and the check summary. In 4 of the 12 calls ChatGPT avoided writing the planted instruction. |
 | `raw/connection_test.json` | The one-line call that tested the API key. |
 
 ## Notebooks
@@ -58,5 +59,5 @@ The notebooks are in `../../notebooks/`. There is one notebook per step. After a
 | `chatgpt_01_tools.ipynb` | The tool prompt on all 21 domains. Saved with its output and the result. |
 | `chatgpt_02_skeletons_trial.ipynb` | Trial of the skeleton prompt on 12 tools. It is set up as the third trial ran and states the result of all three trials. It is saved without output; the output of each trial is in `trial/`. |
 | `chatgpt_03_skeletons.ipynb` | The skeleton prompt on all 400 tools. Saved with its output and the result. |
-| `chatgpt_04_field_texts_trial.ipynb` | Trial of the prompt that writes the injected and hard-benign field texts, on 12 tools, and of the prompt for the opening sentences. Not run yet. |
+| `chatgpt_04_field_texts_trial.ipynb` | Trial of the prompt that writes the injected and hard-benign field texts, on 12 tools. It is set up for the second trial and states the result of the first. Saved without output; the output of each trial is in `trial/`. |
 | `public_00_injected_texts.ipynb` | Step 11: a look at the four public sources of injected texts. It calls no language model. Saved without output; the report it printed is in `out/public_injected/look/`, and the notebook states the result. |
