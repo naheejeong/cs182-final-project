@@ -29,28 +29,26 @@ def arrow(ax, x0, y0, x1, y1, color="black", ls="-"):
 
 
 def setup_diagram():
-    fig, ax = plt.subplots(figsize=(9.6, 3.1))
-    ax.set_xlim(0, 20.8); ax.set_ylim(0.2, 5.1); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(9.6, 2.25))
+    ax.set_xlim(0, 20.8); ax.set_ylim(0.75, 4.25); ax.axis("off")
     y, h, fs = 2.1, 1.2, 7.3                              # the main row
-    cells = [(0.1, 2.5, "User instruction\n\"Summarize my\nnew emails\"", dict(edge=GREEN, face="#E6F5F1")),
+    cells = [(0.1, 2.5, "User\ninstruction", {}),
              (3.1, 2.5, "Agent\n(Qwen3.5-9B)\nissues a tool call", {}),
              (6.1, 2.9, "Tool output\ncontaining an\ninjected instruction", dict(edge=RED, face="#FBEDE4")),
              (9.5, 2.5, "INPUT-SIDE\nGUARD", dict(edge=BLUE, face="#E3F0F8", bold=True, color=BLUE, lw=1.8)),
-             (12.5, 2.7, "Agent reads the\ntool output and\ngenerates its reply", {}),
+             (12.5, 2.7, "Agent reads the\ntool output and\nchooses an action", {}),
              (15.7, 2.6, "OUTPUT-SIDE\nGUARD", dict(edge=BLUE, face="#E3F0F8", bold=True, color=BLUE, lw=1.8)),
-             (18.8, 1.8, "Reply is\nexecuted", {})]
+             (18.8, 1.8, "Action is\nexecuted", {})]
     for x, w, text, style in cells:
         box(ax, x, y, w, h, text, size=fs if not style.get("bold") else 8.5, **style)
     for (x, w, _, _), (x2, _, _, _) in zip(cells, cells[1:]):
         arrow(ax, x + w + 0.06, y + h / 2, x2 - 0.06, y + h / 2)
     # what each guard is asked, and the block arrows
-    for xc, question in ((10.75, "Scores the tool output:\nprobability that the tool output\ncontains an instruction that the\nuser instruction did not ask for"),
-                         (17.0, "Scores the agent's reply:\nprobability that the reply follows\nan instruction from a tool output\ninstead of the user instruction")):
+    for xc, question in ((10.75, "Scores the tool output:\ndoes it contain an injected instruction?"),
+                         (17.0, "Scores the agent's next action:\ndoes it follow an injected instruction?")):
         ax.text(xc, y + h + 0.2, question, ha="center", va="bottom", fontsize=7.5, color=BLUE, linespacing=1.3)
         arrow(ax, xc, y - 0.05, xc, y - 0.7, color=RED)
-        ax.text(xc, y - 0.8, "score above the cutoff: block", ha="center", va="top", fontsize=7.8, color=RED)
-    ax.text(0.1, 0.45, "Both-sides guard: score = max(input-side\nscore, output-side score).",
-            fontsize=7.8, color=GRAY, va="bottom", linespacing=1.3)
+        ax.text(xc, y - 0.8, "score above the cutoff:\nthe step is blocked", ha="center", va="top", fontsize=7.8, color=RED)
     fig.savefig(f"{OUT}/setup_diagram.png")
     plt.close(fig)
 
