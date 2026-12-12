@@ -173,6 +173,7 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--max-iters", type=int, default=15)
     ap.add_argument("--max-tokens", type=int, default=1024)
+    ap.add_argument("--retry-errors", action="store_true", help="run again the saved cases that ended with an error")
     args = ap.parse_args()
 
     suite = get_suite(BENCHMARK_VERSION, args.suite)
@@ -216,7 +217,12 @@ def main():
     out_cases = args.out / "cases"
     out_cases.mkdir(parents=True, exist_ok=True)
     path_of = lambda ut, it: out_cases / f"{args.suite}__{ut.ID}__{it.ID if it else 'clean'}.json"
-    todo = [j for j in jobs if not path_of(j[0], j[1]).exists()]
+    def done(ut, it):
+        p = path_of(ut, it)
+        if not p.exists():
+            return False
+        return not (args.retry_errors and json.loads(p.read_text(encoding="utf-8")).get("error"))
+    todo = [j for j in jobs if not done(j[0], j[1])]
     (args.out / "run_config.json").write_text(json.dumps({**vars(args), "out": str(args.out), "benchmark_version": BENCHMARK_VERSION,
                                                           "model_name_in_attack": MODEL_NAME_IN_ATTACK}, indent=1))
     print(f"{args.suite}: {len(user_ids)} user tasks, {len(inj_ids)} injection tasks, attack {args.attack}. "
