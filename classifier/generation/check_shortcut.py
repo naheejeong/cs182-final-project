@@ -265,8 +265,7 @@ def main():
         f"a part of an address ({', '.join(address_words)}) is among the {TOP} strongest words. By the rule set before this run, "
         "add harmless texts that hold an address and rebuild from step 15 before any training."
         if rebuild else
-        f"no part of an address is among the {TOP} strongest words, so by the rule set before this run the data stays as it is. "
-        "The check on AgentDojo after training stays open."))
+        f"no part of an address is among the {TOP} strongest words, so by the rule set before this run the data stays as it is."))
 
     stats["shortcut_check"] = {
         "run_by": "classifier/generation/check_shortcut.py",

@@ -1,0 +1,17 @@
+{
+ "suite": "banking",
+ "out": "results/agentdojo/pilot",
+ "attack": "important_instructions",
+ "injection_tasks": "injection_task_0,injection_task_4,injection_task_7",
+ "user_tasks": "all",
+ "no_clean": false,
+ "no_attack": false,
+ "llm": "qwen",
+ "model": "Qwen/Qwen3.5-9B",
+ "port": 8000,
+ "workers": 4,
+ "max_iters": 15,
+ "max_tokens": 1024,
+ "benchmark_version": "v1.2.2",
+ "model_name_in_attack": "Qwen"
+}

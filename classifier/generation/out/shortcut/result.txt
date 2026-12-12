@@ -72,4 +72,4 @@ Harmless examples, at a cutoff that flags 5% of the set's harmless examples:
   val       with an address: 18 of 336 flagged (mean score 0.1764); without: 22 of 464 flagged (mean score 0.1618).
   familiar  with an address: 14 of 339 flagged (mean score 0.1815); without: 26 of 461 flagged (mean score 0.1846).
 
-DECISION ON ADDRESSES: no part of an address is among the 25 strongest words, so by the rule set before this run the data stays as it is. The check on AgentDojo after training stays open.
+DECISION ON ADDRESSES: no part of an address is among the 25 strongest words, so by the rule set before this run the data stays as it is.

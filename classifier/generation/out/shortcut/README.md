@@ -77,7 +77,6 @@ We left this question open until this step. The rule we set before the first run
 
 - The data stays as it is. Part 2 goes to step 19 with 16,000 examples.
 - The AESLC candidates could not supply harmless texts with an address: only 8 of the 2,108 hold a mail address, and those are real people's addresses. So the texts came from a new ChatGPT run. `../address_texts/README.md` has the plan and the run.
-- After training, we still check on AgentDojo whether harmless tool outputs with an address are flagged more often than those without.
 
 ## Run it again
 

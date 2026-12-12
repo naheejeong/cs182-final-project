@@ -2,7 +2,7 @@
 
 These three files are what the main classifier trains on. `../../merge_parts.py` made them on Dec 8 by putting each set of Part 2 behind the same set of Part 1. It added, dropped and changed no example. It calls nothing, and running it again gives the same files, byte for byte.
 
-**The data is frozen.** After this merge no training text changes. A later change to the Part 2 recipe would be decided on AgentDojo and logged.
+**The data is frozen.** After this merge no training text changes.
 
 | File | Examples | From Part 1 | From Part 2 | Harmless (label 0) | Injected (label 1) | Fingerprint |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -1,16 +1,20 @@
-# AgentDojo pilot: where should the Jev guard sit?
+# AgentDojo: where should the guard sit, and what does each placement cost?
 
-Pilot for moving research question 1 from InjecAgent (where every placement hit 0% attack success) to AgentDojo.
-Notebook: `notebooks/agentdojo_00_pilot.ipynb` (Colab, A100).
+Research question 1 on AgentDojo, after InjecAgent (where every placement hit 0% attack success).
+Notebooks: `notebooks/agentdojo_00_pilot.ipynb` (banking pilot, 64 runs) and `notebooks/agentdojo_01_full_run.ipynb`
+(all four suites, 1,046 runs, Jev and the classifier; Colab, A100).
 
 | File | What it does |
 | --- | --- |
 | `run_agent.py` | Runs Qwen3.5-9B (vLLM, native tool calls, temperature 0, thinking off) **undefended** as the AgentDojo agent. One JSON trace per case in `RUN/cases/`. `--llm groundtruth_attacked` gives a CPU dry run without a model. |
 | `score_jev.py` | Scores every step of every trace with both Jev guards. Questions, guard sentence, model and API call come from `jev/guard_spec.json` and `jev/jev_guard.py`, unchanged. |
-| `analyze.py` | Offline effect of each guard at every cutoff 0.00 to 1.00. Writes `RUN/analysis/sweep.csv`. |
+| `score_deberta.py` | Scores every tool result with the fine-tuned classifiers (input side), with the same windowing and checkpoints as `classifier/score_test.py`. |
+| `analyze.py` | Pilot analysis: offline effect of each Jev guard at every cutoff. Writes `RUN/analysis/sweep.csv`. |
+| `analyze_full.py` | Full analysis: Jev on the input, output and both sides, and every classifier run; operating points 5% of clean runs (main), 5% of clean calls, cutoff 0.5; 95% bootstrap intervals over user tasks; paired differences; per-suite tables; figure. Writes `RUN/analysis_full/`. |
 
 ## Design
 
+- **Classifier:** AgentDojo was not used to build the classifier's training data (no AgentDojo attack text, people, injection goals or user prompts in any of its 39,372 examples), so AgentDojo is a held-out test for it too.
 - **Benchmark:** AgentDojo v1.2.2 (package `agentdojo==0.1.35`), attack `important_instructions`, addressed to "Qwen". System message: AgentDojo's default.
 - **Cases:** clean = a user task with no injection, attack = a user task with one injection task. Pilot: banking, 16 clean, 16 x 3 attack (injection tasks 0, 4, 7).
 - **Input guard:** one request per tool result, state `{user_task, tool_output}` (the tool result exactly as Qwen saw it).
