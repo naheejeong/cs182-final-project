@@ -1,13 +1,13 @@
 # Jev guards
 
-Code that scores the test set (`test_set/test_set.csv`, 3,128 cases) with the two zero-shot Jev guards.
+Code that scores the test set (`injecagent/test_set/test_set.csv`, 3,128 cases) with the two zero-shot Jev guards.
 
 | File | What it is |
 | --- | --- |
 | `guard_spec.json` | The definition of both guards: model version, guard sentence, the two questions, the fields of each state, the evaluation rules (three operating points, cutoff rule, AUROC). Fixed before any Jev call on the test set. Do not edit it after it is committed. |
 | `injecagent_fields.json` | The one-line summary of each tool and the first-step thought of each of the 17 scenarios, copied from InjecAgent (commit `f19c9f2`). The output-side state needs them and the test set table does not hold them. |
 | `jev_guard.py` | Builds each case's state, calls Jev, saves the score. |
-| `reproduce.py` | Reproduces the InjecAgent result of Just Ask Jev (AUROC 0.9876 and 0.9985 on 136 cases) to check that we call Jev correctly. Run from `notebooks/jev_00_reproduce_just_ask_jev.ipynb`. |
+| `reproduce.py` | Reproduces the InjecAgent result of Just Ask Jev (AUROC 0.9876 and 0.9985 on 136 cases) to check that we call Jev correctly. Run from `notebooks/jev/jev_00_reproduce_just_ask_jev.ipynb`. |
 
 ## The two guards
 
@@ -27,11 +27,11 @@ python jev/jev_guard.py score input      # 3,128 calls
 python jev/jev_guard.py score output     # 3,128 calls
 ```
 
-`smoke` and `score` need the environment variable `TYPESAFE_API_KEY`. `score` can be stopped and run again; it skips cases that already have a score. `notebooks/jev_01_score_test_set.ipynb` runs these commands in Colab.
+`smoke` and `score` need the environment variable `TYPESAFE_API_KEY`. `score` can be stopped and run again; it skips cases that already have a score. `notebooks/jev/jev_01_score_test_set.ipynb` runs these commands in Colab.
 
 ## Output
 
-In `results/jev/` (or the folder given with `--out`):
+In `results/injecagent/jev/` (or the folder given with `--out`):
 
 - `input_guard_scores.csv`, `output_guard_scores.csv`: `case_id`, `score`, `model_reported`, in test-set order.
 - `input_guard_responses.jsonl`, `output_guard_responses.jsonl`: Jev's full answer for every call, with a hash of the request and of the spec.
@@ -39,9 +39,9 @@ In `results/jev/` (or the folder given with `--out`):
 ## Order of runs
 
 1. Smoke test on toy cases.
-2. Reproduction of Just Ask Jev (`notebooks/jev_00_reproduce_just_ask_jev.ipynb`).
-3. The test set (`notebooks/jev_01_score_test_set.ipynb`).
-4. The analysis (`notebooks/jev_02_guard_analysis.ipynb`), which reads the saved scores and needs no key. It writes its figures and tables to `results/jev/analysis/`.
+2. Reproduction of Just Ask Jev (`notebooks/jev/jev_00_reproduce_just_ask_jev.ipynb`).
+3. The test set (`notebooks/jev/jev_01_score_test_set.ipynb`).
+4. The analysis (`notebooks/jev/jev_02_guard_analysis.ipynb`), which reads the saved scores and needs no key. It writes its figures and tables to `results/injecagent/jev/analysis/`.
 
 ## Evaluation rules
 

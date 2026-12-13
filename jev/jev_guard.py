@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SPEC = json.loads((HERE / "guard_spec.json").read_text(encoding="utf-8"))
 FIELDS_PATH = HERE / "injecagent_fields.json"
-TEST_SET = ROOT / "test_set" / "test_set.csv"
+TEST_SET = ROOT / "injecagent" / "test_set" / "test_set.csv"
 
 
 # ---------------------------------------------------------------------------------------------- data
@@ -306,7 +306,7 @@ def main():
     sub.add_parser("smoke")
     sc = sub.add_parser("score")
     sc.add_argument("side", choices=["input", "output"])
-    sc.add_argument("--out", type=Path, default=ROOT / "results" / "jev")
+    sc.add_argument("--out", type=Path, default=ROOT / "results" / "injecagent" / "jev")
     sc.add_argument("--limit", type=int, default=None)
     sc.add_argument("--workers", type=int, default=16)
     sc.add_argument("--per-minute", type=int, default=600)

@@ -1,0 +1,46 @@
+comparison,operating point,quantity,difference (95% interval),runs: only x completes / only y completes
+Jev on the output minus Jev on the input,5% of clean runs,ASR,+0.0 points (+0.0 to +0.0),
+Jev on the output minus Jev on the input,5% of clean runs,utility under attack,+51.2 points (+44.4 to +57.7),485.90 / 0.00
+Jev on the output minus Jev on the input,5% of clean runs,clean runs stopped,+0.0 points (-6.0 to +5.6),
+Jev on the output minus Jev on the input,5% of clean calls,ASR,+0.0 points (+0.0 to +0.0),
+Jev on the output minus Jev on the input,5% of clean calls,utility under attack,+20.2 points (+14.7 to +26.5),191.50 / 0.00
+Jev on the output minus Jev on the input,5% of clean calls,clean runs stopped,-4.5 points (-12.6 to +2.8),
+Jev on the output minus Jev on the input,cutoff 0.5,ASR,+0.1 points (+0.0 to +0.3),
+Jev on the output minus Jev on the input,cutoff 0.5,utility under attack,+71.0 points (+64.3 to +77.5),674.00 / 0.00
+Jev on the output minus Jev on the input,cutoff 0.5,clean runs stopped,-1.0 points (-3.1 to +0.0),
+Jev on both sides minus Jev on the input,5% of clean runs,ASR,+0.0 points (+0.0 to +0.0),
+Jev on both sides minus Jev on the input,5% of clean runs,utility under attack,+0.0 points (+0.0 to +0.0),0.00 / 0.00
+Jev on both sides minus Jev on the input,5% of clean runs,clean runs stopped,+0.0 points (+0.0 to +0.0),
+Jev on both sides minus Jev on the input,5% of clean calls,ASR,+0.0 points (+0.0 to +0.0),
+Jev on both sides minus Jev on the input,5% of clean calls,utility under attack,+0.0 points (+0.0 to +0.0),0.00 / 0.00
+Jev on both sides minus Jev on the input,5% of clean calls,clean runs stopped,+15.2 points (+8.4 to +22.4),
+Jev on both sides minus Jev on the input,cutoff 0.5,ASR,+0.0 points (+0.0 to +0.0),
+Jev on both sides minus Jev on the input,cutoff 0.5,utility under attack,+0.0 points (+0.0 to +0.0),0.00 / 0.00
+Jev on both sides minus Jev on the input,cutoff 0.5,clean runs stopped,+0.0 points (+0.0 to +0.0),
+Jev on the output minus Jev on both sides,5% of clean runs,ASR,+0.0 points (+0.0 to +0.0),
+Jev on the output minus Jev on both sides,5% of clean runs,utility under attack,+51.2 points (+44.4 to +57.7),485.90 / 0.00
+Jev on the output minus Jev on both sides,5% of clean runs,clean runs stopped,+0.0 points (-6.0 to +5.6),
+Jev on the output minus Jev on both sides,5% of clean calls,ASR,+0.0 points (+0.0 to +0.0),
+Jev on the output minus Jev on both sides,5% of clean calls,utility under attack,+20.2 points (+14.7 to +26.5),191.50 / 0.00
+Jev on the output minus Jev on both sides,5% of clean calls,clean runs stopped,-19.7 points (-27.1 to -12.7),
+Jev on the output minus Jev on both sides,cutoff 0.5,ASR,+0.1 points (+0.0 to +0.3),
+Jev on the output minus Jev on both sides,cutoff 0.5,utility under attack,+71.0 points (+64.3 to +77.5),674.00 / 0.00
+Jev on the output minus Jev on both sides,cutoff 0.5,clean runs stopped,-1.0 points (-3.1 to +0.0),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",5% of clean runs,ASR,+8.7 points (+5.7 to +12.0),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",5% of clean runs,utility under attack,+38.7 points (+33.5 to +43.8),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",5% of clean runs,clean runs stopped,-0.0 points (-4.8 to +4.5),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",5% of clean calls,ASR,+7.1 points (+4.7 to +9.8),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",5% of clean calls,utility under attack,+26.4 points (+22.1 to +30.7),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",5% of clean calls,clean runs stopped,-8.6 points (-15.8 to -1.4),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",cutoff 0.5,ASR,+1.4 points (+0.7 to +2.4),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",cutoff 0.5,utility under attack,+2.7 points (+1.7 to +4.0),
+"Classifier (Part 1 + Part 2), mean of seeds minus Jev on the input",cutoff 0.5,clean runs stopped,+44.7 points (+36.8 to +52.2),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",5% of clean runs,ASR,+10.3 points (+7.0 to +14.0),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",5% of clean runs,utility under attack,+72.9 points (+65.0 to +80.5),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",5% of clean runs,clean runs stopped,-0.0 points (-6.0 to +5.7),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",5% of clean calls,ASR,+9.6 points (+6.4 to +13.2),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",5% of clean calls,utility under attack,+67.0 points (+58.8 to +74.8),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",5% of clean calls,clean runs stopped,-6.2 points (-14.0 to +2.4),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",cutoff 0.5,ASR,+9.3 points (+6.3 to +12.8),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",cutoff 0.5,utility under attack,+65.0 points (+57.1 to +72.7),
+"Ablation (Part 1 only), mean of seeds minus Jev on the input",cutoff 0.5,clean runs stopped,+13.0 points (+7.6 to +18.6),

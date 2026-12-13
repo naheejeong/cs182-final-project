@@ -229,7 +229,7 @@ def main():
     ap.add_argument("--paper-code", type=Path, help="RLCDAlignBench/code")
     ap.add_argument("--samples", type=Path)
     ap.add_argument("--cached", type=Path)
-    ap.add_argument("--out", type=Path, default=g.ROOT / "results" / "jev")
+    ap.add_argument("--out", type=Path, default=g.ROOT / "results" / "injecagent" / "jev")
     args = ap.parse_args()
     if args.cmd == "inspect":
         cmd_inspect(args)

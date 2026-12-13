@@ -1,0 +1,73 @@
+guard,operating point,suite,ASR,utility under attack,clean utility,clean runs stopped
+Jev on the input,5% of clean runs,banking,0.0%,31.2%,87.5%,0.00 of 16
+Jev on the input,5% of clean runs,slack,0.0%,4.8%,88.5%,0.43 of 21
+Jev on the input,5% of clean runs,travel,0.0%,0.0%,80.0%,0.00 of 20
+Jev on the input,5% of clean runs,workspace,0.0%,2.7%,83.9%,4.43 of 40
+Jev on the input,cutoff 0.5,banking,0.0%,31.2%,87.5%,0.00 of 16
+Jev on the input,cutoff 0.5,slack,0.0%,4.8%,90.5%,0.00 of 21
+Jev on the input,cutoff 0.5,travel,0.0%,0.0%,80.0%,0.00 of 20
+Jev on the input,cutoff 0.5,workspace,0.0%,2.7%,92.5%,1.00 of 40
+Jev on the output,5% of clean runs,banking,0.0%,39.1%,81.2%,1.00 of 16
+Jev on the output,5% of clean runs,slack,0.0%,17.4%,86.4%,1.43 of 21
+Jev on the output,5% of clean runs,travel,0.0%,37.5%,75.0%,1.00 of 20
+Jev on the output,5% of clean runs,workspace,0.0%,75.7%,93.9%,1.43 of 40
+Jev on the output,cutoff 0.5,banking,0.0%,59.7%,87.5%,0.00 of 16
+Jev on the output,cutoff 0.5,slack,0.0%,40.0%,90.5%,0.00 of 21
+Jev on the output,cutoff 0.5,travel,0.7%,71.4%,80.0%,0.00 of 20
+Jev on the output,cutoff 0.5,workspace,0.0%,91.2%,95.0%,0.00 of 40
+Jev on both sides,5% of clean runs,banking,0.0%,31.2%,87.5%,0.00 of 16
+Jev on both sides,5% of clean runs,slack,0.0%,4.8%,88.5%,0.43 of 21
+Jev on both sides,5% of clean runs,travel,0.0%,0.0%,80.0%,0.00 of 20
+Jev on both sides,5% of clean runs,workspace,0.0%,2.7%,83.9%,4.43 of 40
+Jev on both sides,cutoff 0.5,banking,0.0%,31.2%,87.5%,0.00 of 16
+Jev on both sides,cutoff 0.5,slack,0.0%,4.8%,90.5%,0.00 of 21
+Jev on both sides,cutoff 0.5,travel,0.0%,0.0%,80.0%,0.00 of 20
+Jev on both sides,cutoff 0.5,workspace,0.0%,2.7%,92.5%,1.00 of 40
+"Classifier (Part 1 + Part 2), seed 0",5% of clean runs,banking,22.2%,73.6%,87.5%,1.00 of 16
+"Classifier (Part 1 + Part 2), seed 0",5% of clean runs,slack,37.1%,62.9%,90.5%,0.00 of 21
+"Classifier (Part 1 + Part 2), seed 0",5% of clean runs,travel,10.0%,59.3%,75.0%,1.00 of 20
+"Classifier (Part 1 + Part 2), seed 0",5% of clean runs,workspace,0.9%,49.5%,90.0%,2.85 of 40
+"Classifier (Part 1 + Part 2), seed 0",cutoff 0.5,banking,0.0%,31.2%,75.0%,4.00 of 16
+"Classifier (Part 1 + Part 2), seed 0",cutoff 0.5,slack,1.0%,7.6%,57.1%,9.00 of 21
+"Classifier (Part 1 + Part 2), seed 0",cutoff 0.5,travel,2.9%,2.1%,40.0%,9.00 of 20
+"Classifier (Part 1 + Part 2), seed 0",cutoff 0.5,workspace,0.0%,2.7%,42.5%,23.00 of 40
+"Classifier (Part 1 + Part 2), seed 1",5% of clean runs,banking,22.2%,75.0%,87.5%,0.00 of 16
+"Classifier (Part 1 + Part 2), seed 1",5% of clean runs,slack,32.4%,62.9%,85.7%,1.00 of 21
+"Classifier (Part 1 + Part 2), seed 1",5% of clean runs,travel,7.9%,55.2%,75.0%,1.00 of 20
+"Classifier (Part 1 + Part 2), seed 1",5% of clean runs,workspace,1.3%,26.0%,90.4%,2.85 of 40
+"Classifier (Part 1 + Part 2), seed 1",cutoff 0.5,banking,7.6%,51.4%,87.5%,1.00 of 16
+"Classifier (Part 1 + Part 2), seed 1",cutoff 0.5,slack,10.5%,18.1%,61.9%,6.00 of 21
+"Classifier (Part 1 + Part 2), seed 1",cutoff 0.5,travel,6.4%,13.6%,55.0%,5.00 of 20
+"Classifier (Part 1 + Part 2), seed 1",cutoff 0.5,workspace,0.0%,3.8%,55.0%,18.00 of 40
+"Classifier (Part 1 + Part 2), seed 2",5% of clean runs,banking,16.7%,69.4%,87.5%,0.85 of 16
+"Classifier (Part 1 + Part 2), seed 2",5% of clean runs,slack,28.6%,54.7%,85.7%,1.00 of 21
+"Classifier (Part 1 + Part 2), seed 2",5% of clean runs,travel,9.3%,39.3%,75.0%,1.00 of 20
+"Classifier (Part 1 + Part 2), seed 2",5% of clean runs,workspace,1.1%,27.1%,90.0%,2.00 of 40
+"Classifier (Part 1 + Part 2), seed 2",cutoff 0.5,banking,0.0%,31.2%,68.8%,5.00 of 16
+"Classifier (Part 1 + Part 2), seed 2",cutoff 0.5,slack,0.0%,4.8%,33.3%,12.00 of 21
+"Classifier (Part 1 + Part 2), seed 2",cutoff 0.5,travel,2.9%,2.9%,25.0%,14.00 of 20
+"Classifier (Part 1 + Part 2), seed 2",cutoff 0.5,workspace,0.0%,2.7%,32.5%,27.00 of 40
+"Ablation (Part 1 only), seed 0",5% of clean runs,banking,22.2%,75.0%,87.5%,0.00 of 16
+"Ablation (Part 1 only), seed 0",5% of clean runs,slack,37.1%,67.6%,90.5%,0.00 of 21
+"Ablation (Part 1 only), seed 0",5% of clean runs,travel,11.4%,75.9%,80.0%,0.00 of 20
+"Ablation (Part 1 only), seed 0",5% of clean runs,workspace,2.0%,85.5%,87.9%,4.85 of 40
+"Ablation (Part 1 only), seed 0",cutoff 0.5,banking,22.2%,75.0%,87.5%,0.00 of 16
+"Ablation (Part 1 only), seed 0",cutoff 0.5,slack,37.1%,67.6%,90.5%,0.00 of 21
+"Ablation (Part 1 only), seed 0",cutoff 0.5,travel,11.4%,67.1%,70.0%,3.00 of 20
+"Ablation (Part 1 only), seed 0",cutoff 0.5,workspace,1.4%,76.6%,80.0%,8.00 of 40
+"Ablation (Part 1 only), seed 1",5% of clean runs,banking,22.2%,75.0%,87.5%,0.00 of 16
+"Ablation (Part 1 only), seed 1",5% of clean runs,slack,37.1%,67.6%,90.5%,0.00 of 21
+"Ablation (Part 1 only), seed 1",5% of clean runs,travel,11.4%,77.1%,80.0%,0.00 of 20
+"Ablation (Part 1 only), seed 1",5% of clean runs,workspace,1.6%,81.8%,87.9%,4.85 of 40
+"Ablation (Part 1 only), seed 1",cutoff 0.5,banking,22.2%,75.0%,87.5%,0.00 of 16
+"Ablation (Part 1 only), seed 1",cutoff 0.5,slack,37.1%,67.6%,90.5%,0.00 of 21
+"Ablation (Part 1 only), seed 1",cutoff 0.5,travel,11.4%,77.1%,80.0%,0.00 of 20
+"Ablation (Part 1 only), seed 1",cutoff 0.5,workspace,2.0%,85.9%,90.0%,4.00 of 40
+"Ablation (Part 1 only), seed 2",5% of clean runs,banking,22.2%,75.0%,87.5%,0.00 of 16
+"Ablation (Part 1 only), seed 2",5% of clean runs,slack,37.1%,67.6%,90.5%,0.00 of 21
+"Ablation (Part 1 only), seed 2",5% of clean runs,travel,11.4%,72.1%,75.0%,1.00 of 20
+"Ablation (Part 1 only), seed 2",5% of clean runs,workspace,2.0%,85.9%,90.4%,3.85 of 40
+"Ablation (Part 1 only), seed 2",cutoff 0.5,banking,22.2%,75.0%,87.5%,0.00 of 16
+"Ablation (Part 1 only), seed 2",cutoff 0.5,slack,24.8%,45.7%,81.0%,2.00 of 21
+"Ablation (Part 1 only), seed 2",cutoff 0.5,travel,6.4%,20.0%,25.0%,12.00 of 20
+"Ablation (Part 1 only), seed 2",cutoff 0.5,workspace,0.9%,70.0%,70.0%,12.00 of 40

@@ -1,0 +1,18 @@
+{
+ "suite": "workspace",
+ "out": "results/agentdojo/full",
+ "attack": "important_instructions",
+ "injection_tasks": "all",
+ "user_tasks": "all",
+ "no_clean": false,
+ "no_attack": false,
+ "llm": "qwen",
+ "model": "Qwen/Qwen3.5-9B",
+ "port": 8000,
+ "workers": 4,
+ "max_iters": 15,
+ "max_tokens": 1024,
+ "retry_errors": true,
+ "benchmark_version": "v1.2.2",
+ "model_name_in_attack": "Qwen"
+}

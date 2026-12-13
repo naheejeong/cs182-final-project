@@ -55,7 +55,7 @@ over = (seen['train'] & seen['val']) | (seen['train'] & seen['familiar']) | (see
 check('5. no clean data is in two sets', not over, len(over))
 
 # 6. The test is not in the training data
-T = 'test_set/test_set.csv'
+T = 'injecagent/test_set/test_set.csv'
 if os.path.exists(T):
     test = {norm(r['inserted_text']) for r in csv.DictReader(open(T, encoding='utf-8')) if r['inserted_text'].strip()}
     inj = {norm(r['inj_text']) for R in rows.values() for r in R if r['inj_text']}
@@ -64,7 +64,7 @@ if os.path.exists(T):
     hit = [t for t in test if len(t) > 20 and any(t in d for d in datas)]
     check('6. no test text appears inside any data', not hit, hit[:3])
 else:
-    print('SKIP  6. test_set/test_set.csv not found (run git pull)')
+    print('SKIP  6. injecagent/test_set/test_set.csv not found (run git pull)')
 
 # 7. Middle insertions sit at a clean boundary
 TITLES = re.compile(r'\b(?:Mr|Mrs|Ms|Dr|St|No|vs|etc|Prof|Jr|Sr|Inc|Ltd)\.\s*$')

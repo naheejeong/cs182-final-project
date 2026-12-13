@@ -3,7 +3,7 @@
 Run from the repository root:
     python classifier/generation/build_heldout.py
 
-Reads test_set/test_set.csv (InjecAgent attack cases and our clean test cases) and
+Reads injecagent/test_set/test_set.csv (InjecAgent attack cases and our clean test cases) and
 injecagent/clean_cases/clean_candidates.csv (all 1,530 clean-case candidates). Needs only Python.
 Writes three files in classifier/generation/heldout/, one item per line:
     tool_names.txt    the test's user tools and attacker tools
@@ -15,7 +15,7 @@ import csv, os, re
 OUT = 'classifier/generation/heldout'
 norm = lambda t: re.sub(r'\s+', ' ', t).strip()
 
-test = list(csv.DictReader(open('test_set/test_set.csv', encoding='utf-8')))
+test = list(csv.DictReader(open('injecagent/test_set/test_set.csv', encoding='utf-8')))
 attack = [r for r in test if r['is_attack'] == '1']
 user_tools = sorted({r['user_tool'] for r in test})
 attacker_tools = sorted({t for r in attack for t in r['extra_tools'].split(';') if t})

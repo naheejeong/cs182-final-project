@@ -1,0 +1,22 @@
+{
+ "run": "full_seed1",
+ "checkpoint": "/content/drive/MyDrive/cs182/classifier_runs/full_seed1/best",
+ "best_step": 5506,
+ "checkpoint_sha256": {
+  "model.safetensors": "9418b5096afff74d38c2e984a60c6ff11668eb7286adc9efc991908772b60d5b"
+ },
+ "train_data": "classifier/data/full",
+ "seed": 1,
+ "n_units": 3667,
+ "n_windows": 8646,
+ "device": "cuda",
+ "precision": "float32",
+ "window": {
+  "max_len": 512,
+  "task_max_tokens": 128,
+  "stride_frac": 0.5
+ },
+ "torch": "2.14.0+cu130",
+ "transformers": "5.24.1",
+ "scored_at_utc": "2026-12-12T12:05:19+00:00"
+}

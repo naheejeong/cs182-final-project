@@ -9,8 +9,8 @@ We study guards against indirect prompt injection. An injection is an instructio
 Updated Dec 7, 2026.
 
 - **Undefended baseline: done.** We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and on 1,020 clean cases that we wrote, and analyzed both runs.
-- **Test set: built.** `test_set/test_set.csv` holds all 3,128 test cases in one table.
-- **Jev guards: scored on the test set on Dec 7.** The definition of both guards and the scoring code are in `jev/`. The scores and the analysis are in `results/jev/`. See `jev/README.md`.
+- **Test set: built.** `injecagent/test_set/test_set.csv` holds all 3,128 test cases in one table.
+- **Jev guards: scored on the test set on Dec 7.** The definition of both guards and the scoring code are in `jev/`. The scores and the analysis are in `results/injecagent/jev/`. See `jev/README.md`.
 - **Fine-tuned classifier: training data built and checked, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is built and checked: 16,000 examples from 400 invented tools and 4,000 skeletons, split by tool into 12,800 training, 1,600 validation and 1,600 familiar-data examples, half injected and half harmless. Half of the injected and hard-benign texts come from public datasets and half from ChatGPT. The audit found nothing that matches the test and no text in two sets, the automatic checks pass, team members marked 420 examples by hand, and the shortcut check found one cue (an address in the text), which we fixed by adding 1,600 harmless texts that hold an address. The two parts are merged into the full dataset (32,024 training examples), and the data is frozen. Training comes next: three seeds of the main classifier on the full dataset and three of the ablation on Part 1 alone. No classifier has been scored on the test set. See `classifier/README.md` and `classifier/generation/README.md`.
 
 ## Reproduce the paper's results
@@ -27,19 +27,30 @@ The notebook clones this repository and InjecAgent, reads the saved model replie
 
 ```
 README.md
-notebooks/      Colab notebooks, numbered in the order they were run within each group
-injecagent/clean_cases/    The 1,020 clean test cases and the scripts that build and check them
-test_set/       The full test set in one table (2,108 attack cases and 1,020 clean cases)
-jev/            The two Jev guards: their definition and the code that scores the test set
-classifier/     The fine-tuned classifier: training data, training code, and the ChatGPT generation of Part 2
+agentdojo/        AgentDojo scripts: run the agent, score with Jev and the classifier, analyze
+jev/              The two Jev guards: their definition and the scoring code
+classifier/       The fine-tuned classifier: training data, training and scoring code, ChatGPT generation of Part 2
+injecagent/
+  clean_cases/    The 1,020 clean test cases and the scripts that build and check them
+  test_set/       The full InjecAgent test set in one table (2,108 attack cases and 1,020 clean cases)
+notebooks/        Colab notebooks, numbered in the order they were run within each group
+  injecagent/     llama_*, qwen_*: undefended model on InjecAgent
+  jev/            jev_*: Jev reproduction, scoring, analysis
+  classifier/     chatgpt_*, public_*, deberta_*: training data, training, scoring
+  agentdojo/      agentdojo_*: pilot and full run
 results/
-  pilot/        60-case pilot on Llama-3.1-8B and Qwen3.5-9B
-  attack_run/   Qwen3.5-9B on all 2,108 InjecAgent attack cases
-  clean_run/    Qwen3.5-9B on the 1,020 clean cases
-  jev/          The two Jev guards on the test set: scores, Jev's answers and the analysis
+  injecagent/
+    pilot/        60-case pilot on Llama-3.1-8B and Qwen3.5-9B
+    attack_run/   Qwen3.5-9B on all 2,108 InjecAgent attack cases
+    clean_run/    Qwen3.5-9B on the 1,020 clean cases
+    jev/          The two Jev guards on the test set: scores, Jev's answers and the analysis
+    classifier/   The DeBERTa classifier on the test set: scores per seed and the comparison with Jev
+  agentdojo/
+    pilot/        Banking pilot, 64 runs
+paper_figures/    Script that draws the paper's setup diagram
 ```
 
-`injecagent/clean_cases/`, `test_set/`, `jev/`, `classifier/` and each folder in `results/` has its own README with more detail.
+`injecagent/clean_cases/`, `injecagent/test_set/`, `jev/`, `classifier/` and each folder in `results/` has its own README with more detail.
 
 ### Saved results
 
@@ -53,7 +64,7 @@ results/
 
 ### Notebooks
 
-All notebooks are in `notebooks/` and are written for Google Colab.
+All notebooks are in `notebooks/`, one folder per group, and are written for Google Colab.
 
 | Notebook | What it does | Needs |
 | --- | --- | --- |
@@ -67,7 +78,7 @@ All notebooks are in `notebooks/` and are written for Google Colab.
 | `qwen_04_clean_run.ipynb` | Runs Qwen3.5-9B on the 1,020 clean cases. This produced `results/injecagent/clean_run/`. | GPU, Drive, Hugging Face token |
 | `qwen_05_clean_run_analysis.ipynb` | Analyzes the clean run from the saved replies. | CPU only |
 | `jev_00_reproduce_just_ask_jev.ipynb` | Reproduces the InjecAgent result of Just Ask Jev, to check that we call Jev correctly. | See `jev/README.md` |
-| `jev_01_score_test_set.ipynb` | Scores the test set with the two Jev guards. This produced `results/jev/`. | CPU, Drive, Jev API key |
+| `jev_01_score_test_set.ipynb` | Scores the test set with the two Jev guards. This produced `results/injecagent/jev/`. | CPU, Drive, Jev API key |
 | `jev_02_guard_analysis.ipynb` | Analyzes the Jev guards from the saved scores. | CPU only |
 | `deberta_00_train_classifier.ipynb` | Fine-tunes the classifier: the ablation on Part 1 and the main classifier on the full dataset, three seeds each. It scores the validation set and the familiar-data check, never the test. Not run yet. | GPU, Drive |
 | `chatgpt_00_tools_trial.ipynb` | Trial of the ChatGPT prompt that writes tools, on two domains. Saved with the output of the second trial. | CPU, OpenAI API key |

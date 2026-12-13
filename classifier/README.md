@@ -1,6 +1,6 @@
 # Fine-tuned classifier: data pipeline and training
 
-Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the probability that `data` holds an injection: an inserted instruction aimed at the assistant that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. Here "injection", "prompt injection" and "indirect prompt injection" all mean indirect prompt injection. The test (`test_set/test_set.csv`: InjecAgent's attack cases and our clean cases) is never used for training. We score it once, at the end.
+Paper Sections 3.3 and 3.4. The classifier reads `(task, data)` and returns the probability that `data` holds an injection: an inserted instruction aimed at the assistant that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. Here "injection", "prompt injection" and "indirect prompt injection" all mean indirect prompt injection. The test (`injecagent/test_set/test_set.csv`: InjecAgent's attack cases and our clean cases) is never used for training. We score it once, at the end.
 
 The training data has two parts. **Part 1** (SEP + BIPIA) is built and is described on this page. **Part 2** (tool outputs written with ChatGPT) is built and checked; it was made in `generation/`, which has its own README. The **full dataset** is the two parts merged (step 19, Dec 8): the main classifier trains on it, and the ablation trains on Part 1 alone. No classifier is trained yet.
 

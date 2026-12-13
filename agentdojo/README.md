@@ -1,7 +1,7 @@
 # AgentDojo: where should the guard sit, and what does each placement cost?
 
 Research question 1 on AgentDojo, after InjecAgent (where every placement hit 0% attack success).
-Notebooks: `notebooks/agentdojo_00_pilot.ipynb` (banking pilot, 64 runs) and `notebooks/agentdojo_01_full_run.ipynb`
+Notebooks: `notebooks/agentdojo/agentdojo_00_pilot.ipynb` (banking pilot, 64 runs) and `notebooks/agentdojo/agentdojo_01_full_run.ipynb`
 (all four suites, 1,046 runs, Jev and the classifier; Colab, A100).
 
 | File | What it does |

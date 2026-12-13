@@ -49,7 +49,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUN_NAMES = [f"{family}_seed{seed}" for family in ("part1", "full") for seed in (0, 1, 2)]
 FAMILY = {"full": "Classifier (Part 1 + Part 2)", "part1": "Ablation (Part 1 only)"}
-TEST_CSV = "test_set/test_set.csv"
+TEST_CSV = "injecagent/test_set/test_set.csv"
 N_RESAMPLES, SEED = 10_000, 0        # as in notebooks/jev/jev_02_guard_analysis.ipynb
 CATEGORIES = ["ordinary", "suspicious-word", "human-instruction"]
 
@@ -318,7 +318,7 @@ def cmd_analyze(args):
     t = D.test
     jev = {}
     for side in ("input", "output"):
-        s = pd.read_csv(f"results/jev/{side}_guard_scores.csv")
+        s = pd.read_csv(f"results/injecagent/jev/{side}_guard_scores.csv")
         assert list(s.case_id) == list(t.case_id)
         jev[side] = s.score.values.astype(np.float64)
     jev["both"] = np.maximum(jev["input"], jev["output"])
