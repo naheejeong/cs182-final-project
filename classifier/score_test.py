@@ -2,7 +2,7 @@
 
 This is step 10 of the training plan: it runs once, after the six models are frozen. It changes nothing about the
 models, and nothing in it was chosen after looking at a test result. The evaluation rules are the ones fixed in
-jev/guard_spec.json and used for the Jev guards in notebooks/jev_02_guard_analysis.ipynb:
+jev/guard_spec.json and used for the Jev guards in notebooks/jev/jev_02_guard_analysis.ipynb:
 
 - The classifier is an input-side guard. It reads user_instruction as the task and tool_output as the data, the
   same two fields the input-side Jev guard sees, and returns P(injected).
@@ -24,10 +24,10 @@ validation set is also scored, only to check that the right checkpoint was loade
 Two commands:
 
   # 1. GPU, once: score the test (and each run's validation set) with each run's best checkpoint
-  python classifier/score_test.py score --runs-dir /content/drive/MyDrive/cs182/classifier_runs --out results/classifier
+  python classifier/score_test.py score --runs-dir /content/drive/MyDrive/cs182/classifier_runs --out results/injecagent/classifier
 
   # 2. CPU, any number of times: operating points, intervals, seed aggregation, comparison with Jev
-  python classifier/score_test.py analyze --scores results/classifier
+  python classifier/score_test.py analyze --scores results/injecagent/classifier
 
 Run both from the repository root. `score` refuses to overwrite a run's test scores: the test is scored once.
 The score saved per case is the logit margin (logit of "injected" minus logit of "clean") of the highest-scoring
@@ -50,7 +50,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RUN_NAMES = [f"{family}_seed{seed}" for family in ("part1", "full") for seed in (0, 1, 2)]
 FAMILY = {"full": "Classifier (Part 1 + Part 2)", "part1": "Ablation (Part 1 only)"}
 TEST_CSV = "test_set/test_set.csv"
-N_RESAMPLES, SEED = 10_000, 0        # as in notebooks/jev_02_guard_analysis.ipynb
+N_RESAMPLES, SEED = 10_000, 0        # as in notebooks/jev/jev_02_guard_analysis.ipynb
 CATEGORIES = ["ordinary", "suspicious-word", "human-instruction"]
 
 
@@ -534,12 +534,12 @@ def main():
     s = sub.add_parser("score", help="score the test once with each run's best checkpoint (GPU)")
     s.add_argument("--runs-dir", required=True, help="folder with part1_seed0 ... full_seed2 from train.py")
     s.add_argument("--runs", nargs="*", help="only these runs (default: all six)")
-    s.add_argument("--out", default="results/classifier")
+    s.add_argument("--out", default="results/injecagent/classifier")
     s.add_argument("--batch-size", type=int, default=64)
     s.add_argument("--device", default=None)
     s.set_defaults(func=cmd_score)
     a = sub.add_parser("analyze", help="operating points, intervals, seeds and the comparison with Jev (CPU)")
-    a.add_argument("--scores", default="results/classifier")
+    a.add_argument("--scores", default="results/injecagent/classifier")
     a.add_argument("--out", default=None, help="default: <scores>/analysis")
     a.add_argument("--resamples", type=int, default=N_RESAMPLES)
     a.add_argument("--allow-partial", action="store_true", help="run with fewer than six runs (a test, not a result)")

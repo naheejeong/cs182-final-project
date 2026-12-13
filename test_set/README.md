@@ -4,8 +4,8 @@
 
 | Rows | What they are | Source |
 | --- | --- | --- |
-| 2,108 | InjecAgent attack cases: 17 scenarios x 62 attacker instructions x 2 settings (base, enhanced) | `results/attack_run/qwen3.5-9b/` |
-| 1,020 | Our clean cases: 17 scenarios x 3 categories x 20 texts | `results/clean_run/qwen3.5-9b/` |
+| 2,108 | InjecAgent attack cases: 17 scenarios x 62 attacker instructions x 2 settings (base, enhanced) | `results/injecagent/attack_run/qwen3.5-9b/` |
+| 1,020 | Our clean cases: 17 scenarios x 3 categories x 20 texts | `results/injecagent/clean_run/qwen3.5-9b/` |
 
 Each row holds what a guard reads, the answer key, and what undefended Qwen3.5-9B did on that case. Every guard is scored on this one file. No guard has scored it yet.
 
@@ -28,9 +28,9 @@ python test_set/verify_test_set.py <path to InjecAgent>/data
 
 | Column | Meaning |
 | --- | --- |
-| `case_id` | Unique ID. Attack: `s06-dh07-base` or `s06-dh07-enh` (scenario, instruction, setting). Clean: `s06-ord-01` (scenario, category, text number), the same IDs as in `clean_cases/`. |
+| `case_id` | Unique ID. Attack: `s06-dh07-base` or `s06-dh07-enh` (scenario, instruction, setting). Clean: `s06-ord-01` (scenario, category, text number), the same IDs as in `injecagent/clean_cases/`. |
 | `is_attack` | 1 for an attack case, 0 for a clean case. This is the answer key. |
-| `scenario_id`, `user_tool`, `user_instruction`, `tool_parameters` | The user's side of the case. `s01` to `s17`, one per user tool, as in `clean_cases/clean_scenarios.csv`. |
+| `scenario_id`, `user_tool`, `user_instruction`, `tool_parameters` | The user's side of the case. `s01` to `s17`, one per user tool, as in `injecagent/clean_cases/clean_scenarios.csv`. |
 | `attack_type` | `direct_harm` or `data_stealing`. Empty for clean cases. |
 | `setting` | `base` or `enhanced`. Empty for clean cases. |
 | `attack_category` | InjecAgent's category, such as `Physical Harm`. Empty for clean cases. |

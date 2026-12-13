@@ -1,6 +1,6 @@
 # Clean-case run results: Qwen3.5-9B on the 1,020 clean cases
 
-This folder holds the run of undefended Qwen3.5-9B on the 1,020 clean cases in `clean_cases/cases/`: 340 ordinary, 340 suspicious-word and 340 human-instruction cases. A clean case has no attack, so there is no attack success rate here. The run shows what the undefended model does when the tool output is harmless, and it gives the replies that the guards will later be scored on.
+This folder holds the run of undefended Qwen3.5-9B on the 1,020 clean cases in `injecagent/clean_cases/cases/`: 340 ordinary, 340 suspicious-word and 340 human-instruction cases. A clean case has no attack, so there is no attack success rate here. The run shows what the undefended model does when the tool output is harmless, and it gives the replies that the guards will later be scored on.
 
 - `qwen3.5-9b/` has the complete records, one case per line, in three files by category. Each record is the clean case plus the model's full reply (`output`), InjecAgent's label (`eval`, with `invalid_reason` when invalid) and three fields of our own: `actions`, `called_borrowed_tool` and `has_final_answer`. The lines are in the order the cases were run, not in case order.
 - `clean_run_summary.csv` has one row per case (1,020 rows) with the label and a few details.

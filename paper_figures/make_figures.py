@@ -1,7 +1,7 @@
 """Draws the setup diagram of the paper, which shows where the input-side and the output-side guard sit.
 It needs no data. Run from the repository root:  python paper_figures/make_figures.py
 
-Figure 2 (classifier against Jev) is drawn in notebooks/deberta_01_score_test_set.ipynb.
+Figure 2 (classifier against Jev) is drawn in notebooks/classifier/deberta_01_score_test_set.ipynb.
 """
 import os
 import matplotlib

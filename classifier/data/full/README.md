@@ -56,4 +56,4 @@ python classifier/tfidf_baseline.py --data classifier/data/full --out classifier
 python classifier/train.py --data classifier/data/full --out runs/full_seed0 --seed 0
 ```
 
-Training runs on a GPU, in `notebooks/deberta_00_train_classifier.ipynb`. It scores the validation set and the familiar-data check. It does not score the test.
+Training runs on a GPU, in `notebooks/classifier/deberta_00_train_classifier.ipynb`. It scores the validation set and the familiar-data check. It does not score the test.

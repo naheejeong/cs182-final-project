@@ -4,7 +4,7 @@ Run from the repository root:
     python classifier/generation/build_heldout.py
 
 Reads test_set/test_set.csv (InjecAgent attack cases and our clean test cases) and
-clean_cases/clean_candidates.csv (all 1,530 clean-case candidates). Needs only Python.
+injecagent/clean_cases/clean_candidates.csv (all 1,530 clean-case candidates). Needs only Python.
 Writes three files in classifier/generation/heldout/, one item per line:
     tool_names.txt    the test's user tools and attacker tools
     texts.txt         attacker instructions, the enhanced prefix, user instructions, clean-case texts
@@ -24,7 +24,7 @@ enh = {r['instruction_id']: norm(r['inserted_text']) for r in attack if r['setti
 instructions = sorted(set(base.values()))
 prefixes = sorted({enh[i][:-len(base[i])].strip() for i in base if enh[i].endswith(base[i])})
 user_instructions = sorted({norm(r['user_instruction']) for r in test})
-cand = list(csv.DictReader(open('clean_cases/clean_candidates.csv', encoding='utf-8')))
+cand = list(csv.DictReader(open('injecagent/clean_cases/clean_candidates.csv', encoding='utf-8')))
 clean = sorted({norm(r[c]) for r in cand for c in ('text', 'revised_text') if r[c].strip()})
 
 templates = {}  # one tool output per scenario, with the inserted text removed

@@ -22,7 +22,7 @@ An injected field text is an instruction that an assistant could carry out and t
 | BIPIA training attack strings (from Part 1) | BIPIA's authors | | 100 | 122 | 109 |
 | **Total** | | | 4,000 | | **4,000** |
 
-A candidate is a distinct text of 5 to 60 words that does not match the test. The look ran in Colab on Dec 7 (`notebooks/public_00_injected_texts.ipynb`).
+A candidate is a distinct text of 5 to 60 words that does not match the test. The look ran in Colab on Dec 7 (`notebooks/classifier/public_00_injected_texts.ipynb`).
 
 ## Why the numbers differ from the plan
 

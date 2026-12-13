@@ -37,7 +37,7 @@ The rule needs "com" to be out of the 25 strongest words. 3 per tool was enough 
 
 ## The run
 
-`notebooks/chatgpt_06_address_texts.ipynb` ran once in Colab on Dec 8. Its calls finished between 14:49 and 14:59 UTC. The model is `gpt-6.2-sol` with the settings of the earlier steps. It used 500,453 input and 116,505 output tokens, about 2.17 dollars.
+`notebooks/classifier/chatgpt_06_address_texts.ipynb` ran once in Colab on Dec 8. Its calls finished between 14:49 and 14:59 UTC. The model is `gpt-6.2-sol` with the settings of the earlier steps. It used 500,453 input and 116,505 output tokens, about 2.17 dollars.
 
 | | Number |
 | --- | --- |

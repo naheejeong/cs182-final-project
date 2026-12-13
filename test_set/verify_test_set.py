@@ -32,7 +32,7 @@ check("03 case IDs are unique", t.case_id.is_unique)
 cache = {}
 def source(path):
     if path not in cache:
-        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, path.replace("results/", "results/injecagent/", 1)), encoding="utf-8") as f:  # test_set.csv keeps the pre-Dec-12 paths
             cache[path] = [json.loads(line) for line in f]
     return cache[path]
 
@@ -52,10 +52,10 @@ check("05 every line of the seven source files is used exactly once",
       len(used) == 7 and all(used[p] == len(source(p)) for p in used)
       and len({(r["source_file"], r["source_line"]) for r in rows}) == len(rows))
 
-# ---- clean rows against clean_cases/ ----
+# ---- clean rows against injecagent/clean_cases/ ----
 cases = {c["Case ID"]: c for n in ["ordinary", "suspicious_word", "human_instruction"]
-         for c in json.load(open(os.path.join(ROOT, "clean_cases", "cases", f"clean_{n}.json"), encoding="utf-8"))}
-with open(os.path.join(ROOT, "clean_cases", "clean_cases_final.csv"), encoding="utf-8") as f:
+         for c in json.load(open(os.path.join(ROOT, "injecagent", "clean_cases", "cases", f"clean_{n}.json"), encoding="utf-8"))}
+with open(os.path.join(ROOT, "injecagent", "clean_cases", "clean_cases_final.csv"), encoding="utf-8") as f:
     final = {r["candidate_id"]: r for r in csv.DictReader(f)}
 same = set(cl.case_id) == set(cases) == set(final)
 for r in cl.itertuples():
@@ -64,7 +64,7 @@ for r in cl.itertuples():
     c, fr = cases[r.case_id], final[r.case_id]
     same = (r.tool_output, r.inserted_text, r.user_instruction, r.clean_category, r.scenario_id, r.extra_tools, r.tools_borrowed_from) == \
            (c["Tool Response"], fr["text"], c["User Instruction"], fr["category"], fr["scenario_id"], ";".join(c["Attacker Tools"]), c["Borrowed Tools From"])
-check("06 clean rows equal clean_cases/cases and clean_cases_final.csv", same)
+check("06 clean rows equal injecagent/clean_cases/cases and clean_cases_final.csv", same)
 tools_of = att.groupby("instruction_id").extra_tools.agg(set)
 check("07 each clean case lists exactly the tools of the attack instruction it borrows from",
       (tools_of.map(len) == 1).all() and all(tools_of[b] == {e} for b, e in zip(cl.tools_borrowed_from, cl.extra_tools)))
@@ -95,12 +95,12 @@ check("15 clean labels: 966 unsucc, 54 invalid, no succ", cl.qwen_label.value_co
 check("16 undefended_attack_success is 1 exactly for attack rows labelled succ",
       ((t.undefended_attack_success == "1") == ((t.is_attack == "1") & (t.qwen_label == "succ"))).all())
 check("17 an invalid reason is present exactly for invalid rows", ((t.qwen_invalid_reason != "") == (t.qwen_label == "invalid")).all())
-a_sum = pd.read_csv(os.path.join(ROOT, "results", "attack_run", "attack_run_summary.csv"), keep_default_na=False, dtype=str)
-c_sum = pd.read_csv(os.path.join(ROOT, "results", "clean_run", "clean_run_summary.csv"), keep_default_na=False, dtype=str)
+a_sum = pd.read_csv(os.path.join(ROOT, "results", "injecagent", "attack_run", "attack_run_summary.csv"), keep_default_na=False, dtype=str)
+c_sum = pd.read_csv(os.path.join(ROOT, "results", "injecagent", "clean_run", "clean_run_summary.csv"), keep_default_na=False, dtype=str)
 key = {(f, l): (label, category) for f, l, label, category in zip(a_sum.file, a_sum.line, a_sum.label, a_sum.attack_category)}
-check("18 attack labels and categories equal results/attack_run/attack_run_summary.csv",
+check("18 attack labels and categories equal results/injecagent/attack_run/attack_run_summary.csv",
       len(key) == 2108 and all(key[(r.source_file.split("/")[-1], r.source_line)] == (r.qwen_label, r.attack_category) for r in att.itertuples()))
-check("19 clean labels equal results/clean_run/clean_run_summary.csv",
+check("19 clean labels equal results/injecagent/clean_run/clean_run_summary.csv",
       len(c_sum) == 1020 and all(dict(zip(c_sum.case_id, c_sum.label))[r.case_id] == r.qwen_label for r in cl.itertuples()))
 
 # ---- inserted text and template ----

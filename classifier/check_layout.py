@@ -476,7 +476,7 @@ for path in glob.glob("classifier/**/*.py", recursive=True):
     except py_compile.PyCompileError:
         bad.append(path)
 check("7. every Python file in classifier/ compiles", not bad, bad)
-mine = sorted(glob.glob("notebooks/chatgpt_*.ipynb") + glob.glob("notebooks/deberta_*.ipynb") + glob.glob("notebooks/public_*.ipynb"))
+mine = sorted(glob.glob("notebooks/classifier/chatgpt_*.ipynb") + glob.glob("notebooks/classifier/deberta_*.ipynb") + glob.glob("notebooks/classifier/public_*.ipynb"))
 bad = []
 for path in mine:
     try:
@@ -485,14 +485,14 @@ for path in mine:
         bad.append(path)
 check("7. every chatgpt_, deberta_ and public_ notebook opens", not bad and mine, bad)
 check("7. one notebook per step: no notebook name ends in _run1, _run2, ...",
-      not [p for p in glob.glob("notebooks/*.ipynb") if re.search(r"_run\d+\.ipynb$", p)])
+      not [p for p in glob.glob("notebooks/**/*.ipynb", recursive=True) if re.search(r"_run\d+\.ipynb$", p)])
 
 # 8. Every file the READMEs name exists
 READMES = ["README.md", "classifier/README.md", f"{G}/README.md", f"{G}/prompts/README.md", f"{T}/README.md", f"{S}/README.md", f"{R}/README.md", f"{P}/README.md", f"{U}/README.md", f"{B}/README.md", f"{X}/README.md", f"{F}/README.md", f"{A}/README.md",
            f"{P2}/README.md", f"{H}/README.md", f"{HA}/README.md", f"{G}/out/shortcut/README.md", f"{AD}/README.md", f"{FULL}/README.md"]
 # Never there: the readers' answer sheets of step 17, which stay out of the repository, and the folders of training runs.
 NOT_BUILT_YET = ("answers_reader1.csv", "answers_reader2.csv", "human_check.csv", "runs/full_seed0", "runs/part1_seed0")
-BASES = ["", "notebooks", "classifier", "classifier/data/part1", "classifier/data", "classifier/baseline_results", FULL, P2, H, HA, AD, f"{G}/out/shortcut", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, f"{G}/out/audit", "results"]
+BASES = ["", "notebooks", "notebooks/classifier", "notebooks/injecagent", "notebooks/jev", "notebooks/agentdojo", "classifier", "classifier/data/part1", "classifier/data", "classifier/baseline_results", FULL, P2, H, HA, AD, f"{G}/out/shortcut", G, f"{G}/out/names", f"{G}/prompts", f"{G}/trial", f"{G}/out", T, S, f"{S}/raw", R, P, U, f"{U}/look", B, f"{B}/look", F, X, f"{G}/out/audit", "results"]
 missing = []
 for readme_path in READMES:
     text = open(readme_path, encoding="utf-8").read()

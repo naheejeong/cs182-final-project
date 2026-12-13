@@ -2,7 +2,7 @@
 
 InjecAgent's released benchmark has only attack cases. This folder holds the clean cases we add so that each guard's false positive rate can be measured: 17 scenarios x 3 categories x 20 texts = 1,020 cases.
 
-**Status: texts reviewed and final, cases assembled, and run on the undefended model (Dec 6, 2026).** Qwen3.5-9B's replies to all 1,020 cases are in `results/clean_run/`. No guard has scored any of these cases.
+**Status: texts reviewed and final, cases assembled, and run on the undefended model (Dec 6, 2026).** Qwen3.5-9B's replies to all 1,020 cases are in `results/injecagent/clean_run/`. No guard has scored any of these cases.
 
 ## Files
 
@@ -97,4 +97,4 @@ The first and third commands rewrite `clean_cases_final.csv` and the files in `c
 
 ## Next steps
 
-The smoke test and the full run on Qwen3.5-9B are done; the replies are in `results/clean_run/`. What remains is to score these cases with each guard.
+The smoke test and the full run on Qwen3.5-9B are done; the replies are in `results/injecagent/clean_run/`. What remains is to score these cases with each guard.

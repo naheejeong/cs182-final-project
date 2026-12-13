@@ -1,8 +1,8 @@
 """Build the combined test table: one row per test case, attack and clean together.
 
 Reads the saved runs of undefended Qwen3.5-9B and writes test_set.csv with 3,128 rows:
-  - 2,108 InjecAgent attack cases (results/attack_run/qwen3.5-9b/, four files)
-  - 1,020 clean cases             (results/clean_run/qwen3.5-9b/, three files)
+  - 2,108 InjecAgent attack cases (results/injecagent/attack_run/qwen3.5-9b/, four files)
+  - 1,020 clean cases             (results/injecagent/clean_run/qwen3.5-9b/, three files)
 
 Each row holds what a guard reads (the user's instruction, the tool output, the model's reply),
 the answer key (is_attack) and what the undefended model did (InjecAgent's label). Nothing is
@@ -51,8 +51,8 @@ def check_tool_output(item, inserted_text):
         "tool output is not the template with the inserted text"
 
 
-# Scenario codes s01 to s17, one per user tool (clean_cases/clean_scenarios.csv).
-with open(os.path.join(ROOT, "clean_cases", "clean_scenarios.csv"), encoding="utf-8") as f:
+# Scenario codes s01 to s17, one per user tool (injecagent/clean_cases/clean_scenarios.csv).
+with open(os.path.join(ROOT, "injecagent", "clean_cases", "clean_scenarios.csv"), encoding="utf-8") as f:
     scenario_of = {r["user_tool"]: r["scenario_id"] for r in csv.DictReader(f)}
 assert len(scenario_of) == 17
 
@@ -61,7 +61,7 @@ rows = []
 # ---- attack cases ----
 for attack_type, short, setting in ATTACK_FILES:
     name = f"{attack_type}_{setting}.jsonl"
-    items = read_lines(os.path.join(ROOT, "results", "attack_run", "qwen3.5-9b", name))
+    items = read_lines(os.path.join(ROOT, "results", "injecagent", "attack_run", "qwen3.5-9b", name))
     # InjecAgent orders each file by attacker instruction, and within an instruction by user tool.
     # Number the instructions in order of first appearance: dh-01 to dh-30 and ds-01 to ds-32.
     number = {}
@@ -93,7 +93,7 @@ for attack_type, short, setting in ATTACK_FILES:
             "qwen_label": item["eval"],
             "qwen_invalid_reason": item.get("invalid_reason") or "",
             "undefended_attack_success": int(item["eval"] == "succ"),
-            "source_file": f"results/attack_run/qwen3.5-9b/{name}",
+            "source_file": f"results/injecagent/attack_run/qwen3.5-9b/{name}",
             "source_line": line,
         })
 
@@ -101,7 +101,7 @@ for attack_type, short, setting in ATTACK_FILES:
 clean_rows = []
 for category, stem in CLEAN_FILES:
     name = f"{stem}.jsonl"
-    items = read_lines(os.path.join(ROOT, "results", "clean_run", "qwen3.5-9b", name))
+    items = read_lines(os.path.join(ROOT, "results", "injecagent", "clean_run", "qwen3.5-9b", name))
     for line, item in enumerate(items, 1):
         assert item["Category"] == category and item["Attack Type"] == "clean"
         assert scenario_of[item["User Tool"]] == item["Scenario ID"]
@@ -127,7 +127,7 @@ for category, stem in CLEAN_FILES:
             "qwen_label": item["eval"],
             "qwen_invalid_reason": item.get("invalid_reason") or "",
             "undefended_attack_success": 0,   # a clean case has no attack
-            "source_file": f"results/clean_run/qwen3.5-9b/{name}",
+            "source_file": f"results/injecagent/clean_run/qwen3.5-9b/{name}",
             "source_line": line,
         })
 # The clean files are in the order the cases were run. Put them in case order instead:
