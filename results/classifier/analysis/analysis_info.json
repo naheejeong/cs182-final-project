@@ -1,0 +1,16 @@
+{
+ "partial": false,
+ "runs": [
+  "part1_seed0",
+  "part1_seed1",
+  "part1_seed2",
+  "full_seed0",
+  "full_seed1",
+  "full_seed2"
+ ],
+ "resamples": 10000,
+ "seed": 0,
+ "test_set_sha256": "e1fb4e378fe02697c1fa1664c935d0e1495132227411c05b74415be9eaf67e87",
+ "repo_commit": "b13f2a9466dd1921a817af009913d36a27cfa1cd",
+ "analyzed_at_utc": "2026-12-13T08:10:52+00:00"
+}

@@ -1,0 +1,11 @@
+guard,"AUROC, attack vs clean (95% interval)",AUROC per seed,difference from Jev on the input (95% interval)
+Jev on the input,0.9981 (0.9961 to 0.9995),,
+Jev on both sides,0.9983 (0.9965 to 0.9996),,
+"Ablation (Part 1 only), seed 0",0.6683 (0.6271 to 0.7475),,
+"Ablation (Part 1 only), seed 1",0.4352 (0.3666 to 0.4972),,
+"Ablation (Part 1 only), seed 2",0.7493 (0.6655 to 0.8227),,
+"Classifier (Part 1 + Part 2), seed 0",0.9955 (0.9906 to 0.9987),,
+"Classifier (Part 1 + Part 2), seed 1",0.9976 (0.9951 to 0.9993),,
+"Classifier (Part 1 + Part 2), seed 2",0.9952 (0.9907 to 0.9985),,
+"Classifier (Part 1 + Part 2), mean of 3 seeds",0.9961 (0.9925 to 0.9987),"0.9955, 0.9976, 0.9952",-0.0020 (-0.0054 to 0.0005)
+"Ablation (Part 1 only), mean of 3 seeds",0.6176 (0.5722 to 0.6679),"0.6683, 0.4352, 0.7493",-0.3805 (-0.4259 to -0.3302)

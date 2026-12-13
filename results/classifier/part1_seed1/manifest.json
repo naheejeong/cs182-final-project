@@ -1,0 +1,24 @@
+{
+ "run": "part1_seed1",
+ "checkpoint": "/content/drive/MyDrive/cs182/classifier_runs/part1_seed1/best",
+ "best_step": 601,
+ "checkpoint_sha256": {
+  "model.safetensors": "9fa8f8987dd8607c63aabd7c3a75fb962c0211fc359d8130bb90c2ae555b940b"
+ },
+ "train_data": "classifier/data/part1",
+ "seed": 1,
+ "validation_file": "classifier/data/part1/val.jsonl.gz",
+ "validation_sha256": "f340b32cca1d5511225221760f732ded7ce630892ca6564501e1e998a92a4a3b",
+ "test_set_sha256": "e1fb4e378fe02697c1fa1664c935d0e1495132227411c05b74415be9eaf67e87",
+ "repo_commit": "a610366008b3c500e0286489fd1fc3b8533dea96",
+ "device": "cuda",
+ "precision": "float32",
+ "window": {
+  "max_len": 512,
+  "task_max_tokens": 128,
+  "stride_frac": 0.5
+ },
+ "torch": "2.14.1+cu130",
+ "transformers": "5.24.1",
+ "scored_at_utc": "2026-12-12T02:32:29+00:00"
+}
