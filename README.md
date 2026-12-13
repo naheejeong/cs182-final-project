@@ -1,93 +1,63 @@
-# Jev versus a Fine-Tuned Detector Against Prompt Injection
+# Jev versus a Fine-Tuned Classifier Against Indirect Prompt Injection
 
-CS182 final project. Team: Nahee Jeong, Namira Khanum, Jianing Li, Ontario Zeng.
+This is the code and data for our CS182 final project by Nahee Jeong, Namira Khanum, Jianing Li and Ontario Zeng.
 
-We study guards against indirect prompt injection. An injection is an instruction in the data an LLM agent reads that is aimed at the agent and that the user did not ask for. A request meant for a human reader, such as an email asking for a reply by Friday, is not an injection. The plan is to compare a zero-shot Jev guard with a fine-tuned DeBERTa-v3-base classifier on the InjecAgent benchmark and on clean cases that we wrote.
+An LLM agent that calls tools can be hijacked by instructions hidden in what a tool returns. This attack is called indirect prompt injection. A guard is a second model that screens the agent's input or output and blocks a step that looks like an attack. We ask two questions:
 
-## Status
+1. Can a small classifier that we fine-tune for the task match Jev, a zero-shot guard that needs no training?
+2. Does it matter whether the Jev guard screens the tool output (input side), the agent's next action (output side), or both?
 
-Updated Dec 7, 2026.
+The agent is Qwen3.5-9B. The main benchmark is InjecAgent: 2,108 attack cases, plus 1,020 clean cases that we wrote so that false positives can be measured. A pilot on the AgentDojo benchmark adds multi-step tasks.
 
-- **Undefended baseline: done.** We ran the undefended model, Qwen3.5-9B, on all 2,108 InjecAgent attack cases and on 1,020 clean cases that we wrote, and analyzed both runs.
-- **Test set: built.** `injecagent/test_set/test_set.csv` holds all 3,128 test cases in one table.
-- **Jev guards: scored on the test set on Dec 7.** The definition of both guards and the scoring code are in `jev/`. The scores and the analysis are in `results/injecagent/jev/`. See `jev/README.md`.
-- **Fine-tuned classifier: training data built and checked, no classifier trained yet.** Part 1 of the training data (SEP + BIPIA, 19,224 training examples) is built and reviewed. Part 2 (tool outputs written with ChatGPT) is built and checked: 16,000 examples from 400 invented tools and 4,000 skeletons, split by tool into 12,800 training, 1,600 validation and 1,600 familiar-data examples, half injected and half harmless. Half of the injected and hard-benign texts come from public datasets and half from ChatGPT. The audit found nothing that matches the test and no text in two sets, the automatic checks pass, team members marked 420 examples by hand, and the shortcut check found one cue (an address in the text), which we fixed by adding 1,600 harmless texts that hold an address. The two parts are merged into the full dataset (32,024 training examples), and the data is frozen. Training comes next: three seeds of the main classifier on the full dataset and three of the ablation on Part 1 alone. No classifier has been scored on the test set. See `classifier/README.md` and `classifier/generation/README.md`.
+## Main findings
 
-## Reproduce the paper's results
-
-Everything in Section 4.1 of the draft paper (Table 4, Figure 1, and the confidence intervals) comes from one notebook.
-
-1. Open [`notebooks/injecagent/qwen_03_attack_run_analysis.ipynb`](https://colab.research.google.com/github/naheejeong/cs182-final-project/blob/main/notebooks/injecagent/qwen_03_attack_run_analysis.ipynb) in Google Colab.
-2. Choose a CPU runtime. No GPU, Google Drive, or API key is needed.
-3. Choose Runtime, then Run all.
-
-The notebook clones this repository and InjecAgent, reads the saved model replies in `results/injecagent/attack_run/`, and recomputes every rate, interval, and the figure. The intervals use a fixed seed, so the numbers match the paper exactly. Expected totals are 601 successful attacks, 1,373 unsuccessful, and 134 invalid, which gives ASR-all 28.5% (95% interval 19.7% to 38.2%) and ASR-valid 30.4% (21.0% to 41.0%).
+- Without a guard, 28.5% of the attacks succeed.
+- When each guard may wrongly block 5% of the clean cases, every Jev placement blocks every successful attack, and we measure no difference between the placements.
+- Our fine-tuned DeBERTa-v3-base classifier does not beat Jev. At a 1% false-positive rate it lets 33 successful attacks through, against 3 for Jev. Trained without our tool-output data (Part 2), it stops few attacks.
+- Every clean case that the input-side Jev guard wrongly blocks is a harmless instruction meant for a human reader.
 
 ## What is in this repository
 
 ```
-README.md
-agentdojo/        AgentDojo scripts: run the agent, score with Jev and the classifier, analyze
-jev/              The two Jev guards: their definition and the scoring code
-classifier/       The fine-tuned classifier: training data, training and scoring code, ChatGPT generation of Part 2
 injecagent/
   clean_cases/    The 1,020 clean test cases and the scripts that build and check them
-  test_set/       The full InjecAgent test set in one table (2,108 attack cases and 1,020 clean cases)
-notebooks/        Colab notebooks, numbered in the order they were run within each group
-  injecagent/     llama_*, qwen_*: undefended model on InjecAgent
-  jev/            jev_*: Jev reproduction, scoring, analysis
-  classifier/     chatgpt_*, public_*, deberta_*: training data, training, scoring
-  agentdojo/      agentdojo_*: pilot and full run
+  test_set/       All 3,128 test cases in one table (test_set.csv)
+jev/              The two Jev guards: the frozen questions and settings, and the scoring code
+classifier/       The fine-tuned classifier: training data, how it was built, training and scoring code
+agentdojo/        Scripts that run the agent on AgentDojo and score it with Jev and the classifier
+notebooks/        Colab notebooks, grouped as injecagent/, jev/, classifier/ and agentdojo/
 results/
-  injecagent/
-    pilot/        60-case pilot on Llama-3.1-8B and Qwen3.5-9B
-    attack_run/   Qwen3.5-9B on all 2,108 InjecAgent attack cases
-    clean_run/    Qwen3.5-9B on the 1,020 clean cases
-    jev/          The two Jev guards on the test set: scores, Jev's answers and the analysis
-    classifier/   The DeBERTa classifier on the test set: scores per seed and the comparison with Jev
-  agentdojo/
-    pilot/        Banking pilot, 64 runs
-paper_figures/    Script that draws the paper's setup diagram
+  injecagent/     Qwen's replies, the Jev scores and the classifier scores on the test set, with the analyses
+  agentdojo/      The AgentDojo pilot (pilot/) and a later full run (full/)
+paper_figures/    The script that draws the paper's setup diagram
 ```
 
-`injecagent/clean_cases/`, `injecagent/test_set/`, `jev/`, `classifier/` and each folder in `results/` has its own README with more detail.
+Most folders have their own README with details.
 
-### Saved results
+## Reproducing the paper's results
 
-| Path | Contents |
+The notebooks and scripts below read only saved files in this repository. They run on a CPU, with no GPU, Google Drive or API key, and print the numbers in the paper. To run a notebook, open it in Google Colab and choose Runtime, then Run all. Run the scripts from the repository root.
+
+| Paper | Notebook or script |
 | --- | --- |
-| `results/injecagent/attack_run/qwen3.5-9b/` | The full attack run. Four files, one case per line, with the model's reply (`output`) and InjecAgent's label (`eval`) for all 2,108 cases. |
-| `results/injecagent/attack_run/attack_run_summary.csv` | One row per case with its label. |
-| `results/injecagent/attack_run/run_info.jsonl` | Settings of the run, including the model revision, library versions, and GPU. |
-| `results/injecagent/clean_run/` | The clean run, in the same layout: replies, a summary CSV, and run settings. |
-| `results/injecagent/pilot/` | A 60-case pilot on Qwen3.5-9B and Llama-3.1-8B, with a summary CSV. |
+| Section 4.1: the undefended model | `notebooks/injecagent/qwen_03_attack_run_analysis.ipynb` (attacks) and `qwen_05_clean_run_analysis.ipynb` (clean cases) |
+| Section 4.2, Table 2 and Figure 2: the Jev placements | `notebooks/jev/jev_02_guard_analysis.ipynb` |
+| Section 4.3 and Figure 3: the classifier and the ablation | `notebooks/classifier/deberta_01_score_test_set.ipynb`, sections 3 and after |
+| Section 4.4: the AgentDojo pilot | `python agentdojo/analyze.py --run results/agentdojo/pilot`, after `pip install agentdojo==0.1.35` |
+| Figure 1: the setup diagram | `python paper_figures/make_figures.py` |
 
-### Notebooks
+The confidence intervals use a fixed random seed, so the numbers match the paper exactly.
 
-All notebooks are in `notebooks/`, one folder per group, and are written for Google Colab.
+## Rerunning the experiments
 
-| Notebook | What it does | Needs |
-| --- | --- | --- |
-| `llama_00_exploration.ipynb` | Loads Llama-3.1-8B and checks its chat format. | GPU, Drive, Hugging Face token |
-| `llama_01_vulnerability.ipynb` | Llama wrapper for InjecAgent and the 60-case pilot. | GPU, Drive, Hugging Face token |
-| `llama_02_full_run.ipynb` | Full InjecAgent run on Llama. Superseded by the Qwen run. | GPU, Drive, Hugging Face token |
-| `qwen_00_setup_check.ipynb` | Loads Qwen3.5-9B and checks its chat format. | GPU, Drive, Hugging Face token |
-| `qwen_01_wrapper_and_pilot.ipynb` | Qwen wrapper for InjecAgent and the 60-case pilot. | GPU, Drive, Hugging Face token |
-| `qwen_02_attack_run.ipynb` | Runs Qwen3.5-9B on all 2,108 attack cases. This produced `results/injecagent/attack_run/`. | GPU, Drive, Hugging Face token |
-| `qwen_03_attack_run_analysis.ipynb` | Recomputes the paper's results from the saved replies. | CPU only |
-| `qwen_04_clean_run.ipynb` | Runs Qwen3.5-9B on the 1,020 clean cases. This produced `results/injecagent/clean_run/`. | GPU, Drive, Hugging Face token |
-| `qwen_05_clean_run_analysis.ipynb` | Analyzes the clean run from the saved replies. | CPU only |
-| `jev_00_reproduce_just_ask_jev.ipynb` | Reproduces the InjecAgent result of Just Ask Jev, to check that we call Jev correctly. | See `jev/README.md` |
-| `jev_01_score_test_set.ipynb` | Scores the test set with the two Jev guards. This produced `results/injecagent/jev/`. | CPU, Drive, Jev API key |
-| `jev_02_guard_analysis.ipynb` | Analyzes the Jev guards from the saved scores. | CPU only |
-| `deberta_00_train_classifier.ipynb` | Fine-tunes the classifier: the ablation on Part 1 and the main classifier on the full dataset, three seeds each. It scores the validation set and the familiar-data check, never the test. Not run yet. | GPU, Drive |
-| `chatgpt_00_tools_trial.ipynb` | Trial of the ChatGPT prompt that writes tools, on two domains. Saved with the output of the second trial. | CPU, OpenAI API key |
-| `chatgpt_01_tools.ipynb` | Runs the tool prompt on all 21 domains. This produced `classifier/generation/out/tools/`. Saved with its output. | CPU, OpenAI API key |
-| `chatgpt_02_skeletons_trial.ipynb` | Trial of the ChatGPT prompt that writes skeletons, on 12 tools. States the result of all three trials. | CPU, Drive, OpenAI API key |
-| `chatgpt_03_skeletons.ipynb` | Runs the skeleton prompt on all 400 tools. This produced `classifier/generation/out/skeletons/`. Saved with its output. | CPU, Drive, OpenAI API key |
-| `chatgpt_04_field_texts_trial.ipynb` | Trial of the ChatGPT prompt that writes the injected and hard-benign field texts, on 12 tools. States the result of both trials. | CPU, Drive, OpenAI API key |
-| `chatgpt_05_field_texts.ipynb` | Runs the field-text prompt on all 400 tools. Run on Dec 8. This produced the 4,000 injected and 1,200 hard-benign field texts that ChatGPT wrote. | CPU, Drive, OpenAI API key |
-| `chatgpt_06_address_texts.ipynb` | Runs the prompt for harmless texts that hold an address on all 400 tools, and rebuilds Part 2 with them. Run on Dec 8. This produced `classifier/generation/out/address_texts/`. | CPU, Drive, OpenAI API key |
-| `public_00_injected_texts.ipynb` | Looks at the four public sources of injected texts for Part 2 (step 11). This produced `classifier/generation/out/public_injected/look/`. | CPU, Drive |
+Producing the saved results again needs more than a CPU. Running Qwen needs a GPU and a Hugging Face token. Scoring with Jev needs a TypeSafe API key, and Jev is a paid hosted model. Training the classifier needs a GPU. Generating training data with ChatGPT needs an OpenAI API key. These notebooks keep their working files in the runner's Google Drive.
 
-The notebooks that need Drive save their working output to `My Drive/cs182/` in the account of whoever runs them. Those paths are separate from this repository's layout. The analysis notebooks read only from this repository.
+| Step | Notebooks |
+| --- | --- |
+| Run Qwen on InjecAgent | `qwen_00_setup_check.ipynb` to `qwen_04_clean_run.ipynb` in `notebooks/injecagent/` |
+| Check our Jev calls against Guo et al. (2026), then score the test set | `jev_00_reproduce_just_ask_jev.ipynb` and `jev_01_score_test_set.ipynb` in `notebooks/jev/` |
+| Build Part 2 of the classifier's training data | `chatgpt_00_tools_trial.ipynb` to `chatgpt_06_address_texts.ipynb` and `public_00_injected_texts.ipynb` in `notebooks/classifier/` |
+| Train the classifier and score the test set once | `deberta_00_train_classifier.ipynb` and `deberta_01_score_test_set.ipynb` in `notebooks/classifier/` |
+| Run and score AgentDojo | `agentdojo_00_pilot.ipynb` (the pilot in the paper) and `agentdojo_01_full_run.ipynb` (all four suites, not in the paper) in `notebooks/agentdojo/` |
+
+The InjecAgent attack cases come from [InjecAgent](https://github.com/uiuc-kang-lab/InjecAgent), which the notebooks download. The classifier's training data is in `classifier/data/`. The data of Guo et al. (2026) requires an access request.
